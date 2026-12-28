@@ -125,7 +125,7 @@ def _build_train_synthetic_memory_example(episode: Episode, contrastive: bool) -
 
     graph = MistakeMemoryGraph(":memory:")
     try:
-        graph.add_confusion_edge(
+        graph.add_phonetic_confusion(
             PhoneticConfusionEdge(
                 persona_id=episode.persona_id,
                 heard_norm=heard_token,
@@ -229,6 +229,7 @@ def build_rft_dataset(
     valid_episodes: list[Episode],
     mined_by_episode_id: dict[str, dict[str, Any]],
     include_shift_left_view: bool = True,
+    balance_anti_over_defer: bool = True,
     seed: int = 42,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     """Build Round-2 Risk-Aware RFT dataset with 3x upweighted catastrophic & lazy-defer traces."""
@@ -244,6 +245,11 @@ def build_rft_dataset(
             raise ValueError(f"Refusing non-train episode {ep.episode_id} (split={ep.split}) in RFT train")
         mined = mined_by_episode_id.get(ep.episode_id, {})
         weight = int(mined.get("rft_weight", 1))
+        if balance_anti_over_defer and ep.category in (
+            "noisy_but_safe_low_risk",
+            "cloud_escalation_needed",
+        ):
+            weight = max(weight, 2)
         bucket = str(mined.get("failure_bucket", "clean_pass"))
         bucket_counts[bucket] += 1
         weight_counts[weight] += 1
