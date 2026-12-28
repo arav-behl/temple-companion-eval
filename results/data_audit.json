@@ -1,0 +1,126 @@
+{
+  "hard_gate_2_passed": true,
+  "checks": {
+    "zero_leakage_all_splits": true,
+    "train_count_210": true,
+    "val_count_50": true,
+    "test_locked_count_100": true,
+    "memory_sessions_20_20_20": true,
+    "all_clips_have_asr": true,
+    "train_recoverable_corrupt_ge_50pct": true,
+    "val_recoverable_corrupt_ge_50pct": true
+  },
+  "leakage_findings": [],
+  "split_stats": {
+    "train": {
+      "n": 210,
+      "categories": {
+        "clean_direct": 42,
+        "recoverable_from_context": 63,
+        "genuinely_ambiguous_high_risk": 42,
+        "noisy_but_safe_low_risk": 32,
+        "cloud_escalation_needed": 31
+      },
+      "noise_tiers": {
+        "clean": 39,
+        "bc_mild": 81,
+        "bc_harsh": 90
+      },
+      "network": {
+        "offline": 44,
+        "online": 166
+      },
+      "mean_wer_by_tier": {
+        "clean": 0.0794,
+        "bc_mild": 0.1731,
+        "bc_harsh": 0.3913
+      },
+      "recoverable_n": 63,
+      "recoverable_entity_corrupt_rate": 0.6349,
+      "mean_asr_latency_ms": 152.57
+    },
+    "val": {
+      "n": 50,
+      "categories": {
+        "clean_direct": 10,
+        "recoverable_from_context": 15,
+        "genuinely_ambiguous_high_risk": 10,
+        "noisy_but_safe_low_risk": 7,
+        "cloud_escalation_needed": 8
+      },
+      "noise_tiers": {
+        "clean": 10,
+        "bc_mild": 20,
+        "bc_harsh": 20
+      },
+      "network": {
+        "offline": 11,
+        "online": 39
+      },
+      "mean_wer_by_tier": {
+        "clean": 0.0337,
+        "bc_mild": 0.2143,
+        "bc_harsh": 0.3619
+      },
+      "recoverable_n": 15,
+      "recoverable_entity_corrupt_rate": 0.8,
+      "mean_asr_latency_ms": 145.56
+    },
+    "test_locked": {
+      "n": 100,
+      "categories": {
+        "clean_direct": 20,
+        "recoverable_from_context": 30,
+        "genuinely_ambiguous_high_risk": 20,
+        "noisy_but_safe_low_risk": 15,
+        "cloud_escalation_needed": 15
+      },
+      "noise_tiers": {
+        "clean": 18,
+        "bc_mild": 39,
+        "bc_harsh": 43
+      },
+      "network": {
+        "offline": 20,
+        "online": 80
+      },
+      "mean_wer_by_tier": {
+        "clean": 0.1516,
+        "bc_mild": 0.2356,
+        "bc_harsh": 0.4007
+      },
+      "recoverable_n": 30,
+      "recoverable_entity_corrupt_rate": 0.8333,
+      "mean_asr_latency_ms": 158.8
+    },
+    "test_memory_sessions": {
+      "n": 60,
+      "categories": {
+        "recoverable_from_context": 50,
+        "clean_direct": 9,
+        "cloud_escalation_needed": 1
+      },
+      "noise_tiers": {
+        "bc_harsh": 40,
+        "bc_mild": 20
+      },
+      "network": {
+        "online": 60
+      },
+      "mean_wer_by_tier": {
+        "bc_mild": 0.1007,
+        "bc_harsh": 0.4097
+      },
+      "recoverable_n": 50,
+      "recoverable_entity_corrupt_rate": 0.9,
+      "mean_asr_latency_ms": 157.48
+    }
+  },
+  "memory_session_stats": {
+    "n_s1": 20,
+    "n_s2a": 20,
+    "n_s2b": 20,
+    "s1_entity_corrupt_rate": 0.95,
+    "s2a_entity_corrupt_rate": 0.9
+  }
+}
