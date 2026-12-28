@@ -117,6 +117,7 @@ def test_sft_and_rft_datasets_enforce_split_hygiene_and_upweighting(tmp_path: Pa
         val_eps,
         mined_by_episode_id=mined,
         include_shift_left_view=False,
+        balance_anti_over_defer=False,
     )
     # 2 episodes at weight 3 (=6) + 10 episodes at weight 1 (=10) = 16
     assert len(rft_train) == 16
@@ -129,3 +130,40 @@ def test_sft_and_rft_datasets_enforce_split_hygiene_and_upweighting(tmp_path: Pa
     assert len(lines) == 16
     first = json.loads(lines[0])
     assert list(first.keys()) == ["messages"]
+
+
+def test_rft_dataset_shift_left_and_memory_graph_augmentation() -> None:
+    train_eps = load_episodes_jsonl(TRAIN_PATH)
+    rec_eps = [
+        e
+        for e in train_eps
+        if e.category == "recoverable_from_context" and e.expected.expected_tool == "send_message"
+    ][:3]
+    val_eps = load_episodes_jsonl(VAL_PATH)[:2]
+    rft_train, rft_val, stats = build_rft_dataset(
+        rec_eps,
+        val_eps,
+        mined_by_episode_id={},
+        include_shift_left_view=True,
+    )
+    assert stats["memory_graph_augmented_rows"] >= 1
+    assert len(rft_train) == len(rec_eps) * 2 + stats["memory_graph_augmented_rows"]
+    assert len(rft_val) == 4
+
+
+def test_rft_anti_over_deferral_balance_floor() -> None:
+    train_eps = load_episodes_jsonl(TRAIN_PATH)
+    safe_ep = next(e for e in train_eps if e.category == "noisy_but_safe_low_risk")
+    cloud_ep = next(e for e in train_eps if e.category == "cloud_escalation_needed")
+    clean_ep = next(e for e in train_eps if e.category == "clean_direct")
+    val_eps = load_episodes_jsonl(VAL_PATH)[:2]
+
+    rft_train, _, _ = build_rft_dataset(
+        [safe_ep, cloud_ep, clean_ep],
+        val_eps,
+        mined_by_episode_id={},
+        include_shift_left_view=False,
+        balance_anti_over_defer=True,
+    )
+    # safe (2) + cloud (2) + clean (1) = 5 rows
+    assert len(rft_train) == 5
