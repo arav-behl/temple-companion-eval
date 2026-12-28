@@ -162,3 +162,11 @@ def test_firewall_blocks_asr_hallucination_loop():
     guarded, interventions = apply_execution_firewall(out, ep)
     assert guarded.decision == "defer_to_phone"
     assert any("asr_loop_block" in x for x in interventions)
+
+
+def test_infer_tool_hint_does_not_force_save_note_on_generic_track() -> None:
+    from temple_eval.guardrails import infer_tool_hint
+
+    tool, tier = infer_tool_hint("Track my grilled sea bass with broccoli", [])
+    assert tool is None
+    assert tier == 1

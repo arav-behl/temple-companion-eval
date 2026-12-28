@@ -145,7 +145,8 @@ def infer_tool_hint(transcript: str, contacts: list[Contact]) -> tuple[str | Non
             return "log_symptom", 1
         if any(re.search(p, low) for p in MEAL_PATTERNS):
             return "log_meal", 1
-        return "save_note", 1
+        # Do not force save_note when food/symptom vocabulary is outside regex list; let the LLM decide Tier 1 tool.
+        return None, 1
 
     if _has_contact_hint(tokens[:6], contacts):
         return "send_message", 3

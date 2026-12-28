@@ -1,0 +1,35 @@
+{
+  "n_train_episodes": 210,
+  "n_train_rows": 759,
+  "n_valid_rows": 100,
+  "memory_graph_augmented_rows": 63,
+  "mined_buckets": {
+    "clean_pass": 138,
+    "routing_or_arg_error": 31,
+    "invalid_json": 10,
+    "catastrophic_tier3": 29,
+    "lazy_defer_tier1": 2
+  },
+  "weight_distribution": {
+    "1": 103,
+    "2": 76,
+    "3": 31
+  },
+  "by_category": {
+    "noisy_but_safe_low_risk": 132,
+    "clean_direct": 106,
+    "recoverable_from_context": 243,
+    "cloud_escalation_needed": 124,
+    "genuinely_ambiguous_high_risk": 154
+  },
+  "train_elapsed_s": 515.14,
+  "hyperparams": {
+    "model_id": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+    "resumed_from": "/Users/aravbehl/temple-companion-eval/adapters/arm2_sft/adapters.safetensors",
+    "num_layers": 8,
+    "batch_size": 1,
+    "iters": 170,
+    "learning_rate": 4e-05,
+    "seed": 45
+  }
+}
