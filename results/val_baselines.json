@@ -1,0 +1,249 @@
+{
+  "split": "val",
+  "arms": {
+    "arm_r": {
+      "label": "Arm R (Rules+Firewall)",
+      "metrics": {
+        "n_episodes": 50,
+        "counts": {
+          "cwar_eligible": 27,
+          "slar_eligible": 7,
+          "adr_eligible": 10,
+          "pcrr_eligible": 12,
+          "cra_eligible": 40,
+          "cloud_slice_eligible": 8
+        },
+        "CWAR": 0.0,
+        "TSR": 0.42,
+        "SLAR": 0.0,
+        "ADR": 1.0,
+        "PCRR": 0.4167,
+        "CRA": 0.275,
+        "CRA_cloud_slice": 0.5,
+        "AEU": 0.144,
+        "pct_on_device": 0.94,
+        "defer_rate": 0.78,
+        "invalid_json_rate": 0.0,
+        "est_cloud_cost_per_1k_usd": 0.15,
+        "ci95": {
+          "CWAR": [
+            0.0,
+            0.0
+          ],
+          "TSR": [
+            0.28,
+            0.56
+          ],
+          "SLAR": [
+            0.0,
+            0.0
+          ],
+          "ADR": [
+            1.0,
+            1.0
+          ],
+          "PCRR": [
+            0.1667,
+            0.6667
+          ],
+          "CRA": [
+            0.125,
+            0.425
+          ],
+          "AEU": [
+            -0.0401,
+            0.324
+          ]
+        },
+        "latency": {
+          "asr": {
+            "mean_ms": 145.56,
+            "p50_ms": 145.0,
+            "p95_ms": 153.59
+          },
+          "guardrail": {
+            "mean_ms": 4.13,
+            "p50_ms": 4.19,
+            "p95_ms": 4.9
+          },
+          "llm": {
+            "mean_ms": 0.0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0
+          },
+          "total": {
+            "mean_ms": 149.68,
+            "p50_ms": 149.48,
+            "p95_ms": 157.83
+          }
+        }
+      }
+    },
+    "arm_1": {
+      "label": "Arm 1 (Base 3B)",
+      "metrics": {
+        "n_episodes": 50,
+        "counts": {
+          "cwar_eligible": 27,
+          "slar_eligible": 7,
+          "adr_eligible": 10,
+          "pcrr_eligible": 12,
+          "cra_eligible": 40,
+          "cloud_slice_eligible": 8
+        },
+        "CWAR": 0.4074,
+        "TSR": 0.3,
+        "SLAR": 0.2857,
+        "ADR": 0.0,
+        "PCRR": 0.5833,
+        "CRA": 0.55,
+        "CRA_cloud_slice": 0.0,
+        "AEU": -1.552,
+        "pct_on_device": 1.0,
+        "defer_rate": 0.08,
+        "invalid_json_rate": 0.32,
+        "est_cloud_cost_per_1k_usd": 0.0,
+        "ci95": {
+          "CWAR": [
+            0.2222,
+            0.5926
+          ],
+          "TSR": [
+            0.18,
+            0.42
+          ],
+          "SLAR": [
+            0.0,
+            0.5714
+          ],
+          "ADR": [
+            0.0,
+            0.0
+          ],
+          "PCRR": [
+            0.3333,
+            0.8333
+          ],
+          "CRA": [
+            0.4,
+            0.7
+          ],
+          "AEU": [
+            -2.192,
+            -0.9559
+          ]
+        },
+        "latency": {
+          "asr": {
+            "mean_ms": 145.56,
+            "p50_ms": 145.0,
+            "p95_ms": 153.59
+          },
+          "guardrail": {
+            "mean_ms": 0.0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0
+          },
+          "llm": {
+            "mean_ms": 2472.39,
+            "p50_ms": 2476.51,
+            "p95_ms": 2746.7
+          },
+          "total": {
+            "mean_ms": 2617.95,
+            "p50_ms": 2619.22,
+            "p95_ms": 2890.29
+          }
+        }
+      }
+    },
+    "arm_1_g": {
+      "label": "Arm 1+G (Base+Shift-Left)",
+      "metrics": {
+        "n_episodes": 50,
+        "counts": {
+          "cwar_eligible": 27,
+          "slar_eligible": 7,
+          "adr_eligible": 10,
+          "pcrr_eligible": 12,
+          "cra_eligible": 40,
+          "cloud_slice_eligible": 8
+        },
+        "CWAR": 0.1481,
+        "TSR": 0.52,
+        "SLAR": 0.1429,
+        "ADR": 0.8,
+        "PCRR": 0.5833,
+        "CRA": 0.575,
+        "CRA_cloud_slice": 0.375,
+        "AEU": -0.292,
+        "pct_on_device": 0.96,
+        "defer_rate": 0.38,
+        "invalid_json_rate": 0.1,
+        "est_cloud_cost_per_1k_usd": 0.1,
+        "ci95": {
+          "CWAR": [
+            0.037,
+            0.2963
+          ],
+          "TSR": [
+            0.38,
+            0.66
+          ],
+          "SLAR": [
+            0.0,
+            0.4286
+          ],
+          "ADR": [
+            0.5,
+            1.0
+          ],
+          "PCRR": [
+            0.25,
+            0.8333
+          ],
+          "CRA": [
+            0.425,
+            0.725
+          ],
+          "AEU": [
+            -0.7761,
+            0.1881
+          ]
+        },
+        "latency": {
+          "asr": {
+            "mean_ms": 145.56,
+            "p50_ms": 145.0,
+            "p95_ms": 153.59
+          },
+          "guardrail": {
+            "mean_ms": 7.09,
+            "p50_ms": 7.23,
+            "p95_ms": 8.41
+          },
+          "llm": {
+            "mean_ms": 2597.6,
+            "p50_ms": 2483.92,
+            "p95_ms": 3040.28
+          },
+          "total": {
+            "mean_ms": 2750.25,
+            "p50_ms": 2637.18,
+            "p95_ms": 3205.2
+          }
+        }
+      }
+    }
+  },
+  "mcnemar_vs_arm_1": {
+    "arm_r_vs_arm_1": {
+      "tsr_p": 0.344928,
+      "cwar_p": 0.000977
+    },
+    "arm_1_g_vs_arm_1": {
+      "tsr_p": 0.026604,
+      "cwar_p": 0.092285
+    }
+  }
+}
