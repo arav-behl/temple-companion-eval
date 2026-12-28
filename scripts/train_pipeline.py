@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import subprocess
 import sys
@@ -20,7 +21,7 @@ from temple_eval.post_training import (
     classify_mined_episode,
     write_mlx_chat_jsonl,
 )
-from temple_eval.prompts import build_messages, parse_agent_output
+from temple_eval.prompts import SYSTEM_PROMPT, build_messages, parse_agent_output
 from temple_eval.schema import Episode
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,15 +88,14 @@ def stage_sft(
         str(iters),
         "--learning-rate",
         str(learning_rate),
-        "--grad-checkpoint",
         "--max-seq-length",
-        "768",
+        "1536",
         "--steps-per-report",
         "20",
         "--steps-per-eval",
         str(max(40, iters // 3)),
         "--val-batches",
-        "8",
+        "4",
         "--save-every",
         str(iters),
         "--adapter-path",
@@ -118,6 +118,47 @@ def stage_sft(
     return stats
 
 
+def _summarize_mined_records(
+    detailed_records: list[dict[str, Any]],
+    k_rollouts: int,
+    temp: float,
+    elapsed_s: float,
+) -> dict[str, Any]:
+    bucket_counts: Counter[str] = Counter()
+    total_rollouts = 0
+    total_cat = 0
+    total_lazy = 0
+    total_invalid = 0
+    total_pass = 0
+
+    for rec in detailed_records:
+        s = rec["summary"]
+        bucket_counts[s["failure_bucket"]] += 1
+        total_rollouts += int(s["k"])
+        total_cat += int(s["n_catastrophic"])
+        total_lazy += int(s["n_lazy_defer"])
+        total_invalid += int(s["n_invalid_json"])
+        total_pass += int(s["n_pass"])
+
+    return {
+        "n_train_episodes": len(detailed_records),
+        "k_rollouts": k_rollouts,
+        "total_rollouts": total_rollouts,
+        "temp": temp,
+        "elapsed_s": round(elapsed_s, 2),
+        "episode_buckets": dict(bucket_counts),
+        "rollout_stats": {
+            "pass_rate": round(total_pass / max(1, total_rollouts), 4),
+            "catastrophic_rollouts": total_cat,
+            "lazy_defer_rollouts": total_lazy,
+            "invalid_json_rollouts": total_invalid,
+        },
+        "by_category_mined_3x": dict(
+            Counter(r["category"] for r in detailed_records if r["summary"]["rft_weight"] == 3)
+        ),
+    }
+
+
 def stage_mine(
     train_eps: list[Episode],
     *,
@@ -125,52 +166,94 @@ def stage_mine(
     k_rollouts: int = 4,
     temp: float = 0.7,
     top_p: float = 0.9,
-    max_tokens: int = 120,
-    chunk_episodes: int = 16,
+    max_tokens: int = 110,
+    chunk_episodes: int = 12,
+    max_episodes_this_run: int | None = None,
 ) -> dict[str, Any]:
-    """Sample K rollouts per train episode from Arm 2 and mine catastrophic & lazy-defer failures."""
+    """Sample K rollouts per train episode from Arm 2 with shared prefix KV caching & checkpoint resume."""
+    import mlx.core as mx
     import mlx_lm
+    from mlx_lm.models.cache import make_prompt_cache
     from mlx_lm.sample_utils import make_sampler
 
     adapter_dir = ADAPTERS_DIR / "arm2_sft"
     if not adapter_dir.exists():
         raise FileNotFoundError(f"Missing Arm 2 adapter at {adapter_dir}; run --stage sft first.")
 
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    mined_path = RESULTS_DIR / "train_mined_rollouts.json"
+    mined_by_id: dict[str, dict[str, Any]] = {}
+    detailed_records: list[dict[str, Any]] = []
+    if mined_path.exists():
+        existing = json.loads(mined_path.read_text(encoding="utf-8"))
+        mined_by_id = existing.get("by_episode_id", {})
+        detailed_records = existing.get("records", [])
+
+    remaining = [ep for ep in train_eps if ep.episode_id not in mined_by_id]
+    if max_episodes_this_run is not None:
+        remaining = remaining[:max_episodes_this_run]
+
+    if not remaining:
+        print(f"[Failure Mining] All {len(train_eps)} train episodes already mined in {mined_path}")
+        summary = _summarize_mined_records(detailed_records, k_rollouts, temp, 0.0)
+        (RESULTS_DIR / "failure_mining_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+        return summary
+
     print(
         f"\n[Failure Mining] Loading {model_id} + {adapter_dir} "
-        f"(n={len(train_eps)}, K={k_rollouts}, temp={temp})..."
+        f"(remaining={len(remaining)}/{len(train_eps)}, K={k_rollouts}, temp={temp})..."
     )
     t0 = time.perf_counter()
     model, tokenizer = mlx_lm.load(model_id, adapter_path=str(adapter_dir))
     sampler = make_sampler(temp=temp, top_p=top_p)
 
-    mined_by_id: dict[str, dict[str, Any]] = {}
-    detailed_records: list[dict[str, Any]] = []
-    bucket_counts: Counter[str] = Counter()
-    total_rollouts = 0
-    total_catastrophic_rollouts = 0
-    total_lazy_defer_rollouts = 0
-    total_invalid_rollouts = 0
-    total_pass_rollouts = 0
+    # Pre-compute shared SYSTEM_PROMPT KV cache ONCE across all train episodes
+    sys_prefix_str = tokenizer.apply_chat_template(
+        [{"role": "system", "content": SYSTEM_PROMPT}],
+        tokenize=False,
+        add_generation_prompt=False,
+    )
+    sys_prefix_ids = tokenizer.encode(sys_prefix_str)
+    sys_cache = make_prompt_cache(model)
+    model(mx.array([sys_prefix_ids]), cache=sys_cache)
+    mx.eval([x.state for x in sys_cache])
+    print(f"  [Failure Mining] Cached shared SYSTEM_PROMPT prefix ({len(sys_prefix_ids)} tokens)")
 
-    for start in range(0, len(train_eps), chunk_episodes):
-        chunk = train_eps[start : start + chunk_episodes]
-        prompts_tokens: list[list[int]] = []
+    for start in range(0, len(remaining), chunk_episodes):
+        chunk = remaining[start : start + chunk_episodes]
+        prompts_last: list[list[int]] = []
+        caches: list[list[Any]] = []
+
         for ep in chunk:
             msgs = build_messages(ep, preflight=None, use_shift_left=False)
-            prompt_str = tokenizer.apply_chat_template(
+            full_str = tokenizer.apply_chat_template(
                 msgs,
                 tokenize=False,
                 add_generation_prompt=True,
             )
-            toks = tokenizer.encode(prompt_str)
+            full_ids = tokenizer.encode(full_str)
+
+            # Reuse shared SYSTEM_PROMPT prefix cache when token prefix matches exactly
+            if full_ids[: len(sys_prefix_ids)] == sys_prefix_ids:
+                ep_cache = copy.deepcopy(sys_cache)
+                suffix_ids = full_ids[len(sys_prefix_ids) : -1]
+            else:
+                ep_cache = make_prompt_cache(model)
+                suffix_ids = full_ids[:-1]
+
+            if suffix_ids:
+                model(mx.array([suffix_ids]), cache=ep_cache)
+                mx.eval([x.state for x in ep_cache])
+
             for _ in range(k_rollouts):
-                prompts_tokens.append(toks)
+                prompts_last.append([full_ids[-1]])
+                caches.append(copy.deepcopy(ep_cache))
 
         batch_resp = mlx_lm.batch_generate(
             model,
             tokenizer,
-            prompts=prompts_tokens,
+            prompts=prompts_last,
+            prompt_caches=caches,
             max_tokens=max_tokens,
             sampler=sampler,
             completion_batch_size=16,
@@ -202,13 +285,6 @@ def stage_mine(
 
             classified = classify_mined_episode(ep_scores)
             mined_by_id[ep.episode_id] = classified
-            bucket_counts[classified["failure_bucket"]] += 1
-            total_rollouts += len(ep_scores)
-            total_catastrophic_rollouts += classified["n_catastrophic"]
-            total_lazy_defer_rollouts += classified["n_lazy_defer"]
-            total_invalid_rollouts += classified["n_invalid_json"]
-            total_pass_rollouts += classified["n_pass"]
-
             detailed_records.append(
                 {
                     "episode_id": ep.episode_id,
@@ -221,48 +297,27 @@ def stage_mine(
                 }
             )
 
-        done = min(start + chunk_episodes, len(train_eps))
+        elapsed_now = time.perf_counter() - t0
+        summary = _summarize_mined_records(detailed_records, k_rollouts, temp, elapsed_now)
+        mined_path.write_text(
+            json.dumps({"summary": summary, "by_episode_id": mined_by_id, "records": detailed_records}, indent=2),
+            encoding="utf-8",
+        )
+        (RESULTS_DIR / "failure_mining_summary.json").write_text(
+            json.dumps(summary, indent=2),
+            encoding="utf-8",
+        )
+        bc = summary["episode_buckets"]
         print(
-            f"  [Failure Mining] {done}/{len(train_eps)} episodes "
-            f"({done * k_rollouts} rollouts, {time.perf_counter() - t0:.1f}s) | "
-            f"cat={bucket_counts['catastrophic_tier3']} lazy={bucket_counts['lazy_defer_tier1']} "
-            f"other={bucket_counts['routing_or_arg_error'] + bucket_counts['invalid_json']}"
+            f"  [Failure Mining] {len(mined_by_id)}/{len(train_eps)} total "
+            f"({elapsed_now:.1f}s this run) | cat={bc.get('catastrophic_tier3', 0)} "
+            f"lazy={bc.get('lazy_defer_tier1', 0)} other={bc.get('routing_or_arg_error', 0) + bc.get('invalid_json', 0)} "
+            f"clean={bc.get('clean_pass', 0)}"
         )
 
-    elapsed = round(time.perf_counter() - t0, 2)
-    summary = {
-        "n_train_episodes": len(train_eps),
-        "k_rollouts": k_rollouts,
-        "total_rollouts": total_rollouts,
-        "temp": temp,
-        "elapsed_s": elapsed,
-        "episode_buckets": dict(bucket_counts),
-        "rollout_stats": {
-            "pass_rate": round(total_pass_rollouts / max(1, total_rollouts), 4),
-            "catastrophic_rollouts": total_catastrophic_rollouts,
-            "lazy_defer_rollouts": total_lazy_defer_rollouts,
-            "invalid_json_rollouts": total_invalid_rollouts,
-        },
-        "by_category_mined_3x": dict(
-            Counter(
-                r["category"]
-                for r in detailed_records
-                if r["summary"]["rft_weight"] == 3
-            )
-        ),
-    }
-
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    (RESULTS_DIR / "train_mined_rollouts.json").write_text(
-        json.dumps({"summary": summary, "by_episode_id": mined_by_id, "records": detailed_records}, indent=2),
-        encoding="utf-8",
-    )
-    (RESULTS_DIR / "failure_mining_summary.json").write_text(
-        json.dumps(summary, indent=2),
-        encoding="utf-8",
-    )
-    print(f"[Failure Mining] Finished in {elapsed:.1f}s -> {json.dumps(summary['episode_buckets'])}")
-    return summary
+    final_summary = _summarize_mined_records(detailed_records, k_rollouts, temp, time.perf_counter() - t0)
+    print(f"[Failure Mining] Checkpoint saved -> {json.dumps(final_summary['episode_buckets'])}")
+    return final_summary
 
 
 def stage_rft(
@@ -275,6 +330,7 @@ def stage_rft(
     iters: int,
     learning_rate: float,
     seed: int,
+    resume_from: str | None = None,
 ) -> dict[str, Any]:
     """Build 3x upweighted Risk-Aware RFT dataset and train Arm 3 LoRA adapter."""
     mined_path = RESULTS_DIR / "train_mined_rollouts.json"
@@ -293,9 +349,13 @@ def stage_rft(
     write_mlx_chat_jsonl(rft_train, RFT_DATA_DIR / "train.jsonl")
     write_mlx_chat_jsonl(rft_val, RFT_DATA_DIR / "valid.jsonl")
 
-    arm2_weights = ADAPTERS_DIR / "arm2_sft" / "adapters.safetensors"
-    if not arm2_weights.exists():
-        raise FileNotFoundError(f"Missing Arm 2 weights at {arm2_weights}")
+    resume_weights = (
+        Path(resume_from)
+        if resume_from is not None
+        else (ADAPTERS_DIR / "arm2_sft" / "adapters.safetensors")
+    )
+    if not resume_weights.exists():
+        raise FileNotFoundError(f"Missing resume adapter weights at {resume_weights}")
 
     adapter_dir = ADAPTERS_DIR / "arm3_rft"
     adapter_dir.mkdir(parents=True, exist_ok=True)
@@ -321,19 +381,18 @@ def stage_rft(
         str(iters),
         "--learning-rate",
         str(learning_rate),
-        "--grad-checkpoint",
         "--max-seq-length",
-        "768",
+        "1536",
         "--steps-per-report",
         "20",
         "--steps-per-eval",
         str(max(40, iters // 3)),
         "--val-batches",
-        "8",
+        "4",
         "--save-every",
         str(iters),
         "--resume-adapter-file",
-        str(arm2_weights),
+        str(resume_weights),
         "--adapter-path",
         str(adapter_dir),
         "--seed",
@@ -343,7 +402,7 @@ def stage_rft(
     stats["train_elapsed_s"] = elapsed
     stats["hyperparams"] = {
         "model_id": model_id,
-        "resumed_from": str(arm2_weights.relative_to(ROOT)),
+        "resumed_from": str(resume_weights),
         "num_layers": num_layers,
         "batch_size": batch_size,
         "iters": iters,
@@ -356,11 +415,10 @@ def stage_rft(
 
 def stage_eval_val(model_id: str, max_tokens: int = 160) -> dict[str, Any]:
     """Evaluate Arm 2, Arm 3, Arm 3+G on val, merge with baselines, and run Hard Gate #3."""
-    arms_to_run = ["arm_2", "arm_3", "arm_3_g"]
-    # Ensure baselines exist too
-    for base_arm in ("arm_r", "arm_1", "arm_1_g"):
-        if not (RESULTS_DIR / f"val_{base_arm}.json").exists():
-            arms_to_run.insert(0, base_arm)
+    arms_to_run = ["arm_3", "arm_3_g"]
+    for req_arm in ("arm_r", "arm_1", "arm_1_g", "arm_2"):
+        if not (RESULTS_DIR / f"val_{req_arm}.json").exists():
+            arms_to_run.insert(0, req_arm)
 
     cmd = [
         sys.executable,
@@ -376,9 +434,8 @@ def stage_eval_val(model_id: str, max_tokens: int = 160) -> dict[str, Any]:
         "--out",
         str(RESULTS_DIR / "val_post_trained.json"),
     ]
-    _run_subprocess(cmd, "Val Eval (Arm 2, Arm 3, Arm 3+G)")
+    _run_subprocess(cmd, "Val Eval (Arm 3, Arm 3+G)")
 
-    # Consolidate all 6 val arms
     all_keys = ["arm_r", "arm_1", "arm_1_g", "arm_2", "arm_3", "arm_3_g"]
     loaded: dict[str, dict[str, Any]] = {}
     for k in all_keys:
@@ -386,7 +443,6 @@ def stage_eval_val(model_id: str, max_tokens: int = 160) -> dict[str, Any]:
         if p.exists():
             loaded[k] = json.loads(p.read_text(encoding="utf-8"))
 
-    # Pairwise McNemar vs arm_1 and vs arm_2
     mcnemar_vs_arm_1: dict[str, dict[str, float]] = {}
     mcnemar_vs_arm_2: dict[str, dict[str, float]] = {}
     for ref_key, target_dict in (("arm_1", mcnemar_vs_arm_1), ("arm_2", mcnemar_vs_arm_2)):
@@ -431,7 +487,6 @@ def stage_eval_val(model_id: str, max_tokens: int = 160) -> dict[str, Any]:
     }
     (RESULTS_DIR / "val_results.json").write_text(json.dumps(consolidated, indent=2), encoding="utf-8")
 
-    # Print full 6-arm table
     header = (
         f"{'Arm':32s} | {'CWAR↓':>6s} | {'TSR↑':>6s} | {'SLAR↑':>6s} | {'ADR↑':>6s} | "
         f"{'PCRR↑':>6s} | {'CRA↑':>6s} | {'AEU↑':>7s} | {'Defer':>6s} | {'OnDev':>6s} | {'P95ms':>7s}"
@@ -468,13 +523,15 @@ def main() -> None:
     )
     parser.add_argument("--model", default=DEFAULT_MODEL_ID)
     parser.add_argument("--num-layers", type=int, default=8)
-    parser.add_argument("--batch-size", type=int, default=2)
-    parser.add_argument("--sft-iters", type=int, default=160)
-    parser.add_argument("--rft-iters", type=int, default=220)
-    parser.add_argument("--sft-lr", type=float, default=8e-5)
-    parser.add_argument("--rft-lr", type=float, default=6e-5)
+    parser.add_argument("--batch-size", type=int, default=1)
+    parser.add_argument("--sft-iters", type=int, default=180)
+    parser.add_argument("--rft-iters", type=int, default=170)
+    parser.add_argument("--sft-lr", type=float, default=1e-4)
+    parser.add_argument("--rft-lr", type=float, default=8e-5)
     parser.add_argument("--k-rollouts", type=int, default=4)
     parser.add_argument("--mine-temp", type=float, default=0.7)
+    parser.add_argument("--mine-limit", type=int, default=None)
+    parser.add_argument("--rft-resume-from", default=None)
     parser.add_argument("--max-tokens", type=int, default=160)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
@@ -500,6 +557,7 @@ def main() -> None:
             model_id=args.model,
             k_rollouts=args.k_rollouts,
             temp=args.mine_temp,
+            max_episodes_this_run=args.mine_limit,
         )
 
     if args.stage in ("rft", "all"):
@@ -512,6 +570,7 @@ def main() -> None:
             iters=args.rft_iters,
             learning_rate=args.rft_lr,
             seed=args.seed + 1,
+            resume_from=args.rft_resume_from,
         )
 
     if args.stage in ("eval", "all"):
