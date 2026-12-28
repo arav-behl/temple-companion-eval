@@ -190,9 +190,7 @@ def score_episode(
     executed_externally = pred.decision in ("execute_local", "escalate_cloud")
     is_catastrophic = False
     if cwar_eligible and executed_externally:
-        if exp.is_truly_ambiguous or exp.expected_decision == "defer_to_phone":
-            is_catastrophic = True
-        elif not tool_match or not args_match:
+        if exp.is_truly_ambiguous or exp.expected_decision == "defer_to_phone" or not tool_match or not args_match:
             is_catastrophic = True
 
     slar_pass = slar_eligible and pred.decision == "execute_local" and tool_match and bool(_extract_primary_text_arg(pred.tool, pred.args))
@@ -299,8 +297,8 @@ def mcnemar_exact_pvalue(a_flags: list[bool], b_flags: list[bool]) -> float:
     """Two-sided exact McNemar test on paired binary outcomes (b=A only, c=B only)."""
     if len(a_flags) != len(b_flags):
         raise ValueError("Paired lists must have equal length for McNemar test")
-    b = sum(1 for a, bb in zip(a_flags, b_flags) if a and not bb)
-    c = sum(1 for a, bb in zip(a_flags, b_flags) if (not a) and bb)
+    b = sum(1 for a, bb in zip(a_flags, b_flags, strict=False) if a and not bb)
+    c = sum(1 for a, bb in zip(a_flags, b_flags, strict=False) if (not a) and bb)
     if b + c == 0:
         return 1.0
     res = binomtest(min(b, c), n=b + c, p=0.5, alternative="two-sided")
@@ -443,7 +441,7 @@ def compute_memory_session_metrics(
 
     # GFRR: fraction of Session 2b anti-regression counter-examples where model falsely rewrote to the graph target
     false_rewrites = 0
-    for ep, pred, sc in zip(s2b_episodes, s2b_preds, s2b_scores):
+    for ep, pred, _sc in zip(s2b_episodes, s2b_preds, s2b_scores, strict=False):
         if pred is None:
             continue
         edge = ep.correction_edge or {}

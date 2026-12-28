@@ -64,6 +64,7 @@ def test_zero_leakage_across_all_splits():
 
 def test_persisted_jsonl_splits_zero_leakage_if_built():
     from pathlib import Path
+
     from temple_eval.dataset import load_episodes_jsonl
 
     data_dir = Path(__file__).resolve().parents[1] / "data"

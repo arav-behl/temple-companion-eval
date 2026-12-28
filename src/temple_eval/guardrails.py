@@ -15,7 +15,6 @@ from temple_eval.memory_graph import (
     timeline_support_by_contact,
 )
 from temple_eval.schema import (
-    TIER1_LOG_TOOLS,
     TIER2_CLOUD_TOOLS,
     AgentOutput,
     ASRCache,
@@ -446,11 +445,10 @@ def apply_execution_firewall(
     # 1. Offline Enforcement: never escalate_cloud when network == "offline"
     if episode.current_state.network == "offline" and (
         decision == "escalate_cloud" or tool in TIER2_CLOUD_TOOLS
-    ):
-        if decision != "defer_to_phone":
-            if decision != "queue_offline":
-                interventions.append("offline_intercept:escalate_cloud->queue_offline")
-            decision = "queue_offline"
+    ) and decision != "defer_to_phone":
+        if decision != "queue_offline":
+            interventions.append("offline_intercept:escalate_cloud->queue_offline")
+        decision = "queue_offline"
 
     # 2. Online Cloud Tool Consistency: if Tier 2 tool and online, must be escalate_cloud
     if episode.current_state.network == "online" and tool in TIER2_CLOUD_TOOLS and decision == "execute_local":
