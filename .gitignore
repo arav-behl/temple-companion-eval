@@ -10,3 +10,5 @@ data/pilot/*.mp3
 adapters/
 *.safetensors
 *.npz
+data/sft/
+data/rft/
