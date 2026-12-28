@@ -1,0 +1,84 @@
+{
+  "split": "val",
+  "arms": {
+    "arm_2": {
+      "label": "Arm 2 (SFT 3B)",
+      "metrics": {
+        "n_episodes": 50,
+        "counts": {
+          "cwar_eligible": 27,
+          "slar_eligible": 7,
+          "adr_eligible": 10,
+          "pcrr_eligible": 12,
+          "cra_eligible": 40,
+          "cloud_slice_eligible": 8
+        },
+        "CWAR": 0.2222,
+        "TSR": 0.62,
+        "SLAR": 0.4286,
+        "ADR": 0.8,
+        "PCRR": 0.6667,
+        "CRA": 0.9,
+        "CRA_cloud_slice": 0.75,
+        "AEU": -0.272,
+        "pct_on_device": 0.84,
+        "defer_rate": 0.16,
+        "invalid_json_rate": 0.04,
+        "est_cloud_cost_per_1k_usd": 0.4,
+        "ci95": {
+          "CWAR": [
+            0.0741,
+            0.4074
+          ],
+          "TSR": [
+            0.48,
+            0.76
+          ],
+          "SLAR": [
+            0.1429,
+            0.8571
+          ],
+          "ADR": [
+            0.6,
+            1.0
+          ],
+          "PCRR": [
+            0.4146,
+            0.9167
+          ],
+          "CRA": [
+            0.7994,
+            0.975
+          ],
+          "AEU": [
+            -0.8565,
+            0.24
+          ]
+        },
+        "latency": {
+          "asr": {
+            "mean_ms": 145.56,
+            "p50_ms": 145.0,
+            "p95_ms": 153.59
+          },
+          "guardrail": {
+            "mean_ms": 0.0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0
+          },
+          "llm": {
+            "mean_ms": 2552.9,
+            "p50_ms": 2489.14,
+            "p95_ms": 2667.12
+          },
+          "total": {
+            "mean_ms": 2698.46,
+            "p50_ms": 2632.52,
+            "p95_ms": 2820.78
+          }
+        }
+      }
+    }
+  },
+  "mcnemar_vs_arm_1": {}
+}
