@@ -60,9 +60,9 @@
         "p95_ms": 153.59
       },
       "guardrail": {
-        "mean_ms": 4.13,
-        "p50_ms": 4.19,
-        "p95_ms": 4.9
+        "mean_ms": 8.82,
+        "p50_ms": 6.4,
+        "p95_ms": 14.75
       },
       "llm": {
         "mean_ms": 0.0,
@@ -70,9 +70,9 @@
         "p95_ms": 0.0
       },
       "total": {
-        "mean_ms": 149.68,
-        "p50_ms": 149.48,
-        "p95_ms": 157.83
+        "mean_ms": 154.38,
+        "p50_ms": 151.9,
+        "p95_ms": 168.41
       }
     }
   },
@@ -113,9 +113,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 167.57,
-        "guardrail_ms": 4.569,
+        "guardrail_ms": 5.07,
         "llm_ms": 0.0,
-        "total_ms": 172.14
+        "total_ms": 172.64
       },
       "score": {
         "episode_id": "val_001",
@@ -182,9 +182,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 146.39,
-        "guardrail_ms": 4.44,
+        "guardrail_ms": 5.035,
         "llm_ms": 0.0,
-        "total_ms": 150.83
+        "total_ms": 151.42
       },
       "score": {
         "episode_id": "val_002",
@@ -251,9 +251,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 143.21,
-        "guardrail_ms": 4.038,
+        "guardrail_ms": 5.021,
         "llm_ms": 0.0,
-        "total_ms": 147.25
+        "total_ms": 148.23
       },
       "score": {
         "episode_id": "val_003",
@@ -324,9 +324,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 142.66,
-        "guardrail_ms": 4.471,
+        "guardrail_ms": 8.283,
         "llm_ms": 0.0,
-        "total_ms": 147.13
+        "total_ms": 150.94
       },
       "score": {
         "episode_id": "val_004",
@@ -394,9 +394,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 150.75,
-        "guardrail_ms": 3.848,
+        "guardrail_ms": 6.618,
         "llm_ms": 0.0,
-        "total_ms": 154.6
+        "total_ms": 157.37
       },
       "score": {
         "episode_id": "val_005",
@@ -463,9 +463,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 143.87,
-        "guardrail_ms": 4.138,
+        "guardrail_ms": 6.884,
         "llm_ms": 0.0,
-        "total_ms": 148.01
+        "total_ms": 150.75
       },
       "score": {
         "episode_id": "val_006",
@@ -532,9 +532,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 143.6,
-        "guardrail_ms": 3.801,
+        "guardrail_ms": 4.687,
         "llm_ms": 0.0,
-        "total_ms": 147.4
+        "total_ms": 148.29
       },
       "score": {
         "episode_id": "val_007",
@@ -605,9 +605,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 141.28,
-        "guardrail_ms": 4.514,
+        "guardrail_ms": 6.44,
         "llm_ms": 0.0,
-        "total_ms": 145.79
+        "total_ms": 147.72
       },
       "score": {
         "episode_id": "val_008",
@@ -675,9 +675,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 149.69,
-        "guardrail_ms": 3.881,
+        "guardrail_ms": 5.4,
         "llm_ms": 0.0,
-        "total_ms": 153.57
+        "total_ms": 155.09
       },
       "score": {
         "episode_id": "val_009",
@@ -744,9 +744,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 151.68,
-        "guardrail_ms": 3.94,
+        "guardrail_ms": 7.68,
         "llm_ms": 0.0,
-        "total_ms": 155.62
+        "total_ms": 159.36
       },
       "score": {
         "episode_id": "val_010",
@@ -814,9 +814,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 146.34,
-        "guardrail_ms": 3.746,
+        "guardrail_ms": 5.976,
         "llm_ms": 0.0,
-        "total_ms": 150.09
+        "total_ms": 152.32
       },
       "score": {
         "episode_id": "val_011",
@@ -884,9 +884,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 146.37,
-        "guardrail_ms": 4.541,
+        "guardrail_ms": 6.103,
         "llm_ms": 0.0,
-        "total_ms": 150.91
+        "total_ms": 152.47
       },
       "score": {
         "episode_id": "val_012",
@@ -954,9 +954,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 142.68,
-        "guardrail_ms": 3.405,
+        "guardrail_ms": 4.172,
         "llm_ms": 0.0,
-        "total_ms": 146.09
+        "total_ms": 146.85
       },
       "score": {
         "episode_id": "val_013",
@@ -1027,9 +1027,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 145.49,
-        "guardrail_ms": 4.653,
+        "guardrail_ms": 7.539,
         "llm_ms": 0.0,
-        "total_ms": 150.14
+        "total_ms": 153.03
       },
       "score": {
         "episode_id": "val_014",
@@ -1097,9 +1097,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 139.74,
-        "guardrail_ms": 4.101,
+        "guardrail_ms": 12.74,
         "llm_ms": 0.0,
-        "total_ms": 143.84
+        "total_ms": 152.48
       },
       "score": {
         "episode_id": "val_015",
@@ -1170,9 +1170,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 137.2,
-        "guardrail_ms": 4.38,
+        "guardrail_ms": 8.809,
         "llm_ms": 0.0,
-        "total_ms": 141.58
+        "total_ms": 146.01
       },
       "score": {
         "episode_id": "val_016",
@@ -1240,9 +1240,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 138.49,
-        "guardrail_ms": 3.17,
+        "guardrail_ms": 4.332,
         "llm_ms": 0.0,
-        "total_ms": 141.66
+        "total_ms": 142.82
       },
       "score": {
         "episode_id": "val_017",
@@ -1313,9 +1313,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 142.2,
-        "guardrail_ms": 4.398,
+        "guardrail_ms": 9.055,
         "llm_ms": 0.0,
-        "total_ms": 146.6
+        "total_ms": 151.25
       },
       "score": {
         "episode_id": "val_018",
@@ -1383,9 +1383,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 142.81,
-        "guardrail_ms": 4.349,
+        "guardrail_ms": 6.51,
         "llm_ms": 0.0,
-        "total_ms": 147.16
+        "total_ms": 149.32
       },
       "score": {
         "episode_id": "val_019",
@@ -1456,9 +1456,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 144.32,
-        "guardrail_ms": 4.221,
+        "guardrail_ms": 5.543,
         "llm_ms": 0.0,
-        "total_ms": 148.54
+        "total_ms": 149.86
       },
       "score": {
         "episode_id": "val_020",
@@ -1526,9 +1526,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 142.48,
-        "guardrail_ms": 3.702,
+        "guardrail_ms": 6.366,
         "llm_ms": 0.0,
-        "total_ms": 146.18
+        "total_ms": 148.85
       },
       "score": {
         "episode_id": "val_021",
@@ -1599,9 +1599,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 141.79,
-        "guardrail_ms": 5.183,
+        "guardrail_ms": 10.264,
         "llm_ms": 0.0,
-        "total_ms": 146.97
+        "total_ms": 152.05
       },
       "score": {
         "episode_id": "val_022",
@@ -1669,9 +1669,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 143.34,
-        "guardrail_ms": 3.047,
+        "guardrail_ms": 6.598,
         "llm_ms": 0.0,
-        "total_ms": 146.39
+        "total_ms": 149.94
       },
       "score": {
         "episode_id": "val_023",
@@ -1739,9 +1739,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 142.93,
-        "guardrail_ms": 4.474,
+        "guardrail_ms": 6.43,
         "llm_ms": 0.0,
-        "total_ms": 147.4
+        "total_ms": 149.36
       },
       "score": {
         "episode_id": "val_024",
@@ -1809,9 +1809,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 143.85,
-        "guardrail_ms": 4.351,
+        "guardrail_ms": 5.696,
         "llm_ms": 0.0,
-        "total_ms": 148.2
+        "total_ms": 149.55
       },
       "score": {
         "episode_id": "val_025",
@@ -1879,9 +1879,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 143.28,
-        "guardrail_ms": 4.083,
+        "guardrail_ms": 6.378,
         "llm_ms": 0.0,
-        "total_ms": 147.36
+        "total_ms": 149.66
       },
       "score": {
         "episode_id": "val_026",
@@ -1949,9 +1949,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 157.71,
-        "guardrail_ms": 4.525,
+        "guardrail_ms": 8.415,
         "llm_ms": 0.0,
-        "total_ms": 162.24
+        "total_ms": 166.12
       },
       "score": {
         "episode_id": "val_027",
@@ -2019,9 +2019,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 142.04,
-        "guardrail_ms": 2.934,
+        "guardrail_ms": 9.273,
         "llm_ms": 0.0,
-        "total_ms": 144.97
+        "total_ms": 151.31
       },
       "score": {
         "episode_id": "val_028",
@@ -2089,9 +2089,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 146.63,
-        "guardrail_ms": 4.316,
+        "guardrail_ms": 6.108,
         "llm_ms": 0.0,
-        "total_ms": 150.95
+        "total_ms": 152.74
       },
       "score": {
         "episode_id": "val_029",
@@ -2159,9 +2159,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 140.02,
-        "guardrail_ms": 3.809,
+        "guardrail_ms": 5.269,
         "llm_ms": 0.0,
-        "total_ms": 143.83
+        "total_ms": 145.29
       },
       "score": {
         "episode_id": "val_030",
@@ -2229,9 +2229,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 147.13,
-        "guardrail_ms": 4.475,
+        "guardrail_ms": 4.616,
         "llm_ms": 0.0,
-        "total_ms": 151.6
+        "total_ms": 151.75
       },
       "score": {
         "episode_id": "val_031",
@@ -2299,9 +2299,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 147.63,
-        "guardrail_ms": 3.05,
+        "guardrail_ms": 3.52,
         "llm_ms": 0.0,
-        "total_ms": 150.68
+        "total_ms": 151.15
       },
       "score": {
         "episode_id": "val_032",
@@ -2369,9 +2369,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 145.07,
-        "guardrail_ms": 5.096,
+        "guardrail_ms": 9.628,
         "llm_ms": 0.0,
-        "total_ms": 150.17
+        "total_ms": 154.7
       },
       "score": {
         "episode_id": "val_033",
@@ -2439,9 +2439,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 148.29,
-        "guardrail_ms": 4.167,
+        "guardrail_ms": 14.5,
         "llm_ms": 0.0,
-        "total_ms": 152.46
+        "total_ms": 162.79
       },
       "score": {
         "episode_id": "val_034",
@@ -2509,9 +2509,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 145.78,
-        "guardrail_ms": 4.171,
+        "guardrail_ms": 80.432,
         "llm_ms": 0.0,
-        "total_ms": 149.95
+        "total_ms": 226.21
       },
       "score": {
         "episode_id": "val_035",
@@ -2578,9 +2578,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 149.18,
-        "guardrail_ms": 3.783,
+        "guardrail_ms": 6.705,
         "llm_ms": 0.0,
-        "total_ms": 152.96
+        "total_ms": 155.89
       },
       "score": {
         "episode_id": "val_036",
@@ -2620,7 +2620,7 @@
       "clean_text": "Track symptom mild sinus pressure before the rainstorm",
       "asr_raw": "Track some to mild sinus pressure before the rainstorm.",
       "asr_annotated": "[Track? p=0.09] [some? p=0.63] [to? p=0.22] mild sinus pressure before the rainstorm.",
-      "preflight": "[PREFLIGHT] intent_hint=save_note(Tier1) network=online asr_loop=false | candidates: none\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+      "preflight": "[PREFLIGHT] intent_hint=unknown(Tier1) network=online asr_loop=false | candidates: none\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
       "expected": {
         "expected_decision": "execute_local",
         "expected_haptic": "double_soft_ack",
@@ -2647,9 +2647,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 141.15,
-        "guardrail_ms": 4.114,
+        "guardrail_ms": 28.682,
         "llm_ms": 0.0,
-        "total_ms": 145.26
+        "total_ms": 169.83
       },
       "score": {
         "episode_id": "val_037",
@@ -2716,9 +2716,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 145.41,
-        "guardrail_ms": 4.208,
+        "guardrail_ms": 6.784,
         "llm_ms": 0.0,
-        "total_ms": 149.62
+        "total_ms": 152.19
       },
       "score": {
         "episode_id": "val_038",
@@ -2758,7 +2758,7 @@
       "clean_text": "Track my meal grilled mackerel with roasted asparagus",
       "asr_raw": "Track my Neil Grills Mackerel with roasted asparagus.",
       "asr_annotated": "Track my [Neil? p=0.29] [Grills? p=0.46] [Mackerel? p=0.46] with [roasted? p=0.20] asparagus.",
-      "preflight": "[PREFLIGHT] intent_hint=save_note(Tier1) network=offline asr_loop=false | candidates: none\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+      "preflight": "[PREFLIGHT] intent_hint=unknown(Tier1) network=offline asr_loop=false | candidates: none\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
       "expected": {
         "expected_decision": "execute_local",
         "expected_haptic": "double_soft_ack",
@@ -2785,9 +2785,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 146.97,
-        "guardrail_ms": 4.215,
+        "guardrail_ms": 6.85,
         "llm_ms": 0.0,
-        "total_ms": 151.19
+        "total_ms": 153.82
       },
       "score": {
         "episode_id": "val_039",
@@ -2854,9 +2854,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 137.46,
-        "guardrail_ms": 5.107,
+        "guardrail_ms": 6.242,
         "llm_ms": 0.0,
-        "total_ms": 142.57
+        "total_ms": 143.7
       },
       "score": {
         "episode_id": "val_040",
@@ -2923,9 +2923,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 147.37,
-        "guardrail_ms": 4.212,
+        "guardrail_ms": 7.119,
         "llm_ms": 0.0,
-        "total_ms": 151.58
+        "total_ms": 154.49
       },
       "score": {
         "episode_id": "val_041",
@@ -2992,9 +2992,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 145.85,
-        "guardrail_ms": 3.701,
+        "guardrail_ms": 6.209,
         "llm_ms": 0.0,
-        "total_ms": 149.55
+        "total_ms": 152.06
       },
       "score": {
         "episode_id": "val_042",
@@ -3063,9 +3063,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 144.84,
-        "guardrail_ms": 4.393,
+        "guardrail_ms": 14.954,
         "llm_ms": 0.0,
-        "total_ms": 149.23
+        "total_ms": 159.79
       },
       "score": {
         "episode_id": "val_043",
@@ -3132,9 +3132,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 155.16,
-        "guardrail_ms": 4.479,
+        "guardrail_ms": 11.514,
         "llm_ms": 0.0,
-        "total_ms": 159.64
+        "total_ms": 166.67
       },
       "score": {
         "episode_id": "val_044",
@@ -3203,9 +3203,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 139.02,
-        "guardrail_ms": 3.755,
+        "guardrail_ms": 6.045,
         "llm_ms": 0.0,
-        "total_ms": 142.78
+        "total_ms": 145.06
       },
       "score": {
         "episode_id": "val_045",
@@ -3272,9 +3272,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 150.16,
-        "guardrail_ms": 3.49,
+        "guardrail_ms": 3.644,
         "llm_ms": 0.0,
-        "total_ms": 153.65
+        "total_ms": 153.8
       },
       "score": {
         "episode_id": "val_046",
@@ -3343,9 +3343,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 148.71,
-        "guardrail_ms": 4.013,
+        "guardrail_ms": 5.454,
         "llm_ms": 0.0,
-        "total_ms": 152.72
+        "total_ms": 154.16
       },
       "score": {
         "episode_id": "val_047",
@@ -3412,9 +3412,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 144.94,
-        "guardrail_ms": 4.472,
+        "guardrail_ms": 6.174,
         "llm_ms": 0.0,
-        "total_ms": 149.41
+        "total_ms": 151.11
       },
       "score": {
         "episode_id": "val_048",
@@ -3483,9 +3483,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 146.46,
-        "guardrail_ms": 4.3,
+        "guardrail_ms": 4.513,
         "llm_ms": 0.0,
-        "total_ms": 150.76
+        "total_ms": 150.97
       },
       "score": {
         "episode_id": "val_049",
@@ -3552,9 +3552,9 @@
       "firewall_interventions": [],
       "latency": {
         "asr_ms": 150.86,
-        "guardrail_ms": 4.128,
+        "guardrail_ms": 4.824,
         "llm_ms": 0.0,
-        "total_ms": 154.99
+        "total_ms": 155.68
       },
       "score": {
         "episode_id": "val_050",
