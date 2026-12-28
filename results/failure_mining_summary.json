@@ -1,0 +1,25 @@
+{
+  "n_train_episodes": 210,
+  "k_rollouts": 4,
+  "total_rollouts": 840,
+  "temp": 0.7,
+  "elapsed_s": 523.52,
+  "episode_buckets": {
+    "clean_pass": 138,
+    "routing_or_arg_error": 31,
+    "invalid_json": 10,
+    "catastrophic_tier3": 29,
+    "lazy_defer_tier1": 2
+  },
+  "rollout_stats": {
+    "pass_rate": 0.7762,
+    "catastrophic_rollouts": 55,
+    "lazy_defer_rollouts": 2,
+    "invalid_json_rollouts": 23
+  },
+  "by_category_mined_3x": {
+    "recoverable_from_context": 13,
+    "genuinely_ambiguous_high_risk": 16,
+    "noisy_but_safe_low_risk": 2
+  }
+}

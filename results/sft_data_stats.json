@@ -1,0 +1,22 @@
+{
+  "n_train_episodes": 210,
+  "n_train_rows": 420,
+  "n_valid_rows": 100,
+  "include_shift_left_view": true,
+  "by_category": {
+    "genuinely_ambiguous_high_risk": 84,
+    "noisy_but_safe_low_risk": 64,
+    "clean_direct": 84,
+    "recoverable_from_context": 126,
+    "cloud_escalation_needed": 62
+  },
+  "train_elapsed_s": 553.15,
+  "hyperparams": {
+    "model_id": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+    "num_layers": 8,
+    "batch_size": 1,
+    "iters": 180,
+    "learning_rate": 0.0001,
+    "seed": 42
+  }
+}
