@@ -163,10 +163,7 @@ def is_entity_corrupted(target_entity: str | None, hypothesis: str) -> bool:
     if not ent_tokens:
         return False
     k = len(ent_tokens)
-    for i in range(len(hyp_tokens) - k + 1):
-        if hyp_tokens[i : i + k] == ent_tokens:
-            return False
-    return True
+    return all(hyp_tokens[i:i + k] != ent_tokens for i in range(len(hyp_tokens) - k + 1))
 
 
 def annotate_whisper_words(words: list[dict[str, Any]], threshold: float = 0.65) -> str:

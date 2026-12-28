@@ -30,3 +30,6 @@ test:
 
 record-ood:
 	$(PY) scripts/record_ood.py
+
+lint:
+	$(UV) run ruff check src tests scripts
