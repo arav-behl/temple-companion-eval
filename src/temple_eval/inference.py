@@ -56,9 +56,10 @@ class MLXAgentRunner:
         """Run a short 8-token warmup pass so steady-state latencies exclude Metal shader compilation."""
         if self._warmed_up:
             return
+        pad = "Contacts: A(lead:topic); B(friend:topic). " * 12
         self.generate_raw(
-            [{"role": "user", "content": 'Reply with {"ok": true}'}],
-            max_tokens=12,
+            [{"role": "system", "content": pad}, {"role": "user", "content": 'Reply with {"ok": true}'}],
+            max_tokens=16,
             temp=0.0,
         )
         self._warmed_up = True
