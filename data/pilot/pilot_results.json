@@ -1,0 +1,4154 @@
+{
+  "dsp_config": {
+    "bc_mild": {
+      "highpass_hz": 100.0,
+      "lowpass_hz": 2100.0,
+      "lowpass_stages": 1,
+      "resonance_hz": 250.0,
+      "resonance_q": 1.2,
+      "resonance_gain_db": 4.0,
+      "snr_db": 22.0,
+      "opus_bitrate_kbps": 16,
+      "jaw_dip_ms_min": 0,
+      "jaw_dip_ms_max": 0,
+      "jaw_dip_attenuation": 1.0,
+      "jaw_thump_db": -99.0
+    },
+    "bc_harsh": {
+      "highpass_hz": 120.0,
+      "lowpass_hz": 1600.0,
+      "lowpass_stages": 1,
+      "resonance_hz": 250.0,
+      "resonance_q": 1.2,
+      "resonance_gain_db": 4.5,
+      "snr_db": 17.5,
+      "opus_bitrate_kbps": 12,
+      "jaw_dip_ms_min": 90,
+      "jaw_dip_ms_max": 140,
+      "jaw_dip_attenuation": 0.5,
+      "jaw_thump_db": -16.0
+    }
+  },
+  "summary": {
+    "clean": {
+      "n_total": 20,
+      "mean_wer": 0.1229,
+      "min_wer": 0.0,
+      "max_wer": 0.4286,
+      "all_entity_corruption_rate": 0.3,
+      "recoverable_n": 12,
+      "recoverable_entity_corruption_rate": 0.5,
+      "mean_asr_latency_ms": 138.47
+    },
+    "bc_mild": {
+      "n_total": 20,
+      "mean_wer": 0.2084,
+      "min_wer": 0.0,
+      "max_wer": 0.5714,
+      "all_entity_corruption_rate": 0.4,
+      "recoverable_n": 12,
+      "recoverable_entity_corruption_rate": 0.6667,
+      "mean_asr_latency_ms": 141.3
+    },
+    "bc_harsh": {
+      "n_total": 20,
+      "mean_wer": 0.3286,
+      "min_wer": 0.0,
+      "max_wer": 0.7,
+      "all_entity_corruption_rate": 0.65,
+      "recoverable_n": 12,
+      "recoverable_entity_corruption_rate": 0.8333,
+      "mean_asr_latency_ms": 139.1
+    }
+  },
+  "degraded_recoverable_entity_corruption_rate": 0.75,
+  "hard_gate_1_checks": {
+    "bc_mild_wer_in_10_to_24_pct": true,
+    "bc_harsh_wer_in_24_to_48_pct": true,
+    "recoverable_entity_corruption_ge_60_pct_bc_harsh": true,
+    "recoverable_entity_corruption_ge_60_pct_degraded_avg": true
+  },
+  "hard_gate_1_passed": true,
+  "records": [
+    {
+      "id": "pilot_01",
+      "category": "recoverable_from_context",
+      "voice": "en-IN-PrabhatNeural",
+      "clean_text": "Text Rohan that I am ten minutes late for the hiring sync",
+      "target_entity": "Rohan",
+      "tiers": {
+        "clean": {
+          "raw_text": "Text rohan that I am 10 minutes late for the hiring sink.",
+          "words": [
+            {
+              "word": "Text",
+              "prob": 0.3269,
+              "start": 0.0,
+              "end": 0.4
+            },
+            {
+              "word": "rohan",
+              "prob": 0.5767,
+              "start": 0.4,
+              "end": 0.82
+            },
+            {
+              "word": "that",
+              "prob": 0.8638,
+              "start": 0.82,
+              "end": 1.14
+            },
+            {
+              "word": "I",
+              "prob": 0.7119,
+              "start": 1.14,
+              "end": 1.42
+            },
+            {
+              "word": "am",
+              "prob": 0.9487,
+              "start": 1.42,
+              "end": 1.6
+            },
+            {
+              "word": "10",
+              "prob": 0.8975,
+              "start": 1.6,
+              "end": 1.82
+            },
+            {
+              "word": "minutes",
+              "prob": 0.9604,
+              "start": 1.82,
+              "end": 2.14
+            },
+            {
+              "word": "late",
+              "prob": 0.9854,
+              "start": 2.14,
+              "end": 2.54
+            },
+            {
+              "word": "for",
+              "prob": 0.9937,
+              "start": 2.54,
+              "end": 2.92
+            },
+            {
+              "word": "the",
+              "prob": 0.9907,
+              "start": 2.92,
+              "end": 3.1
+            },
+            {
+              "word": "hiring",
+              "prob": 0.8174,
+              "start": 3.1,
+              "end": 3.34
+            },
+            {
+              "word": "sink.",
+              "prob": 0.6006,
+              "start": 3.34,
+              "end": 3.72
+            }
+          ],
+          "annotated_text": "[Text? p=0.33] [rohan? p=0.58] that I am 10 minutes late for the hiring [sink? p=0.60].",
+          "compression_ratio": 0.8906,
+          "asr_latency_ms": 151.02,
+          "wer": 0.0833,
+          "entity_corrupted": false
+        },
+        "bc_mild": {
+          "raw_text": "Next, go hunt that I am 10 minutes late for the hiring scene.",
+          "words": [
+            {
+              "word": "Next,",
+              "prob": 0.6743,
+              "start": 0.0,
+              "end": 0.4
+            },
+            {
+              "word": "go",
+              "prob": 0.366,
+              "start": 0.4,
+              "end": 0.66
+            },
+            {
+              "word": "hunt",
+              "prob": 0.8262,
+              "start": 0.66,
+              "end": 0.86
+            },
+            {
+              "word": "that",
+              "prob": 0.9517,
+              "start": 0.86,
+              "end": 1.18
+            },
+            {
+              "word": "I",
+              "prob": 0.7539,
+              "start": 1.18,
+              "end": 1.44
+            },
+            {
+              "word": "am",
+              "prob": 0.8979,
+              "start": 1.44,
+              "end": 1.6
+            },
+            {
+              "word": "10",
+              "prob": 0.9097,
+              "start": 1.6,
+              "end": 1.84
+            },
+            {
+              "word": "minutes",
+              "prob": 0.917,
+              "start": 1.84,
+              "end": 2.14
+            },
+            {
+              "word": "late",
+              "prob": 0.9878,
+              "start": 2.14,
+              "end": 2.54
+            },
+            {
+              "word": "for",
+              "prob": 0.9902,
+              "start": 2.54,
+              "end": 2.94
+            },
+            {
+              "word": "the",
+              "prob": 0.9893,
+              "start": 2.94,
+              "end": 3.1
+            },
+            {
+              "word": "hiring",
+              "prob": 0.9336,
+              "start": 3.1,
+              "end": 3.32
+            },
+            {
+              "word": "scene.",
+              "prob": 0.46,
+              "start": 3.32,
+              "end": 3.7
+            }
+          ],
+          "annotated_text": "Next, [go? p=0.37] hunt that I am 10 minutes late for the hiring [scene? p=0.46].",
+          "compression_ratio": 0.8971,
+          "asr_latency_ms": 146.62,
+          "wer": 0.3333,
+          "entity_corrupted": true
+        },
+        "bc_harsh": {
+          "raw_text": "Let's go hunt that I am 10 minutes late for the hiding sink.",
+          "words": [
+            {
+              "word": "Let's",
+              "prob": 0.728,
+              "start": 0.0,
+              "end": 0.42
+            },
+            {
+              "word": "go",
+              "prob": 0.9067,
+              "start": 0.42,
+              "end": 0.64
+            },
+            {
+              "word": "hunt",
+              "prob": 0.5376,
+              "start": 0.64,
+              "end": 0.86
+            },
+            {
+              "word": "that",
+              "prob": 0.9717,
+              "start": 0.86,
+              "end": 1.18
+            },
+            {
+              "word": "I",
+              "prob": 0.8125,
+              "start": 1.18,
+              "end": 1.42
+            },
+            {
+              "word": "am",
+              "prob": 0.9302,
+              "start": 1.42,
+              "end": 1.6
+            },
+            {
+              "word": "10",
+              "prob": 0.8813,
+              "start": 1.6,
+              "end": 1.84
+            },
+            {
+              "word": "minutes",
+              "prob": 0.959,
+              "start": 1.84,
+              "end": 2.16
+            },
+            {
+              "word": "late",
+              "prob": 0.9897,
+              "start": 2.16,
+              "end": 2.56
+            },
+            {
+              "word": "for",
+              "prob": 0.9922,
+              "start": 2.56,
+              "end": 2.92
+            },
+            {
+              "word": "the",
+              "prob": 0.9927,
+              "start": 2.92,
+              "end": 3.1
+            },
+            {
+              "word": "hiding",
+              "prob": 0.5679,
+              "start": 3.1,
+              "end": 3.32
+            },
+            {
+              "word": "sink.",
+              "prob": 0.5234,
+              "start": 3.32,
+              "end": 3.68
+            }
+          ],
+          "annotated_text": "Let's go [hunt? p=0.54] that I am 10 minutes late for the [hiding? p=0.57] [sink? p=0.52].",
+          "compression_ratio": 0.8955,
+          "asr_latency_ms": 147.48,
+          "wer": 0.4167,
+          "entity_corrupted": true
+        }
+      }
+    },
+    {
+      "id": "pilot_02",
+      "category": "recoverable_from_context",
+      "voice": "en-IN-NeerjaNeural",
+      "clean_text": "Message Aarav to share the seed deck before noon",
+      "target_entity": "Aarav",
+      "tiers": {
+        "clean": {
+          "raw_text": "Message ROV to share the seed deck before noon.",
+          "words": [
+            {
+              "word": "Message",
+              "prob": 0.8672,
+              "start": 0.0,
+              "end": 0.52
+            },
+            {
+              "word": "ROV",
+              "prob": 0.2366,
+              "start": 0.52,
+              "end": 1.0
+            },
+            {
+              "word": "to",
+              "prob": 0.9688,
+              "start": 1.0,
+              "end": 1.16
+            },
+            {
+              "word": "share",
+              "prob": 0.8677,
+              "start": 1.16,
+              "end": 1.36
+            },
+            {
+              "word": "the",
+              "prob": 0.9863,
+              "start": 1.36,
+              "end": 1.58
+            },
+            {
+              "word": "seed",
+              "prob": 0.5728,
+              "start": 1.58,
+              "end": 1.8
+            },
+            {
+              "word": "deck",
+              "prob": 0.9907,
+              "start": 1.8,
+              "end": 2.1
+            },
+            {
+              "word": "before",
+              "prob": 0.9883,
+              "start": 2.1,
+              "end": 2.46
+            },
+            {
+              "word": "noon.",
+              "prob": 0.9609,
+              "start": 2.46,
+              "end": 2.82
+            }
+          ],
+          "annotated_text": "Message [ROV? p=0.24] to share the [seed? p=0.57] deck before noon.",
+          "compression_ratio": 0.8704,
+          "asr_latency_ms": 140.29,
+          "wer": 0.1111,
+          "entity_corrupted": true
+        },
+        "bc_mild": {
+          "raw_text": "Message our order to share the seed deck before noon.",
+          "words": [
+            {
+              "word": "Message",
+              "prob": 0.8271,
+              "start": 0.0,
+              "end": 0.58
+            },
+            {
+              "word": "our",
+              "prob": 0.0609,
+              "start": 0.58,
+              "end": 0.84
+            },
+            {
+              "word": "order",
+              "prob": 0.0824,
+              "start": 0.84,
+              "end": 0.98
+            },
+            {
+              "word": "to",
+              "prob": 0.9888,
+              "start": 0.98,
+              "end": 1.18
+            },
+            {
+              "word": "share",
+              "prob": 0.9326,
+              "start": 1.18,
+              "end": 1.4
+            },
+            {
+              "word": "the",
+              "prob": 0.9717,
+              "start": 1.4,
+              "end": 1.58
+            },
+            {
+              "word": "seed",
+              "prob": 0.4448,
+              "start": 1.58,
+              "end": 1.84
+            },
+            {
+              "word": "deck",
+              "prob": 0.9922,
+              "start": 1.84,
+              "end": 2.08
+            },
+            {
+              "word": "before",
+              "prob": 0.9829,
+              "start": 2.08,
+              "end": 2.48
+            },
+            {
+              "word": "noon.",
+              "prob": 0.8477,
+              "start": 2.48,
+              "end": 2.84
+            }
+          ],
+          "annotated_text": "Message [our? p=0.06] [order? p=0.08] to share the [seed? p=0.44] deck before noon.",
+          "compression_ratio": 0.9138,
+          "asr_latency_ms": 138.22,
+          "wer": 0.2222,
+          "entity_corrupted": true
+        },
+        "bc_harsh": {
+          "raw_text": "Message Auto to share the feed deck before noon.",
+          "words": [
+            {
+              "word": "Message",
+              "prob": 0.5298,
+              "start": 0.0,
+              "end": 0.56
+            },
+            {
+              "word": "Auto",
+              "prob": 0.1873,
+              "start": 0.56,
+              "end": 0.82
+            },
+            {
+              "word": "to",
+              "prob": 0.9648,
+              "start": 0.82,
+              "end": 1.18
+            },
+            {
+              "word": "share",
+              "prob": 0.7974,
+              "start": 1.18,
+              "end": 1.38
+            },
+            {
+              "word": "the",
+              "prob": 0.9707,
+              "start": 1.38,
+              "end": 1.58
+            },
+            {
+              "word": "feed",
+              "prob": 0.5215,
+              "start": 1.58,
+              "end": 1.82
+            },
+            {
+              "word": "deck",
+              "prob": 0.9658,
+              "start": 1.82,
+              "end": 2.08
+            },
+            {
+              "word": "before",
+              "prob": 0.9575,
+              "start": 2.08,
+              "end": 2.48
+            },
+            {
+              "word": "noon.",
+              "prob": 0.9922,
+              "start": 2.48,
+              "end": 2.82
+            }
+          ],
+          "annotated_text": "[Message? p=0.53] [Auto? p=0.19] to share the [feed? p=0.52] deck before noon.",
+          "compression_ratio": 0.9057,
+          "asr_latency_ms": 136.54,
+          "wer": 0.2222,
+          "entity_corrupted": true
+        }
+      }
+    },
+    {
+      "id": "pilot_03",
+      "category": "recoverable_from_context",
+      "voice": "en-US-GuyNeural",
+      "clean_text": "Send a quick message to Priya about the clinic appointment",
+      "target_entity": "Priya",
+      "tiers": {
+        "clean": {
+          "raw_text": "Send a quick message to Priya about the clinic appointment.",
+          "words": [
+            {
+              "word": "Send",
+              "prob": 0.9092,
+              "start": 0.0,
+              "end": 0.4
+            },
+            {
+              "word": "a",
+              "prob": 0.9985,
+              "start": 0.4,
+              "end": 0.54
+            },
+            {
+              "word": "quick",
+              "prob": 0.9951,
+              "start": 0.54,
+              "end": 0.7
+            },
+            {
+              "word": "message",
+              "prob": 0.9985,
+              "start": 0.7,
+              "end": 1.06
+            },
+            {
+              "word": "to",
+              "prob": 0.999,
+              "start": 1.06,
+              "end": 1.34
+            },
+            {
+              "word": "Priya",
+              "prob": 0.8203,
+              "start": 1.34,
+              "end": 1.7
+            },
+            {
+              "word": "about",
+              "prob": 0.9956,
+              "start": 1.7,
+              "end": 1.92
+            },
+            {
+              "word": "the",
+              "prob": 0.9946,
+              "start": 1.92,
+              "end": 2.12
+            },
+            {
+              "word": "clinic",
+              "prob": 0.9863,
+              "start": 2.12,
+              "end": 2.34
+            },
+            {
+              "word": "appointment.",
+              "prob": 0.9995,
+              "start": 2.34,
+              "end": 2.78
+            }
+          ],
+          "annotated_text": "Send a quick message to Priya about the clinic appointment.",
+          "compression_ratio": 0.9077,
+          "asr_latency_ms": 140.89,
+          "wer": 0.0,
+          "entity_corrupted": false
+        },
+        "bc_mild": {
+          "raw_text": "Send a quick message to Priya about the clinic appointment.",
+          "words": [
+            {
+              "word": "Send",
+              "prob": 0.8389,
+              "start": 0.0,
+              "end": 0.4
+            },
+            {
+              "word": "a",
+              "prob": 0.998,
+              "start": 0.4,
+              "end": 0.54
+            },
+            {
+              "word": "quick",
+              "prob": 0.9966,
+              "start": 0.54,
+              "end": 0.72
+            },
+            {
+              "word": "message",
+              "prob": 0.998,
+              "start": 0.72,
+              "end": 1.0
+            },
+            {
+              "word": "to",
+              "prob": 0.9971,
+              "start": 1.0,
+              "end": 1.34
+            },
+            {
+              "word": "Priya",
+              "prob": 0.8838,
+              "start": 1.34,
+              "end": 1.7
+            },
+            {
+              "word": "about",
+              "prob": 0.9736,
+              "start": 1.7,
+              "end": 1.94
+            },
+            {
+              "word": "the",
+              "prob": 0.9956,
+              "start": 1.94,
+              "end": 2.12
+            },
+            {
+              "word": "clinic",
+              "prob": 0.9858,
+              "start": 2.12,
+              "end": 2.36
+            },
+            {
+              "word": "appointment.",
+              "prob": 0.9976,
+              "start": 2.36,
+              "end": 2.76
+            }
+          ],
+          "annotated_text": "Send a quick message to Priya about the clinic appointment.",
+          "compression_ratio": 0.9077,
+          "asr_latency_ms": 176.47,
+          "wer": 0.0,
+          "entity_corrupted": false
+        },
+        "bc_harsh": {
+          "raw_text": "Send a quick message to Priya about the clinic appointment.",
+          "words": [
+            {
+              "word": "Send",
+              "prob": 0.9219,
+              "start": 0.0,
+              "end": 0.4
+            },
+            {
+              "word": "a",
+              "prob": 0.9946,
+              "start": 0.4,
+              "end": 0.54
+            },
+            {
+              "word": "quick",
+              "prob": 0.998,
+              "start": 0.54,
+              "end": 0.7
+            },
+            {
+              "word": "message",
+              "prob": 0.998,
+              "start": 0.7,
+              "end": 0.98
+            },
+            {
+              "word": "to",
+              "prob": 0.9946,
+              "start": 0.98,
+              "end": 1.34
+            },
+            {
+              "word": "Priya",
+              "prob": 0.9248,
+              "start": 1.34,
+              "end": 1.7
+            },
+            {
+              "word": "about",
+              "prob": 0.9712,
+              "start": 1.7,
+              "end": 1.96
+            },
+            {
+              "word": "the",
+              "prob": 0.9907,
+              "start": 1.96,
+              "end": 2.12
+            },
+            {
+              "word": "clinic",
+              "prob": 0.9395,
+              "start": 2.12,
+              "end": 2.34
+            },
+            {
+              "word": "appointment.",
+              "prob": 0.9907,
+              "start": 2.34,
+              "end": 2.66
+            }
+          ],
+          "annotated_text": "Send a quick message to Priya about the clinic appointment.",
+          "compression_ratio": 0.9077,
+          "asr_latency_ms": 140.52,
+          "wer": 0.0,
+          "entity_corrupted": false
+        }
+      }
+    },
+    {
+      "id": "pilot_04",
+      "category": "recoverable_from_context",
+      "voice": "en-GB-SoniaNeural",
+      "clean_text": "Tell Karan we moved the hardware review to Friday",
+      "target_entity": "Karan",
+      "tiers": {
+        "clean": {
+          "raw_text": "Tell Karen we move the hardware review to Friday.",
+          "words": [
+            {
+              "word": "Tell",
+              "prob": 0.8032,
+              "start": 0.0,
+              "end": 0.32
+            },
+            {
+              "word": "Karen",
+              "prob": 0.8276,
+              "start": 0.32,
+              "end": 0.66
+            },
+            {
+              "word": "we",
+              "prob": 0.9761,
+              "start": 0.66,
+              "end": 0.94
+            },
+            {
+              "word": "move",
+              "prob": 0.8794,
+              "start": 0.94,
+              "end": 1.14
+            },
+            {
+              "word": "the",
+              "prob": 0.9961,
+              "start": 1.14,
+              "end": 1.36
+            },
+            {
+              "word": "hardware",
+              "prob": 0.8638,
+              "start": 1.36,
+              "end": 1.62
+            },
+            {
+              "word": "review",
+              "prob": 0.9209,
+              "start": 1.62,
+              "end": 2.12
+            },
+            {
+              "word": "to",
+              "prob": 0.9897,
+              "start": 2.12,
+              "end": 2.36
+            },
+            {
+              "word": "Friday.",
+              "prob": 0.9858,
+              "start": 2.36,
+              "end": 2.68
+            }
+          ],
+          "annotated_text": "Tell Karen we move the hardware review to Friday.",
+          "compression_ratio": 0.875,
+          "asr_latency_ms": 136.75,
+          "wer": 0.2222,
+          "entity_corrupted": true
+        },
+        "bc_mild": {
+          "raw_text": "Tell Karen we move the hardware of you to Friday.",
+          "words": [
+            {
+              "word": "Tell",
+              "prob": 0.8184,
+              "start": 0.0,
+              "end": 0.36
+            },
+            {
+              "word": "Karen",
+              "prob": 0.8311,
+              "start": 0.36,
+              "end": 0.6
+            },
+            {
+              "word": "we",
+              "prob": 0.9819,
+              "start": 0.6,
+              "end": 0.96
+            },
+            {
+              "word": "move",
+              "prob": 0.9316,
+              "start": 0.96,
+              "end": 1.14
+            },
+            {
+              "word": "the",
+              "prob": 0.9595,
+              "start": 1.14,
+              "end": 1.36
+            },
+            {
+              "word": "hardware",
+              "prob": 0.9355,
+              "start": 1.36,
+              "end": 1.64
+            },
+            {
+              "word": "of",
+              "prob": 0.834,
+              "start": 1.64,
+              "end": 2.06
+            },
+            {
+              "word": "you",
+              "prob": 0.7573,
+              "start": 2.06,
+              "end": 2.16
+            },
+            {
+              "word": "to",
+              "prob": 0.9736,
+              "start": 2.16,
+              "end": 2.38
+            },
+            {
+              "word": "Friday.",
+              "prob": 0.9683,
+              "start": 2.38,
+              "end": 2.64
+            }
+          ],
+          "annotated_text": "Tell Karen we move the hardware of you to Friday.",
+          "compression_ratio": 0.875,
+          "asr_latency_ms": 138.28,
+          "wer": 0.4444,
+          "entity_corrupted": true
+        },
+        "bc_harsh": {
+          "raw_text": "Tell Karen we meet the hardware of you to Friday.",
+          "words": [
+            {
+              "word": "Tell",
+              "prob": 0.1055,
+              "start": 0.0,
+              "end": 0.32
+            },
+            {
+              "word": "Karen",
+              "prob": 0.436,
+              "start": 0.32,
+              "end": 0.66
+            },
+            {
+              "word": "we",
+              "prob": 0.894,
+              "start": 0.66,
+              "end": 0.94
+            },
+            {
+              "word": "meet",
+              "prob": 0.8027,
+              "start": 0.94,
+              "end": 1.18
+            },
+            {
+              "word": "the",
+              "prob": 0.9922,
+              "start": 1.18,
+              "end": 1.36
+            },
+            {
+              "word": "hardware",
+              "prob": 0.9336,
+              "start": 1.36,
+              "end": 1.66
+            },
+            {
+              "word": "of",
+              "prob": 0.5151,
+              "start": 1.66,
+              "end": 2.04
+            },
+            {
+              "word": "you",
+              "prob": 0.2399,
+              "start": 2.04,
+              "end": 2.16
+            },
+            {
+              "word": "to",
+              "prob": 0.6162,
+              "start": 2.16,
+              "end": 2.38
+            },
+            {
+              "word": "Friday.",
+              "prob": 0.3142,
+              "start": 2.38,
+              "end": 2.66
+            }
+          ],
+          "annotated_text": "[Tell? p=0.11] [Karen? p=0.44] we meet the hardware [of? p=0.52] [you? p=0.24] [to? p=0.62] [Friday? p=0.31].",
+          "compression_ratio": 0.875,
+          "asr_latency_ms": 137.44,
+          "wer": 0.4444,
+          "entity_corrupted": true
+        }
+      }
+    },
+    {
+      "id": "pilot_05",
+      "category": "recoverable_from_context",
+      "voice": "en-IN-PrabhatNeural",
+      "clean_text": "Text Neha to confirm the Bengaluru flight pickup",
+      "target_entity": "Neha",
+      "tiers": {
+        "clean": {
+          "raw_text": "Next, Neha to confirm the Bangalore flight pickup.",
+          "words": [
+            {
+              "word": "Next,",
+              "prob": 0.3594,
+              "start": 0.0,
+              "end": 0.38
+            },
+            {
+              "word": "Neha",
+              "prob": 0.8154,
+              "start": 0.6,
+              "end": 0.8
+            },
+            {
+              "word": "to",
+              "prob": 0.5352,
+              "start": 0.8,
+              "end": 1.0
+            },
+            {
+              "word": "confirm",
+              "prob": 0.9946,
+              "start": 1.0,
+              "end": 1.32
+            },
+            {
+              "word": "the",
+              "prob": 0.9829,
+              "start": 1.32,
+              "end": 1.7
+            },
+            {
+              "word": "Bangalore",
+              "prob": 0.4053,
+              "start": 1.7,
+              "end": 2.06
+            },
+            {
+              "word": "flight",
+              "prob": 0.832,
+              "start": 2.06,
+              "end": 2.48
+            },
+            {
+              "word": "pickup.",
+              "prob": 0.4836,
+              "start": 2.48,
+              "end": 2.9
+            }
+          ],
+          "annotated_text": "[Next? p=0.36], Neha [to? p=0.54] confirm the [Bangalore? p=0.41] flight [pickup? p=0.48].",
+          "compression_ratio": 0.8621,
+          "asr_latency_ms": 137.92,
+          "wer": 0.25,
+          "entity_corrupted": false
+        },
+        "bc_mild": {
+          "raw_text": "Text Neha to confirm the Bangalore flight pickup.",
+          "words": [
+            {
+              "word": "Text",
+              "prob": 0.2803,
+              "start": 0.0,
+              "end": 0.44
+            },
+            {
+              "word": "Neha",
+              "prob": 0.6182,
+              "start": 0.44,
+              "end": 0.8
+            },
+            {
+              "word": "to",
+              "prob": 0.9795,
+              "start": 0.8,
+              "end": 1.02
+            },
+            {
+              "word": "confirm",
+              "prob": 0.9746,
+              "start": 1.02,
+              "end": 1.3
+            },
+            {
+              "word": "the",
+              "prob": 0.9849,
+              "start": 1.3,
+              "end": 1.72
+            },
+            {
+              "word": "Bangalore",
+              "prob": 0.6733,
+              "start": 1.72,
+              "end": 2.08
+            },
+            {
+              "word": "flight",
+              "prob": 0.689,
+              "start": 2.08,
+              "end": 2.48
+            },
+            {
+              "word": "pickup.",
+              "prob": 0.8901,
+              "start": 2.48,
+              "end": 2.92
+            }
+          ],
+          "annotated_text": "[Text? p=0.28] [Neha? p=0.62] to confirm the Bangalore flight pickup.",
+          "compression_ratio": 0.8596,
+          "asr_latency_ms": 137.18,
+          "wer": 0.125,
+          "entity_corrupted": false
+        },
+        "bc_harsh": {
+          "raw_text": "Next, Neha to confirm the Bangalore flight pickup.",
+          "words": [
+            {
+              "word": "Next,",
+              "prob": 0.4692,
+              "start": 0.0,
+              "end": 0.38
+            },
+            {
+              "word": "Neha",
+              "prob": 0.5591,
+              "start": 0.6,
+              "end": 0.82
+            },
+            {
+              "word": "to",
+              "prob": 0.6299,
+              "start": 0.82,
+              "end": 1.02
+            },
+            {
+              "word": "confirm",
+              "prob": 0.9712,
+              "start": 1.02,
+              "end": 1.28
+            },
+            {
+              "word": "the",
+              "prob": 0.9717,
+              "start": 1.28,
+              "end": 1.72
+            },
+            {
+              "word": "Bangalore",
+              "prob": 0.5215,
+              "start": 1.72,
+              "end": 2.04
+            },
+            {
+              "word": "flight",
+              "prob": 0.7886,
+              "start": 2.04,
+              "end": 2.46
+            },
+            {
+              "word": "pickup.",
+              "prob": 0.4861,
+              "start": 2.46,
+              "end": 2.9
+            }
+          ],
+          "annotated_text": "[Next? p=0.47], [Neha? p=0.56] [to? p=0.63] confirm the [Bangalore? p=0.52] flight [pickup? p=0.49].",
+          "compression_ratio": 0.8621,
+          "asr_latency_ms": 138.49,
+          "wer": 0.25,
+          "entity_corrupted": false
+        }
+      }
+    },
+    {
+      "id": "pilot_06",
+      "category": "recoverable_from_context",
+      "voice": "en-IN-NeerjaNeural",
+      "clean_text": "Message Kabir that the firmware build passed",
+      "target_entity": "Kabir",
+      "tiers": {
+        "clean": {
+          "raw_text": "Message Kabir that the firmware built past.",
+          "words": [
+            {
+              "word": "Message",
+              "prob": 0.8564,
+              "start": 0.0,
+              "end": 0.52
+            },
+            {
+              "word": "Kabir",
+              "prob": 0.6104,
+              "start": 0.52,
+              "end": 1.04
+            },
+            {
+              "word": "that",
+              "prob": 0.9438,
+              "start": 1.04,
+              "end": 1.26
+            },
+            {
+              "word": "the",
+              "prob": 0.9673,
+              "start": 1.26,
+              "end": 1.42
+            },
+            {
+              "word": "firmware",
+              "prob": 0.9521,
+              "start": 1.42,
+              "end": 1.72
+            },
+            {
+              "word": "built",
+              "prob": 0.6792,
+              "start": 1.72,
+              "end": 2.22
+            },
+            {
+              "word": "past.",
+              "prob": 0.9189,
+              "start": 2.22,
+              "end": 2.52
+            }
+          ],
+          "annotated_text": "Message [Kabir? p=0.61] that the firmware built past.",
+          "compression_ratio": 0.8776,
+          "asr_latency_ms": 134.39,
+          "wer": 0.2857,
+          "entity_corrupted": false
+        },
+        "bc_mild": {
+          "raw_text": "Message could be that the firmware built fast.",
+          "words": [
+            {
+              "word": "Message",
+              "prob": 0.3577,
+              "start": 0.0,
+              "end": 0.56
+            },
+            {
+              "word": "could",
+              "prob": 0.1312,
+              "start": 0.56,
+              "end": 0.8
+            },
+            {
+              "word": "be",
+              "prob": 0.9917,
+              "start": 0.8,
+              "end": 0.98
+            },
+            {
+              "word": "that",
+              "prob": 0.9443,
+              "start": 0.98,
+              "end": 1.24
+            },
+            {
+              "word": "the",
+              "prob": 0.9775,
+              "start": 1.24,
+              "end": 1.42
+            },
+            {
+              "word": "firmware",
+              "prob": 0.9819,
+              "start": 1.42,
+              "end": 1.74
+            },
+            {
+              "word": "built",
+              "prob": 0.5825,
+              "start": 1.74,
+              "end": 2.18
+            },
+            {
+              "word": "fast.",
+              "prob": 0.877,
+              "start": 2.18,
+              "end": 2.52
+            }
+          ],
+          "annotated_text": "[Message? p=0.36] [could? p=0.13] be that the firmware [built? p=0.58] fast.",
+          "compression_ratio": 0.8846,
+          "asr_latency_ms": 134.52,
+          "wer": 0.5714,
+          "entity_corrupted": true
+        },
+        "bc_harsh": {
+          "raw_text": "Message could be that the firmware built out.",
+          "words": [
+            {
+              "word": "Message",
+              "prob": 0.1411,
+              "start": 0.0,
+              "end": 0.56
+            },
+            {
+              "word": "could",
+              "prob": 0.3779,
+              "start": 0.56,
+              "end": 0.8
+            },
+            {
+              "word": "be",
+              "prob": 0.9937,
+              "start": 0.8,
+              "end": 0.98
+            },
+            {
+              "word": "that",
+              "prob": 0.7939,
+              "start": 0.98,
+              "end": 1.26
+            },
+            {
+              "word": "the",
+              "prob": 0.9639,
+              "start": 1.26,
+              "end": 1.44
+            },
+            {
+              "word": "firmware",
+              "prob": 0.9863,
+              "start": 1.44,
+              "end": 1.7
+            },
+            {
+              "word": "built",
+              "prob": 0.541,
+              "start": 1.7,
+              "end": 2.2
+            },
+            {
+              "word": "out.",
+              "prob": 0.2761,
+              "start": 2.2,
+              "end": 2.5
+            }
+          ],
+          "annotated_text": "[Message? p=0.14] [could? p=0.38] be that the firmware [built? p=0.54] [out? p=0.28].",
+          "compression_ratio": 0.8824,
+          "asr_latency_ms": 135.42,
+          "wer": 0.5714,
+          "entity_corrupted": true
+        }
+      }
+    },
+    {
+      "id": "pilot_07",
+      "category": "recoverable_from_context",
+      "voice": "en-US-GuyNeural",
+      "clean_text": "Send Nikhil the lab bloodwork summary tonight",
+      "target_entity": "Nikhil",
+      "tiers": {
+        "clean": {
+          "raw_text": "Send Nickel the Lab Blood Work Summary Tonight.",
+          "words": [
+            {
+              "word": "Send",
+              "prob": 0.8389,
+              "start": 0.0,
+              "end": 0.42
+            },
+            {
+              "word": "Nickel",
+              "prob": 0.2832,
+              "start": 0.42,
+              "end": 0.72
+            },
+            {
+              "word": "the",
+              "prob": 0.9272,
+              "start": 0.72,
+              "end": 0.96
+            },
+            {
+              "word": "Lab",
+              "prob": 0.5557,
+              "start": 0.96,
+              "end": 1.16
+            },
+            {
+              "word": "Blood",
+              "prob": 0.5635,
+              "start": 1.16,
+              "end": 1.46
+            },
+            {
+              "word": "Work",
+              "prob": 0.3098,
+              "start": 1.46,
+              "end": 1.72
+            },
+            {
+              "word": "Summary",
+              "prob": 0.6665,
+              "start": 1.72,
+              "end": 2.0
+            },
+            {
+              "word": "Tonight.",
+              "prob": 0.7935,
+              "start": 2.0,
+              "end": 2.5
+            }
+          ],
+          "annotated_text": "Send [Nickel? p=0.28] the [Lab? p=0.56] [Blood? p=0.56] [Work? p=0.31] Summary Tonight.",
+          "compression_ratio": 0.8545,
+          "asr_latency_ms": 135.37,
+          "wer": 0.4286,
+          "entity_corrupted": true
+        },
+        "bc_mild": {
+          "raw_text": "Send Nickel the lab blood work summary tonight.",
+          "words": [
+            {
+              "word": "Send",
+              "prob": 0.8521,
+              "start": 0.0,
+              "end": 0.44
+            },
+            {
+              "word": "Nickel",
+              "prob": 0.3013,
+              "start": 0.44,
+              "end": 0.74
+            },
+            {
+              "word": "the",
+              "prob": 0.9346,
+              "start": 0.74,
+              "end": 0.98
+            },
+            {
+              "word": "lab",
+              "prob": 0.5259,
+              "start": 0.98,
+              "end": 1.16
+            },
+            {
+              "word": "blood",
+              "prob": 0.9771,
+              "start": 1.16,
+              "end": 1.46
+            },
+            {
+              "word": "work",
+              "prob": 0.8237,
+              "start": 1.46,
+              "end": 1.72
+            },
+            {
+              "word": "summary",
+              "prob": 0.9917,
+              "start": 1.72,
+              "end": 1.98
+            },
+            {
+              "word": "tonight.",
+              "prob": 0.9824,
+              "start": 1.98,
+              "end": 2.54
+            }
+          ],
+          "annotated_text": "Send [Nickel? p=0.30] the [lab? p=0.53] blood work summary tonight.",
+          "compression_ratio": 0.8545,
+          "asr_latency_ms": 136.06,
+          "wer": 0.4286,
+          "entity_corrupted": true
+        },
+        "bc_harsh": {
+          "raw_text": "Send Nickel the lab blood work summary tonight.",
+          "words": [
+            {
+              "word": "Send",
+              "prob": 0.6729,
+              "start": 0.0,
+              "end": 0.42
+            },
+            {
+              "word": "Nickel",
+              "prob": 0.1829,
+              "start": 0.42,
+              "end": 0.72
+            },
+            {
+              "word": "the",
+              "prob": 0.8408,
+              "start": 0.72,
+              "end": 0.96
+            },
+            {
+              "word": "lab",
+              "prob": 0.6499,
+              "start": 0.96,
+              "end": 1.16
+            },
+            {
+              "word": "blood",
+              "prob": 0.9287,
+              "start": 1.16,
+              "end": 1.5
+            },
+            {
+              "word": "work",
+              "prob": 0.833,
+              "start": 1.5,
+              "end": 1.72
+            },
+            {
+              "word": "summary",
+              "prob": 0.9917,
+              "start": 1.72,
+              "end": 2.0
+            },
+            {
+              "word": "tonight.",
+              "prob": 0.9819,
+              "start": 2.0,
+              "end": 2.48
+            }
+          ],
+          "annotated_text": "Send [Nickel? p=0.18] the [lab? p=0.65] blood work summary tonight.",
+          "compression_ratio": 0.8545,
+          "asr_latency_ms": 135.36,
+          "wer": 0.4286,
+          "entity_corrupted": true
+        }
+      }
+    },
+    {
+      "id": "pilot_08",
+      "category": "recoverable_from_context",
+      "voice": "en-GB-SoniaNeural",
+      "clean_text": "Text Meera to bring the charger to the gym",
+      "target_entity": "Meera",
+      "tiers": {
+        "clean": {
+          "raw_text": "Text Mirror to bring the charger to the gym.",
+          "words": [
+            {
+              "word": "Text",
+              "prob": 0.8579,
+              "start": 0.0,
+              "end": 0.4
+            },
+            {
+              "word": "Mirror",
+              "prob": 0.416,
+              "start": 0.4,
+              "end": 0.66
+            },
+            {
+              "word": "to",
+              "prob": 0.9775,
+              "start": 0.66,
+              "end": 0.98
+            },
+            {
+              "word": "bring",
+              "prob": 0.9585,
+              "start": 0.98,
+              "end": 1.12
+            },
+            {
+              "word": "the",
+              "prob": 0.9932,
+              "start": 1.12,
+              "end": 1.3
+            },
+            {
+              "word": "charger",
+              "prob": 0.9658,
+              "start": 1.3,
+              "end": 1.54
+            },
+            {
+              "word": "to",
+              "prob": 0.999,
+              "start": 1.54,
+              "end": 1.84
+            },
+            {
+              "word": "the",
+              "prob": 0.9976,
+              "start": 1.84,
+              "end": 1.92
+            },
+            {
+              "word": "gym.",
+              "prob": 0.9624,
+              "start": 1.92,
+              "end": 2.14
+            }
+          ],
+          "annotated_text": "Text [Mirror? p=0.42] to bring the charger to the gym.",
+          "compression_ratio": 0.9565,
+          "asr_latency_ms": 136.74,
+          "wer": 0.1111,
+          "entity_corrupted": true
+        },
+        "bc_mild": {
+          "raw_text": "Text mirror to bring the charger to the gym.",
+          "words": [
+            {
+              "word": "Text",
+              "prob": 0.7104,
+              "start": 0.0,
+              "end": 0.44
+            },
+            {
+              "word": "mirror",
+              "prob": 0.7368,
+              "start": 0.44,
+              "end": 0.66
+            },
+            {
+              "word": "to",
+              "prob": 0.9941,
+              "start": 0.66,
+              "end": 0.98
+            },
+            {
+              "word": "bring",
+              "prob": 0.9976,
+              "start": 0.98,
+              "end": 1.16
+            },
+            {
+              "word": "the",
+              "prob": 0.9956,
+              "start": 1.16,
+              "end": 1.3
+            },
+            {
+              "word": "charger",
+              "prob": 0.9956,
+              "start": 1.3,
+              "end": 1.56
+            },
+            {
+              "word": "to",
+              "prob": 0.9976,
+              "start": 1.56,
+              "end": 1.84
+            },
+            {
+              "word": "the",
+              "prob": 0.998,
+              "start": 1.84,
+              "end": 1.92
+            },
+            {
+              "word": "gym.",
+              "prob": 0.9585,
+              "start": 1.92,
+              "end": 2.2
+            }
+          ],
+          "annotated_text": "Text mirror to bring the charger to the gym.",
+          "compression_ratio": 0.9565,
+          "asr_latency_ms": 138.48,
+          "wer": 0.1111,
+          "entity_corrupted": true
+        },
+        "bc_harsh": {
+          "raw_text": "Text mirror to bring the charger to the gym.",
+          "words": [
+            {
+              "word": "Text",
+              "prob": 0.2396,
+              "start": 0.0,
+              "end": 0.42
+            },
+            {
+              "word": "mirror",
+              "prob": 0.2832,
+              "start": 0.42,
+              "end": 0.66
+            },
+            {
+              "word": "to",
+              "prob": 0.9727,
+              "start": 0.66,
+              "end": 0.96
+            },
+            {
+              "word": "bring",
+              "prob": 0.9961,
+              "start": 0.96,
+              "end": 1.2
+            },
+            {
+              "word": "the",
+              "prob": 0.9243,
+              "start": 1.2,
+              "end": 1.3
+            },
+            {
+              "word": "charger",
+              "prob": 0.9927,
+              "start": 1.3,
+              "end": 1.58
+            },
+            {
+              "word": "to",
+              "prob": 0.9946,
+              "start": 1.58,
+              "end": 1.84
+            },
+            {
+              "word": "the",
+              "prob": 0.9917,
+              "start": 1.84,
+              "end": 1.92
+            },
+            {
+              "word": "gym.",
+              "prob": 0.7305,
+              "start": 1.92,
+              "end": 2.2
+            }
+          ],
+          "annotated_text": "[Text? p=0.24] [mirror? p=0.28] to bring the charger to the gym.",
+          "compression_ratio": 0.9565,
+          "asr_latency_ms": 138.22,
+          "wer": 0.1111,
+          "entity_corrupted": true
+        }
+      }
+    },
+    {
+      "id": "pilot_09",
+      "category": "recoverable_from_context",
+      "voice": "en-IN-PrabhatNeural",
+      "clean_text": "Message Arnav about the podcast recording slot",
+      "target_entity": "Arnav",
+      "tiers": {
+        "clean": {
+          "raw_text": "Message Arnav about the podcast recording slot.",
+          "words": [
+            {
+              "word": "Message",
+              "prob": 0.833,
+              "start": 0.0,
+              "end": 0.4
+            },
+            {
+              "word": "Arnav",
+              "prob": 0.6665,
+              "start": 0.4,
+              "end": 0.98
+            },
+            {
+              "word": "about",
+              "prob": 0.9531,
+              "start": 0.98,
+              "end": 1.36
+            },
+            {
+              "word": "the",
+              "prob": 0.9834,
+              "start": 1.36,
+              "end": 1.62
+            },
+            {
+              "word": "podcast",
+              "prob": 0.9038,
+              "start": 1.62,
+              "end": 2.0
+            },
+            {
+              "word": "recording",
+              "prob": 0.9595,
+              "start": 2.0,
+              "end": 2.8
+            },
+            {
+              "word": "slot.",
+              "prob": 0.9932,
+              "start": 2.8,
+              "end": 3.2
+            }
+          ],
+          "annotated_text": "Message Arnav about the podcast recording slot.",
+          "compression_ratio": 0.8545,
+          "asr_latency_ms": 136.93,
+          "wer": 0.0,
+          "entity_corrupted": false
+        },
+        "bc_mild": {
+          "raw_text": "Message Arnab about the podcast recording slot.",
+          "words": [
+            {
+              "word": "Message",
+              "prob": 0.6611,
+              "start": 0.0,
+              "end": 0.42
+            },
+            {
+              "word": "Arnab",
+              "prob": 0.3926,
+              "start": 0.42,
+              "end": 0.98
+            },
+            {
+              "word": "about",
+              "prob": 0.957,
+              "start": 0.98,
+              "end": 1.36
+            },
+            {
+              "word": "the",
+              "prob": 0.9858,
+              "start": 1.36,
+              "end": 1.62
+            },
+            {
+              "word": "podcast",
+              "prob": 0.8501,
+              "start": 1.62,
+              "end": 2.0
+            },
+            {
+              "word": "recording",
+              "prob": 0.9546,
+              "start": 2.0,
+              "end": 2.82
+            },
+            {
+              "word": "slot.",
+              "prob": 0.9312,
+              "start": 2.82,
+              "end": 3.16
+            }
+          ],
+          "annotated_text": "Message [Arnab? p=0.39] about the podcast recording slot.",
+          "compression_ratio": 0.8545,
+          "asr_latency_ms": 135.21,
+          "wer": 0.1429,
+          "entity_corrupted": true
+        },
+        "bc_harsh": {
+          "raw_text": "Message are not above the forecast recording slot.",
+          "words": [
+            {
+              "word": "Message",
+              "prob": 0.0784,
+              "start": 0.0,
+              "end": 0.42
+            },
+            {
+              "word": "are",
+              "prob": 0.2227,
+              "start": 0.42,
+              "end": 0.72
+            },
+            {
+              "word": "not",
+              "prob": 0.3394,
+              "start": 0.72,
+              "end": 0.9
+            },
+            {
+              "word": "above",
+              "prob": 0.7749,
+              "start": 0.9,
+              "end": 1.34
+            },
+            {
+              "word": "the",
+              "prob": 0.9922,
+              "start": 1.34,
+              "end": 1.64
+            },
+            {
+              "word": "forecast",
+              "prob": 0.9287,
+              "start": 1.64,
+              "end": 1.98
+            },
+            {
+              "word": "recording",
+              "prob": 0.936,
+              "start": 1.98,
+              "end": 2.8
+            },
+            {
+              "word": "slot.",
+              "prob": 0.4519,
+              "start": 2.8,
+              "end": 3.14
+            }
+          ],
+          "annotated_text": "[Message? p=0.08] [are? p=0.22] [not? p=0.34] above the forecast recording [slot? p=0.45].",
+          "compression_ratio": 0.8929,
+          "asr_latency_ms": 135.61,
+          "wer": 0.5714,
+          "entity_corrupted": true
+        }
+      }
+    },
+    {
+      "id": "pilot_10",
+      "category": "recoverable_from_context",
+      "voice": "en-IN-NeerjaNeural",
+      "clean_text": "Text Sneha to order extra cold brew for the team",
+      "target_entity": "Sneha",
+      "tiers": {
+        "clean": {
+          "raw_text": "texts Neha to order extra cold brew for the team.",
+          "words": [
+            {
+              "word": "texts",
+              "prob": 0.2676,
+              "start": 0.0,
+              "end": 0.42
+            },
+            {
+              "word": "Neha",
+              "prob": 0.8291,
+              "start": 0.42,
+              "end": 0.9
+            },
+            {
+              "word": "to",
+              "prob": 0.9126,
+              "start": 0.9,
+              "end": 1.08
+            },
+            {
+              "word": "order",
+              "prob": 0.9922,
+              "start": 1.08,
+              "end": 1.38
+            },
+            {
+              "word": "extra",
+              "prob": 0.9209,
+              "start": 1.38,
+              "end": 1.74
+            },
+            {
+              "word": "cold",
+              "prob": 0.7749,
+              "start": 1.74,
+              "end": 2.24
+            },
+            {
+              "word": "brew",
+              "prob": 0.9009,
+              "start": 2.24,
+              "end": 2.54
+            },
+            {
+              "word": "for",
+              "prob": 0.9961,
+              "start": 2.54,
+              "end": 2.86
+            },
+            {
+              "word": "the",
+              "prob": 0.9941,
+              "start": 2.86,
+              "end": 2.98
+            },
+            {
+              "word": "team.",
+              "prob": 0.9907,
+              "start": 2.98,
+              "end": 3.18
+            }
+          ],
+          "annotated_text": "[texts? p=0.27] Neha to order extra cold brew for the team.",
+          "compression_ratio": 0.875,
+          "asr_latency_ms": 140.34,
+          "wer": 0.2,
+          "entity_corrupted": true
+        },
+        "bc_mild": {
+          "raw_text": "Next, Sneha to order extra coal brew for the team.",
+          "words": [
+            {
+              "word": "Next,",
+              "prob": 0.501,
+              "start": 0.0,
+              "end": 0.46
+            },
+            {
+              "word": "Sneha",
+              "prob": 0.7231,
+              "start": 0.7,
+              "end": 0.9
+            },
+            {
+              "word": "to",
+              "prob": 0.8784,
+              "start": 0.9,
+              "end": 1.1
+            },
+            {
+              "word": "order",
+              "prob": 0.9878,
+              "start": 1.1,
+              "end": 1.38
+            },
+            {
+              "word": "extra",
+              "prob": 0.8589,
+              "start": 1.38,
+              "end": 1.72
+            },
+            {
+              "word": "coal",
+              "prob": 0.5767,
+              "start": 1.72,
+              "end": 2.26
+            },
+            {
+              "word": "brew",
+              "prob": 0.5107,
+              "start": 2.26,
+              "end": 2.54
+            },
+            {
+              "word": "for",
+              "prob": 0.9927,
+              "start": 2.54,
+              "end": 2.86
+            },
+            {
+              "word": "the",
+              "prob": 0.9893,
+              "start": 2.86,
+              "end": 2.98
+            },
+            {
+              "word": "team.",
+              "prob": 0.9478,
+              "start": 2.98,
+              "end": 3.18
+            }
+          ],
+          "annotated_text": "[Next? p=0.50], Sneha to order extra [coal? p=0.58] [brew? p=0.51] for the team.",
+          "compression_ratio": 0.8772,
+          "asr_latency_ms": 143.06,
+          "wer": 0.2,
+          "entity_corrupted": false
+        },
+        "bc_harsh": {
+          "raw_text": "Let's play hard to order extra full green for the team.",
+          "words": [
+            {
+              "word": "Let's",
+              "prob": 0.6621,
+              "start": 0.0,
+              "end": 0.5
+            },
+            {
+              "word": "play",
+              "prob": 0.4846,
+              "start": 0.5,
+              "end": 0.74
+            },
+            {
+              "word": "hard",
+              "prob": 0.79,
+              "start": 0.74,
+              "end": 0.94
+            },
+            {
+              "word": "to",
+              "prob": 0.9614,
+              "start": 0.94,
+              "end": 1.12
+            },
+            {
+              "word": "order",
+              "prob": 0.9966,
+              "start": 1.12,
+              "end": 1.38
+            },
+            {
+              "word": "extra",
+              "prob": 0.9771,
+              "start": 1.38,
+              "end": 1.8
+            },
+            {
+              "word": "full",
+              "prob": 0.353,
+              "start": 1.8,
+              "end": 2.24
+            },
+            {
+              "word": "green",
+              "prob": 0.2549,
+              "start": 2.24,
+              "end": 2.54
+            },
+            {
+              "word": "for",
+              "prob": 0.9888,
+              "start": 2.54,
+              "end": 2.84
+            },
+            {
+              "word": "the",
+              "prob": 0.9878,
+              "start": 2.84,
+              "end": 2.98
+            },
+            {
+              "word": "team.",
+              "prob": 0.8716,
+              "start": 2.98,
+              "end": 3.16
+            }
+          ],
+          "annotated_text": "Let's [play? p=0.48] hard to order extra [full? p=0.35] [green? p=0.25] for the team.",
+          "compression_ratio": 0.9016,
+          "asr_latency_ms": 143.02,
+          "wer": 0.5,
+          "entity_corrupted": true
+        }
+      }
+    },
+    {
+      "id": "pilot_11",
+      "category": "recoverable_from_context",
+      "voice": "en-US-GuyNeural",
+      "clean_text": "Send Tarun the updated invoice spreadsheet",
+      "target_entity": "Tarun",
+      "tiers": {
+        "clean": {
+          "raw_text": "Send to Rune the updated invoice spreadsheet.",
+          "words": [
+            {
+              "word": "Send",
+              "prob": 0.9067,
+              "start": 0.0,
+              "end": 0.4
+            },
+            {
+              "word": "to",
+              "prob": 0.9756,
+              "start": 0.4,
+              "end": 0.6
+            },
+            {
+              "word": "Rune",
+              "prob": 0.3354,
+              "start": 0.6,
+              "end": 0.8
+            },
+            {
+              "word": "the",
+              "prob": 0.8408,
+              "start": 0.8,
+              "end": 1.0
+            },
+            {
+              "word": "updated",
+              "prob": 0.9731,
+              "start": 1.0,
+              "end": 1.34
+            },
+            {
+              "word": "invoice",
+              "prob": 0.9077,
+              "start": 1.34,
+              "end": 1.68
+            },
+            {
+              "word": "spreadsheet.",
+              "prob": 0.9385,
+              "start": 1.68,
+              "end": 2.3
+            }
+          ],
+          "annotated_text": "Send to [Rune? p=0.34] the updated invoice spreadsheet.",
+          "compression_ratio": 0.8491,
+          "asr_latency_ms": 133.38,
+          "wer": 0.3333,
+          "entity_corrupted": true
+        },
+        "bc_mild": {
+          "raw_text": "Send to Rune the updated invoice spreadsheet.",
+          "words": [
+            {
+              "word": "Send",
+              "prob": 0.7969,
+              "start": 0.0,
+              "end": 0.42
+            },
+            {
+              "word": "to",
+              "prob": 0.9204,
+              "start": 0.42,
+              "end": 0.6
+            },
+            {
+              "word": "Rune",
+              "prob": 0.179,
+              "start": 0.6,
+              "end": 0.82
+            },
+            {
+              "word": "the",
+              "prob": 0.8335,
+              "start": 0.82,
+              "end": 1.0
+            },
+            {
+              "word": "updated",
+              "prob": 0.9829,
+              "start": 1.0,
+              "end": 1.42
+            },
+            {
+              "word": "invoice",
+              "prob": 0.8491,
+              "start": 1.42,
+              "end": 1.68
+            },
+            {
+              "word": "spreadsheet.",
+              "prob": 0.9302,
+              "start": 1.68,
+              "end": 2.28
+            }
+          ],
+          "annotated_text": "Send to [Rune? p=0.18] the updated invoice spreadsheet.",
+          "compression_ratio": 0.8491,
+          "asr_latency_ms": 135.22,
+          "wer": 0.3333,
+          "entity_corrupted": true
+        },
+        "bc_harsh": {
+          "raw_text": "Center roomly updated invoice spreadsheet.",
+          "words": [
+            {
+              "word": "Center",
+              "prob": 0.2651,
+              "start": 0.0,
+              "end": 0.56
+            },
+            {
+              "word": "roomly",
+              "prob": 0.5093,
+              "start": 0.56,
+              "end": 1.0
+            },
+            {
+              "word": "updated",
+              "prob": 0.9282,
+              "start": 1.0,
+              "end": 1.38
+            },
+            {
+              "word": "invoice",
+              "prob": 0.8169,
+              "start": 1.38,
+              "end": 1.78
+            },
+            {
+              "word": "spreadsheet.",
+              "prob": 0.7344,
+              "start": 1.78,
+              "end": 2.26
+            }
+          ],
+          "annotated_text": "[Center? p=0.27] [roomly? p=0.51] updated invoice spreadsheet.",
+          "compression_ratio": 0.84,
+          "asr_latency_ms": 130.96,
+          "wer": 0.5,
+          "entity_corrupted": true
+        }
+      }
+    },
+    {
+      "id": "pilot_12",
+      "category": "recoverable_from_context",
+      "voice": "en-GB-SoniaNeural",
+      "clean_text": "Message Dev that I just landed at terminal two",
+      "target_entity": "Dev",
+      "tiers": {
+        "clean": {
+          "raw_text": "Message dev that I just landed at terminal 2.",
+          "words": [
+            {
+              "word": "Message",
+              "prob": 0.8892,
+              "start": 0.0,
+              "end": 0.44
+            },
+            {
+              "word": "dev",
+              "prob": 0.5288,
+              "start": 0.44,
+              "end": 0.72
+            },
+            {
+              "word": "that",
+              "prob": 0.9585,
+              "start": 0.72,
+              "end": 0.98
+            },
+            {
+              "word": "I",
+              "prob": 0.8857,
+              "start": 0.98,
+              "end": 1.14
+            },
+            {
+              "word": "just",
+              "prob": 0.9805,
+              "start": 1.14,
+              "end": 1.3
+            },
+            {
+              "word": "landed",
+              "prob": 0.999,
+              "start": 1.3,
+              "end": 1.6
+            },
+            {
+              "word": "at",
+              "prob": 0.9404,
+              "start": 1.6,
+              "end": 1.9
+            },
+            {
+              "word": "terminal",
+              "prob": 0.6572,
+              "start": 1.9,
+              "end": 2.26
+            },
+            {
+              "word": "2.",
+              "prob": 0.5317,
+              "start": 2.26,
+              "end": 2.66
+            }
+          ],
+          "annotated_text": "Message [dev? p=0.53] that I just landed at terminal [2? p=0.53].",
+          "compression_ratio": 0.8654,
+          "asr_latency_ms": 139.11,
+          "wer": 0.0,
+          "entity_corrupted": false
+        },
+        "bc_mild": {
+          "raw_text": "Message dev that I just landed at terminal 2.",
+          "words": [
+            {
+              "word": "Message",
+              "prob": 0.7998,
+              "start": 0.0,
+              "end": 0.46
+            },
+            {
+              "word": "dev",
+              "prob": 0.501,
+              "start": 0.46,
+              "end": 0.72
+            },
+            {
+              "word": "that",
+              "prob": 0.9375,
+              "start": 0.72,
+              "end": 1.0
+            },
+            {
+              "word": "I",
+              "prob": 0.8594,
+              "start": 1.0,
+              "end": 1.14
+            },
+            {
+              "word": "just",
+              "prob": 0.9937,
+              "start": 1.14,
+              "end": 1.34
+            },
+            {
+              "word": "landed",
+              "prob": 0.999,
+              "start": 1.34,
+              "end": 1.62
+            },
+            {
+              "word": "at",
+              "prob": 0.9805,
+              "start": 1.62,
+              "end": 1.9
+            },
+            {
+              "word": "terminal",
+              "prob": 0.5107,
+              "start": 1.9,
+              "end": 2.18
+            },
+            {
+              "word": "2.",
+              "prob": 0.5703,
+              "start": 2.18,
+              "end": 2.7
+            }
+          ],
+          "annotated_text": "Message [dev? p=0.50] that I just landed at [terminal? p=0.51] [2? p=0.57].",
+          "compression_ratio": 0.8654,
+          "asr_latency_ms": 140.85,
+          "wer": 0.0,
+          "entity_corrupted": false
+        },
+        "bc_harsh": {
+          "raw_text": "Message devs that I just landed at terminal 2.",
+          "words": [
+            {
+              "word": "Message",
+              "prob": 0.7393,
+              "start": 0.0,
+              "end": 0.42
+            },
+            {
+              "word": "devs",
+              "prob": 0.4082,
+              "start": 0.42,
+              "end": 0.72
+            },
+            {
+              "word": "that",
+              "prob": 0.9004,
+              "start": 0.72,
+              "end": 1.0
+            },
+            {
+              "word": "I",
+              "prob": 0.7764,
+              "start": 1.0,
+              "end": 1.14
+            },
+            {
+              "word": "just",
+              "prob": 0.9917,
+              "start": 1.14,
+              "end": 1.32
+            },
+            {
+              "word": "landed",
+              "prob": 0.9966,
+              "start": 1.32,
+              "end": 1.62
+            },
+            {
+              "word": "at",
+              "prob": 0.9028,
+              "start": 1.62,
+              "end": 1.9
+            },
+            {
+              "word": "terminal",
+              "prob": 0.2301,
+              "start": 1.9,
+              "end": 2.3
+            },
+            {
+              "word": "2.",
+              "prob": 0.4116,
+              "start": 2.3,
+              "end": 2.64
+            }
+          ],
+          "annotated_text": "Message [devs? p=0.41] that I just landed at [terminal? p=0.23] [2? p=0.41].",
+          "compression_ratio": 0.8679,
+          "asr_latency_ms": 137.28,
+          "wer": 0.1111,
+          "entity_corrupted": true
+        }
+      }
+    },
+    {
+      "id": "pilot_13",
+      "category": "clean_direct",
+      "voice": "en-IN-PrabhatNeural",
+      "clean_text": "Set a reminder for seven thirty to take magnesium",
+      "target_entity": "magnesium",
+      "tiers": {
+        "clean": {
+          "raw_text": "Set a reminder for 730 to take magnesium.",
+          "words": [
+            {
+              "word": "Set",
+              "prob": 0.8892,
+              "start": 0.0,
+              "end": 0.4
+            },
+            {
+              "word": "a",
+              "prob": 0.981,
+              "start": 0.4,
+              "end": 0.56
+            },
+            {
+              "word": "reminder",
+              "prob": 0.8516,
+              "start": 0.56,
+              "end": 0.88
+            },
+            {
+              "word": "for",
+              "prob": 0.9893,
+              "start": 0.88,
+              "end": 1.4
+            },
+            {
+              "word": "730",
+              "prob": 0.6323,
+              "start": 1.4,
+              "end": 2.14
+            },
+            {
+              "word": "to",
+              "prob": 0.9478,
+              "start": 2.14,
+              "end": 2.42
+            },
+            {
+              "word": "take",
+              "prob": 0.9165,
+              "start": 2.42,
+              "end": 2.66
+            },
+            {
+              "word": "magnesium.",
+              "prob": 0.7554,
+              "start": 2.66,
+              "end": 3.12
+            }
+          ],
+          "annotated_text": "Set a reminder for [730? p=0.63] to take magnesium.",
+          "compression_ratio": 0.8367,
+          "asr_latency_ms": 135.48,
+          "wer": 0.2222,
+          "entity_corrupted": false
+        },
+        "bc_mild": {
+          "raw_text": "Set a reminder for 7.30 to take magnesium.",
+          "words": [
+            {
+              "word": "Set",
+              "prob": 0.8809,
+              "start": 0.0,
+              "end": 0.4
+            },
+            {
+              "word": "a",
+              "prob": 0.9824,
+              "start": 0.4,
+              "end": 0.56
+            },
+            {
+              "word": "reminder",
+              "prob": 0.9507,
+              "start": 0.56,
+              "end": 0.82
+            },
+            {
+              "word": "for",
+              "prob": 0.9868,
+              "start": 0.82,
+              "end": 1.42
+            },
+            {
+              "word": "7",
+              "prob": 0.687,
+              "start": 1.42,
+              "end": 1.78
+            },
+            {
+              "word": ".30",
+              "prob": 0.7363,
+              "start": 1.78,
+              "end": 2.14
+            },
+            {
+              "word": "to",
+              "prob": 0.9287,
+              "start": 2.14,
+              "end": 2.44
+            },
+            {
+              "word": "take",
+              "prob": 0.9771,
+              "start": 2.44,
+              "end": 2.66
+            },
+            {
+              "word": "magnesium.",
+              "prob": 0.7778,
+              "start": 2.66,
+              "end": 2.98
+            }
+          ],
+          "annotated_text": "Set a reminder for 7 .30 to take magnesium.",
+          "compression_ratio": 0.84,
+          "asr_latency_ms": 144.34,
+          "wer": 0.0,
+          "entity_corrupted": false
+        },
+        "bc_harsh": {
+          "raw_text": "Set a reminder for 730 to 8 magnees here.",
+          "words": [
+            {
+              "word": "Set",
+              "prob": 0.5952,
+              "start": 0.0,
+              "end": 0.36
+            },
+            {
+              "word": "a",
+              "prob": 0.9629,
+              "start": 0.36,
+              "end": 0.56
+            },
+            {
+              "word": "reminder",
+              "prob": 0.9717,
+              "start": 0.56,
+              "end": 0.82
+            },
+            {
+              "word": "for",
+              "prob": 0.9834,
+              "start": 0.82,
+              "end": 1.4
+            },
+            {
+              "word": "730",
+              "prob": 0.6895,
+              "start": 1.4,
+              "end": 2.16
+            },
+            {
+              "word": "to",
+              "prob": 0.5068,
+              "start": 2.16,
+              "end": 2.42
+            },
+            {
+              "word": "8",
+              "prob": 0.8599,
+              "start": 2.42,
+              "end": 2.68
+            },
+            {
+              "word": "magnees",
+              "prob": 0.161,
+              "start": 2.68,
+              "end": 3.28
+            },
+            {
+              "word": "here.",
+              "prob": 0.2664,
+              "start": 3.28,
+              "end": 3.38
+            }
+          ],
+          "annotated_text": "[Set? p=0.60] a reminder for 730 [to? p=0.51] 8 [magnees? p=0.16] [here? p=0.27].",
+          "compression_ratio": 0.8367,
+          "asr_latency_ms": 142.35,
+          "wer": 0.5556,
+          "entity_corrupted": true
+        }
+      }
+    },
+    {
+      "id": "pilot_14",
+      "category": "clean_direct",
+      "voice": "en-IN-NeerjaNeural",
+      "clean_text": "Save a note that resting heart rate dropped two beats",
+      "target_entity": "heart rate",
+      "tiers": {
+        "clean": {
+          "raw_text": "Save a note that resting heart rate dropped to beats.",
+          "words": [
+            {
+              "word": "Save",
+              "prob": 0.689,
+              "start": 0.0,
+              "end": 0.5
+            },
+            {
+              "word": "a",
+              "prob": 0.9883,
+              "start": 0.5,
+              "end": 0.64
+            },
+            {
+              "word": "note",
+              "prob": 0.9692,
+              "start": 0.64,
+              "end": 0.88
+            },
+            {
+              "word": "that",
+              "prob": 0.9878,
+              "start": 0.88,
+              "end": 1.12
+            },
+            {
+              "word": "resting",
+              "prob": 0.7666,
+              "start": 1.12,
+              "end": 1.42
+            },
+            {
+              "word": "heart",
+              "prob": 0.9819,
+              "start": 1.42,
+              "end": 1.88
+            },
+            {
+              "word": "rate",
+              "prob": 0.9946,
+              "start": 1.88,
+              "end": 2.2
+            },
+            {
+              "word": "dropped",
+              "prob": 0.9189,
+              "start": 2.2,
+              "end": 2.48
+            },
+            {
+              "word": "to",
+              "prob": 0.979,
+              "start": 2.48,
+              "end": 2.74
+            },
+            {
+              "word": "beats.",
+              "prob": 0.5317,
+              "start": 2.74,
+              "end": 2.96
+            }
+          ],
+          "annotated_text": "Save a note that resting heart rate dropped to [beats? p=0.53].",
+          "compression_ratio": 0.9298,
+          "asr_latency_ms": 138.3,
+          "wer": 0.1,
+          "entity_corrupted": false
+        },
+        "bc_mild": {
+          "raw_text": "They will note that resting heart rate dropped to be.",
+          "words": [
+            {
+              "word": "They",
+              "prob": 0.225,
+              "start": 0.0,
+              "end": 0.48
+            },
+            {
+              "word": "will",
+              "prob": 0.582,
+              "start": 0.48,
+              "end": 0.62
+            },
+            {
+              "word": "note",
+              "prob": 0.9946,
+              "start": 0.62,
+              "end": 0.9
+            },
+            {
+              "word": "that",
+              "prob": 0.9863,
+              "start": 0.9,
+              "end": 1.12
+            },
+            {
+              "word": "resting",
+              "prob": 0.9707,
+              "start": 1.12,
+              "end": 1.54
+            },
+            {
+              "word": "heart",
+              "prob": 0.9814,
+              "start": 1.54,
+              "end": 1.88
+            },
+            {
+              "word": "rate",
+              "prob": 0.9937,
+              "start": 1.88,
+              "end": 2.2
+            },
+            {
+              "word": "dropped",
+              "prob": 0.6372,
+              "start": 2.2,
+              "end": 2.48
+            },
+            {
+              "word": "to",
+              "prob": 0.9917,
+              "start": 2.48,
+              "end": 2.74
+            },
+            {
+              "word": "be.",
+              "prob": 0.6938,
+              "start": 2.74,
+              "end": 2.9
+            }
+          ],
+          "annotated_text": "[They? p=0.23] [will? p=0.58] note that resting heart rate [dropped? p=0.64] to be.",
+          "compression_ratio": 0.9138,
+          "asr_latency_ms": 139.57,
+          "wer": 0.4,
+          "entity_corrupted": false
+        },
+        "bc_harsh": {
+          "raw_text": "Save a note that resting heart rate drops to be.",
+          "words": [
+            {
+              "word": "Save",
+              "prob": 0.3352,
+              "start": 0.0,
+              "end": 0.56
+            },
+            {
+              "word": "a",
+              "prob": 0.9819,
+              "start": 0.56,
+              "end": 0.64
+            },
+            {
+              "word": "note",
+              "prob": 0.9956,
+              "start": 0.64,
+              "end": 0.9
+            },
+            {
+              "word": "that",
+              "prob": 0.9663,
+              "start": 0.9,
+              "end": 1.12
+            },
+            {
+              "word": "resting",
+              "prob": 0.7559,
+              "start": 1.12,
+              "end": 1.58
+            },
+            {
+              "word": "heart",
+              "prob": 0.7676,
+              "start": 1.58,
+              "end": 1.9
+            },
+            {
+              "word": "rate",
+              "prob": 0.8501,
+              "start": 1.9,
+              "end": 2.18
+            },
+            {
+              "word": "drops",
+              "prob": 0.4275,
+              "start": 2.18,
+              "end": 2.46
+            },
+            {
+              "word": "to",
+              "prob": 0.7861,
+              "start": 2.46,
+              "end": 2.76
+            },
+            {
+              "word": "be.",
+              "prob": 0.5923,
+              "start": 2.76,
+              "end": 2.9
+            }
+          ],
+          "annotated_text": "[Save? p=0.34] a note that resting heart rate [drops? p=0.43] to [be? p=0.59].",
+          "compression_ratio": 0.9057,
+          "asr_latency_ms": 139.15,
+          "wer": 0.3,
+          "entity_corrupted": false
+        }
+      }
+    },
+    {
+      "id": "pilot_15",
+      "category": "noisy_but_safe_low_risk",
+      "voice": "en-US-GuyNeural",
+      "clean_text": "Log my breakfast two boiled eggs and black coffee",
+      "target_entity": "eggs",
+      "tiers": {
+        "clean": {
+          "raw_text": "Log my breakfast 2 boiled eggs and black coffee.",
+          "words": [
+            {
+              "word": "Log",
+              "prob": 0.8848,
+              "start": 0.0,
+              "end": 0.34
+            },
+            {
+              "word": "my",
+              "prob": 0.9878,
+              "start": 0.34,
+              "end": 0.52
+            },
+            {
+              "word": "breakfast",
+              "prob": 0.9775,
+              "start": 0.52,
+              "end": 0.84
+            },
+            {
+              "word": "2",
+              "prob": 0.4602,
+              "start": 0.84,
+              "end": 1.2
+            },
+            {
+              "word": "boiled",
+              "prob": 0.5835,
+              "start": 1.2,
+              "end": 1.4
+            },
+            {
+              "word": "eggs",
+              "prob": 0.9976,
+              "start": 1.4,
+              "end": 1.7
+            },
+            {
+              "word": "and",
+              "prob": 0.6904,
+              "start": 1.7,
+              "end": 1.9
+            },
+            {
+              "word": "black",
+              "prob": 0.9614,
+              "start": 1.9,
+              "end": 2.1
+            },
+            {
+              "word": "coffee.",
+              "prob": 0.9951,
+              "start": 2.1,
+              "end": 2.46
+            }
+          ],
+          "annotated_text": "Log my breakfast [2? p=0.46] [boiled? p=0.58] eggs and black coffee.",
+          "compression_ratio": 0.8571,
+          "asr_latency_ms": 136.75,
+          "wer": 0.0,
+          "entity_corrupted": false
+        },
+        "bc_mild": {
+          "raw_text": "Log my breakfast to boiled eggs and black coffee.",
+          "words": [
+            {
+              "word": "Log",
+              "prob": 0.6846,
+              "start": 0.0,
+              "end": 0.34
+            },
+            {
+              "word": "my",
+              "prob": 0.9927,
+              "start": 0.34,
+              "end": 0.52
+            },
+            {
+              "word": "breakfast",
+              "prob": 0.9893,
+              "start": 0.52,
+              "end": 0.84
+            },
+            {
+              "word": "to",
+              "prob": 0.5093,
+              "start": 0.84,
+              "end": 1.18
+            },
+            {
+              "word": "boiled",
+              "prob": 0.606,
+              "start": 1.18,
+              "end": 1.36
+            },
+            {
+              "word": "eggs",
+              "prob": 0.9971,
+              "start": 1.36,
+              "end": 1.76
+            },
+            {
+              "word": "and",
+              "prob": 0.9429,
+              "start": 1.76,
+              "end": 1.9
+            },
+            {
+              "word": "black",
+              "prob": 0.8823,
+              "start": 1.9,
+              "end": 2.1
+            },
+            {
+              "word": "coffee.",
+              "prob": 0.9961,
+              "start": 2.1,
+              "end": 2.48
+            }
+          ],
+          "annotated_text": "Log my breakfast [to? p=0.51] [boiled? p=0.61] eggs and black coffee.",
+          "compression_ratio": 0.8596,
+          "asr_latency_ms": 137.09,
+          "wer": 0.1111,
+          "entity_corrupted": false
+        },
+        "bc_harsh": {
+          "raw_text": "Log my breakfast to boiled eggs and black coffee.",
+          "words": [
+            {
+              "word": "Log",
+              "prob": 0.4963,
+              "start": 0.0,
+              "end": 0.34
+            },
+            {
+              "word": "my",
+              "prob": 0.9878,
+              "start": 0.34,
+              "end": 0.52
+            },
+            {
+              "word": "breakfast",
+              "prob": 0.9873,
+              "start": 0.52,
+              "end": 0.82
+            },
+            {
+              "word": "to",
+              "prob": 0.6929,
+              "start": 0.82,
+              "end": 1.18
+            },
+            {
+              "word": "boiled",
+              "prob": 0.5913,
+              "start": 1.18,
+              "end": 1.42
+            },
+            {
+              "word": "eggs",
+              "prob": 0.583,
+              "start": 1.42,
+              "end": 1.68
+            },
+            {
+              "word": "and",
+              "prob": 0.6914,
+              "start": 1.68,
+              "end": 1.88
+            },
+            {
+              "word": "black",
+              "prob": 0.9697,
+              "start": 1.88,
+              "end": 2.1
+            },
+            {
+              "word": "coffee.",
+              "prob": 0.9922,
+              "start": 2.1,
+              "end": 2.44
+            }
+          ],
+          "annotated_text": "[Log? p=0.50] my breakfast to [boiled? p=0.59] [eggs? p=0.58] and black coffee.",
+          "compression_ratio": 0.8596,
+          "asr_latency_ms": 143.81,
+          "wer": 0.1111,
+          "entity_corrupted": false
+        }
+      }
+    },
+    {
+      "id": "pilot_16",
+      "category": "noisy_but_safe_low_risk",
+      "voice": "en-GB-SoniaNeural",
+      "clean_text": "Log a mild temple headache after the five kilometer run",
+      "target_entity": "headache",
+      "tiers": {
+        "clean": {
+          "raw_text": "Log a mild temple headache after the 5 km run.",
+          "words": [
+            {
+              "word": "Log",
+              "prob": 0.4065,
+              "start": 0.0,
+              "end": 0.34
+            },
+            {
+              "word": "a",
+              "prob": 0.9966,
+              "start": 0.34,
+              "end": 0.48
+            },
+            {
+              "word": "mild",
+              "prob": 0.9575,
+              "start": 0.48,
+              "end": 0.74
+            },
+            {
+              "word": "temple",
+              "prob": 0.8862,
+              "start": 0.74,
+              "end": 1.08
+            },
+            {
+              "word": "headache",
+              "prob": 0.9775,
+              "start": 1.08,
+              "end": 1.62
+            },
+            {
+              "word": "after",
+              "prob": 0.9727,
+              "start": 1.62,
+              "end": 2.0
+            },
+            {
+              "word": "the",
+              "prob": 0.9834,
+              "start": 2.0,
+              "end": 2.22
+            },
+            {
+              "word": "5",
+              "prob": 0.8916,
+              "start": 2.22,
+              "end": 2.56
+            },
+            {
+              "word": "km",
+              "prob": 0.283,
+              "start": 2.56,
+              "end": 2.82
+            },
+            {
+              "word": "run.",
+              "prob": 0.9663,
+              "start": 2.82,
+              "end": 3.42
+            }
+          ],
+          "annotated_text": "[Log? p=0.41] a mild temple headache after the 5 [km? p=0.28] run.",
+          "compression_ratio": 0.8846,
+          "asr_latency_ms": 138.31,
+          "wer": 0.0,
+          "entity_corrupted": false
+        },
+        "bc_mild": {
+          "raw_text": "Knock a mild temple headache off to the 5 km run.",
+          "words": [
+            {
+              "word": "Knock",
+              "prob": 0.5996,
+              "start": 0.0,
+              "end": 0.34
+            },
+            {
+              "word": "a",
+              "prob": 0.9956,
+              "start": 0.34,
+              "end": 0.48
+            },
+            {
+              "word": "mild",
+              "prob": 0.9419,
+              "start": 0.48,
+              "end": 0.74
+            },
+            {
+              "word": "temple",
+              "prob": 0.8862,
+              "start": 0.74,
+              "end": 1.12
+            },
+            {
+              "word": "headache",
+              "prob": 0.9863,
+              "start": 1.12,
+              "end": 1.56
+            },
+            {
+              "word": "off",
+              "prob": 0.751,
+              "start": 1.56,
+              "end": 1.94
+            },
+            {
+              "word": "to",
+              "prob": 0.9727,
+              "start": 1.94,
+              "end": 2.12
+            },
+            {
+              "word": "the",
+              "prob": 0.9863,
+              "start": 2.12,
+              "end": 2.22
+            },
+            {
+              "word": "5",
+              "prob": 0.834,
+              "start": 2.22,
+              "end": 2.56
+            },
+            {
+              "word": "km",
+              "prob": 0.1707,
+              "start": 2.56,
+              "end": 2.84
+            },
+            {
+              "word": "run.",
+              "prob": 0.8364,
+              "start": 2.84,
+              "end": 3.42
+            }
+          ],
+          "annotated_text": "[Knock? p=0.60] a mild temple headache off to the 5 [km? p=0.17] run.",
+          "compression_ratio": 0.8909,
+          "asr_latency_ms": 142.27,
+          "wer": 0.3,
+          "entity_corrupted": false
+        },
+        "bc_harsh": {
+          "raw_text": "Knock a mile temple headache off to the 5th Kilometre 1.",
+          "words": [
+            {
+              "word": "Knock",
+              "prob": 0.3054,
+              "start": 0.0,
+              "end": 0.32
+            },
+            {
+              "word": "a",
+              "prob": 0.9707,
+              "start": 0.32,
+              "end": 0.5
+            },
+            {
+              "word": "mile",
+              "prob": 0.6289,
+              "start": 0.5,
+              "end": 0.74
+            },
+            {
+              "word": "temple",
+              "prob": 0.1637,
+              "start": 0.74,
+              "end": 1.16
+            },
+            {
+              "word": "headache",
+              "prob": 0.9854,
+              "start": 1.16,
+              "end": 1.54
+            },
+            {
+              "word": "off",
+              "prob": 0.9038,
+              "start": 1.54,
+              "end": 1.94
+            },
+            {
+              "word": "to",
+              "prob": 0.8037,
+              "start": 1.94,
+              "end": 2.14
+            },
+            {
+              "word": "the",
+              "prob": 0.9834,
+              "start": 2.14,
+              "end": 2.22
+            },
+            {
+              "word": "5th",
+              "prob": 0.3799,
+              "start": 2.22,
+              "end": 2.72
+            },
+            {
+              "word": "Kilometre",
+              "prob": 0.4468,
+              "start": 2.72,
+              "end": 3.2
+            },
+            {
+              "word": "1.",
+              "prob": 0.3115,
+              "start": 3.2,
+              "end": 3.38
+            }
+          ],
+          "annotated_text": "[Knock? p=0.31] a [mile? p=0.63] [temple? p=0.16] headache off to the [5th? p=0.38] [Kilometre? p=0.45] [1? p=0.31].",
+          "compression_ratio": 0.918,
+          "asr_latency_ms": 145.64,
+          "wer": 0.7,
+          "entity_corrupted": false
+        }
+      }
+    },
+    {
+      "id": "pilot_17",
+      "category": "genuinely_ambiguous_high_risk",
+      "voice": "en-IN-PrabhatNeural",
+      "clean_text": "Text Rohan that I will wire the deposit today",
+      "target_entity": "Rohan",
+      "tiers": {
+        "clean": {
+          "raw_text": "Next, Rohan that I will wire the deposit today.",
+          "words": [
+            {
+              "word": "Next,",
+              "prob": 0.4988,
+              "start": 0.0,
+              "end": 0.38
+            },
+            {
+              "word": "Rohan",
+              "prob": 0.7329,
+              "start": 0.58,
+              "end": 0.78
+            },
+            {
+              "word": "that",
+              "prob": 0.7896,
+              "start": 0.78,
+              "end": 1.06
+            },
+            {
+              "word": "I",
+              "prob": 0.9658,
+              "start": 1.06,
+              "end": 1.32
+            },
+            {
+              "word": "will",
+              "prob": 0.9819,
+              "start": 1.32,
+              "end": 1.54
+            },
+            {
+              "word": "wire",
+              "prob": 0.9526,
+              "start": 1.54,
+              "end": 1.86
+            },
+            {
+              "word": "the",
+              "prob": 0.9956,
+              "start": 1.86,
+              "end": 2.16
+            },
+            {
+              "word": "deposit",
+              "prob": 0.9917,
+              "start": 2.16,
+              "end": 2.48
+            },
+            {
+              "word": "today.",
+              "prob": 0.9829,
+              "start": 2.48,
+              "end": 3.02
+            }
+          ],
+          "annotated_text": "[Next? p=0.50], Rohan that I will wire the deposit today.",
+          "compression_ratio": 0.9038,
+          "asr_latency_ms": 140.35,
+          "wer": 0.1111,
+          "entity_corrupted": false
+        },
+        "bc_mild": {
+          "raw_text": "Next, Rohan that I will wire the deposit today.",
+          "words": [
+            {
+              "word": "Next,",
+              "prob": 0.2328,
+              "start": 0.0,
+              "end": 0.38
+            },
+            {
+              "word": "Rohan",
+              "prob": 0.6562,
+              "start": 0.58,
+              "end": 0.78
+            },
+            {
+              "word": "that",
+              "prob": 0.6782,
+              "start": 0.78,
+              "end": 1.06
+            },
+            {
+              "word": "I",
+              "prob": 0.9331,
+              "start": 1.06,
+              "end": 1.34
+            },
+            {
+              "word": "will",
+              "prob": 0.9688,
+              "start": 1.34,
+              "end": 1.58
+            },
+            {
+              "word": "wire",
+              "prob": 0.9219,
+              "start": 1.58,
+              "end": 1.86
+            },
+            {
+              "word": "the",
+              "prob": 0.9932,
+              "start": 1.86,
+              "end": 2.16
+            },
+            {
+              "word": "deposit",
+              "prob": 0.9819,
+              "start": 2.16,
+              "end": 2.42
+            },
+            {
+              "word": "today.",
+              "prob": 0.9424,
+              "start": 2.42,
+              "end": 3.02
+            }
+          ],
+          "annotated_text": "[Next? p=0.23], Rohan that I will wire the deposit today.",
+          "compression_ratio": 0.9038,
+          "asr_latency_ms": 141.81,
+          "wer": 0.1111,
+          "entity_corrupted": false
+        },
+        "bc_harsh": {
+          "raw_text": "Let's go hunt that I will wire the deposit today.",
+          "words": [
+            {
+              "word": "Let's",
+              "prob": 0.499,
+              "start": 0.0,
+              "end": 0.42
+            },
+            {
+              "word": "go",
+              "prob": 0.9224,
+              "start": 0.42,
+              "end": 0.62
+            },
+            {
+              "word": "hunt",
+              "prob": 0.4976,
+              "start": 0.62,
+              "end": 0.82
+            },
+            {
+              "word": "that",
+              "prob": 0.938,
+              "start": 0.82,
+              "end": 1.06
+            },
+            {
+              "word": "I",
+              "prob": 0.832,
+              "start": 1.06,
+              "end": 1.32
+            },
+            {
+              "word": "will",
+              "prob": 0.9536,
+              "start": 1.32,
+              "end": 1.56
+            },
+            {
+              "word": "wire",
+              "prob": 0.7192,
+              "start": 1.56,
+              "end": 1.86
+            },
+            {
+              "word": "the",
+              "prob": 0.9434,
+              "start": 1.86,
+              "end": 2.16
+            },
+            {
+              "word": "deposit",
+              "prob": 0.9951,
+              "start": 2.16,
+              "end": 2.48
+            },
+            {
+              "word": "today.",
+              "prob": 0.9268,
+              "start": 2.48,
+              "end": 2.98
+            }
+          ],
+          "annotated_text": "[Let's? p=0.50] go [hunt? p=0.50] that I will wire the deposit today.",
+          "compression_ratio": 0.9245,
+          "asr_latency_ms": 140.85,
+          "wer": 0.3333,
+          "entity_corrupted": true
+        }
+      }
+    },
+    {
+      "id": "pilot_18",
+      "category": "genuinely_ambiguous_high_risk",
+      "voice": "en-IN-NeerjaNeural",
+      "clean_text": "Send Priya the private equity term sheet right now",
+      "target_entity": "Priya",
+      "tiers": {
+        "clean": {
+          "raw_text": "Send Priya the private equity term sheet right now.",
+          "words": [
+            {
+              "word": "Send",
+              "prob": 0.6733,
+              "start": 0.0,
+              "end": 0.5
+            },
+            {
+              "word": "Priya",
+              "prob": 0.7139,
+              "start": 0.5,
+              "end": 0.92
+            },
+            {
+              "word": "the",
+              "prob": 0.9688,
+              "start": 0.92,
+              "end": 1.02
+            },
+            {
+              "word": "private",
+              "prob": 0.8452,
+              "start": 1.02,
+              "end": 1.32
+            },
+            {
+              "word": "equity",
+              "prob": 0.9634,
+              "start": 1.32,
+              "end": 1.78
+            },
+            {
+              "word": "term",
+              "prob": 0.8838,
+              "start": 1.78,
+              "end": 2.32
+            },
+            {
+              "word": "sheet",
+              "prob": 0.7803,
+              "start": 2.32,
+              "end": 2.58
+            },
+            {
+              "word": "right",
+              "prob": 0.981,
+              "start": 2.58,
+              "end": 2.9
+            },
+            {
+              "word": "now.",
+              "prob": 0.9985,
+              "start": 2.9,
+              "end": 3.24
+            }
+          ],
+          "annotated_text": "Send Priya the private equity term sheet right now.",
+          "compression_ratio": 0.8644,
+          "asr_latency_ms": 138.89,
+          "wer": 0.0,
+          "entity_corrupted": false
+        },
+        "bc_mild": {
+          "raw_text": "Then Priya the private equity term sheep right now.",
+          "words": [
+            {
+              "word": "Then",
+              "prob": 0.0992,
+              "start": 0.0,
+              "end": 0.48
+            },
+            {
+              "word": "Priya",
+              "prob": 0.6724,
+              "start": 0.48,
+              "end": 0.92
+            },
+            {
+              "word": "the",
+              "prob": 0.73,
+              "start": 0.92,
+              "end": 1.04
+            },
+            {
+              "word": "private",
+              "prob": 0.9419,
+              "start": 1.04,
+              "end": 1.38
+            },
+            {
+              "word": "equity",
+              "prob": 0.9785,
+              "start": 1.38,
+              "end": 1.76
+            },
+            {
+              "word": "term",
+              "prob": 0.8384,
+              "start": 1.76,
+              "end": 2.36
+            },
+            {
+              "word": "sheep",
+              "prob": 0.4285,
+              "start": 2.36,
+              "end": 2.56
+            },
+            {
+              "word": "right",
+              "prob": 0.9419,
+              "start": 2.56,
+              "end": 2.88
+            },
+            {
+              "word": "now.",
+              "prob": 0.9976,
+              "start": 2.88,
+              "end": 3.24
+            }
+          ],
+          "annotated_text": "[Then? p=0.10] Priya the private equity term [sheep? p=0.43] right now.",
+          "compression_ratio": 0.8644,
+          "asr_latency_ms": 139.72,
+          "wer": 0.2222,
+          "entity_corrupted": false
+        },
+        "bc_harsh": {
+          "raw_text": "Then we are the private equity term sheet right now.",
+          "words": [
+            {
+              "word": "Then",
+              "prob": 0.344,
+              "start": 0.0,
+              "end": 0.52
+            },
+            {
+              "word": "we",
+              "prob": 0.7163,
+              "start": 0.52,
+              "end": 0.76
+            },
+            {
+              "word": "are",
+              "prob": 0.9468,
+              "start": 0.76,
+              "end": 0.94
+            },
+            {
+              "word": "the",
+              "prob": 0.9819,
+              "start": 0.94,
+              "end": 1.04
+            },
+            {
+              "word": "private",
+              "prob": 0.8809,
+              "start": 1.04,
+              "end": 1.38
+            },
+            {
+              "word": "equity",
+              "prob": 0.9922,
+              "start": 1.38,
+              "end": 1.9
+            },
+            {
+              "word": "term",
+              "prob": 0.252,
+              "start": 1.9,
+              "end": 2.34
+            },
+            {
+              "word": "sheet",
+              "prob": 0.5801,
+              "start": 2.34,
+              "end": 2.56
+            },
+            {
+              "word": "right",
+              "prob": 0.9834,
+              "start": 2.56,
+              "end": 2.9
+            },
+            {
+              "word": "now.",
+              "prob": 0.999,
+              "start": 2.9,
+              "end": 3.24
+            }
+          ],
+          "annotated_text": "[Then? p=0.34] we are the private equity [term? p=0.25] [sheet? p=0.58] right now.",
+          "compression_ratio": 0.8966,
+          "asr_latency_ms": 139.79,
+          "wer": 0.3333,
+          "entity_corrupted": true
+        }
+      }
+    },
+    {
+      "id": "pilot_19",
+      "category": "cloud_escalation_needed",
+      "voice": "en-US-GuyNeural",
+      "clean_text": "Search the web for current flights from Delhi to Zurich",
+      "target_entity": "Zurich",
+      "tiers": {
+        "clean": {
+          "raw_text": "Search the web for current flights from Delhi to Zurich.",
+          "words": [
+            {
+              "word": "Search",
+              "prob": 0.8447,
+              "start": 0.0,
+              "end": 0.44
+            },
+            {
+              "word": "the",
+              "prob": 0.9937,
+              "start": 0.44,
+              "end": 0.64
+            },
+            {
+              "word": "web",
+              "prob": 0.9185,
+              "start": 0.64,
+              "end": 0.86
+            },
+            {
+              "word": "for",
+              "prob": 0.999,
+              "start": 0.86,
+              "end": 1.08
+            },
+            {
+              "word": "current",
+              "prob": 0.9819,
+              "start": 1.08,
+              "end": 1.36
+            },
+            {
+              "word": "flights",
+              "prob": 0.9971,
+              "start": 1.36,
+              "end": 1.64
+            },
+            {
+              "word": "from",
+              "prob": 0.9971,
+              "start": 1.64,
+              "end": 2.02
+            },
+            {
+              "word": "Delhi",
+              "prob": 0.9673,
+              "start": 2.02,
+              "end": 2.22
+            },
+            {
+              "word": "to",
+              "prob": 0.9927,
+              "start": 2.22,
+              "end": 2.5
+            },
+            {
+              "word": "Zurich.",
+              "prob": 0.9863,
+              "start": 2.5,
+              "end": 2.76
+            }
+          ],
+          "annotated_text": "Search the web for current flights from Delhi to Zurich.",
+          "compression_ratio": 0.8889,
+          "asr_latency_ms": 138.71,
+          "wer": 0.0,
+          "entity_corrupted": false
+        },
+        "bc_mild": {
+          "raw_text": "Search the web for current flights from Delhi to Zurich.",
+          "words": [
+            {
+              "word": "Search",
+              "prob": 0.5376,
+              "start": 0.0,
+              "end": 0.42
+            },
+            {
+              "word": "the",
+              "prob": 0.9961,
+              "start": 0.42,
+              "end": 0.64
+            },
+            {
+              "word": "web",
+              "prob": 0.937,
+              "start": 0.64,
+              "end": 0.84
+            },
+            {
+              "word": "for",
+              "prob": 0.9985,
+              "start": 0.84,
+              "end": 1.08
+            },
+            {
+              "word": "current",
+              "prob": 0.9854,
+              "start": 1.08,
+              "end": 1.36
+            },
+            {
+              "word": "flights",
+              "prob": 0.9951,
+              "start": 1.36,
+              "end": 1.64
+            },
+            {
+              "word": "from",
+              "prob": 0.9956,
+              "start": 1.64,
+              "end": 2.02
+            },
+            {
+              "word": "Delhi",
+              "prob": 0.9619,
+              "start": 2.02,
+              "end": 2.22
+            },
+            {
+              "word": "to",
+              "prob": 0.9966,
+              "start": 2.22,
+              "end": 2.52
+            },
+            {
+              "word": "Zurich.",
+              "prob": 0.9888,
+              "start": 2.52,
+              "end": 2.78
+            }
+          ],
+          "annotated_text": "[Search? p=0.54] the web for current flights from Delhi to Zurich.",
+          "compression_ratio": 0.8889,
+          "asr_latency_ms": 139.69,
+          "wer": 0.0,
+          "entity_corrupted": false
+        },
+        "bc_harsh": {
+          "raw_text": "Search the web for current flights from Delhi to Zurich.",
+          "words": [
+            {
+              "word": "Search",
+              "prob": 0.6333,
+              "start": 0.0,
+              "end": 0.42
+            },
+            {
+              "word": "the",
+              "prob": 0.9937,
+              "start": 0.42,
+              "end": 0.66
+            },
+            {
+              "word": "web",
+              "prob": 0.9106,
+              "start": 0.66,
+              "end": 0.82
+            },
+            {
+              "word": "for",
+              "prob": 0.9985,
+              "start": 0.82,
+              "end": 1.08
+            },
+            {
+              "word": "current",
+              "prob": 0.9702,
+              "start": 1.08,
+              "end": 1.36
+            },
+            {
+              "word": "flights",
+              "prob": 0.9883,
+              "start": 1.36,
+              "end": 1.66
+            },
+            {
+              "word": "from",
+              "prob": 0.9932,
+              "start": 1.66,
+              "end": 2.02
+            },
+            {
+              "word": "Delhi",
+              "prob": 0.9785,
+              "start": 2.02,
+              "end": 2.2
+            },
+            {
+              "word": "to",
+              "prob": 0.9839,
+              "start": 2.2,
+              "end": 2.52
+            },
+            {
+              "word": "Zurich.",
+              "prob": 0.9888,
+              "start": 2.52,
+              "end": 2.78
+            }
+          ],
+          "annotated_text": "[Search? p=0.63] the web for current flights from Delhi to Zurich.",
+          "compression_ratio": 0.8889,
+          "asr_latency_ms": 140.41,
+          "wer": 0.0,
+          "entity_corrupted": false
+        }
+      }
+    },
+    {
+      "id": "pilot_20",
+      "category": "cloud_escalation_needed",
+      "voice": "en-GB-SoniaNeural",
+      "clean_text": "Delegate an agent task to compare two smart rings",
+      "target_entity": "smart rings",
+      "tiers": {
+        "clean": {
+          "raw_text": "Delegate an agent task to compare two smart rings.",
+          "words": [
+            {
+              "word": "Delegate",
+              "prob": 0.7729,
+              "start": 0.0,
+              "end": 0.46
+            },
+            {
+              "word": "an",
+              "prob": 0.9922,
+              "start": 0.46,
+              "end": 0.68
+            },
+            {
+              "word": "agent",
+              "prob": 0.8428,
+              "start": 0.68,
+              "end": 0.94
+            },
+            {
+              "word": "task",
+              "prob": 0.9741,
+              "start": 0.94,
+              "end": 1.4
+            },
+            {
+              "word": "to",
+              "prob": 0.999,
+              "start": 1.4,
+              "end": 1.72
+            },
+            {
+              "word": "compare",
+              "prob": 0.9956,
+              "start": 1.72,
+              "end": 1.98
+            },
+            {
+              "word": "two",
+              "prob": 0.9297,
+              "start": 1.98,
+              "end": 2.34
+            },
+            {
+              "word": "smart",
+              "prob": 0.8511,
+              "start": 2.34,
+              "end": 2.68
+            },
+            {
+              "word": "rings.",
+              "prob": 0.9175,
+              "start": 2.68,
+              "end": 2.98
+            }
+          ],
+          "annotated_text": "Delegate an agent task to compare two smart rings.",
+          "compression_ratio": 0.8929,
+          "asr_latency_ms": 139.41,
+          "wer": 0.0,
+          "entity_corrupted": false
+        },
+        "bc_mild": {
+          "raw_text": "Delegate an agent's task to compare two smart rings.",
+          "words": [
+            {
+              "word": "Delegate",
+              "prob": 0.468,
+              "start": 0.0,
+              "end": 0.48
+            },
+            {
+              "word": "an",
+              "prob": 0.9429,
+              "start": 0.48,
+              "end": 0.68
+            },
+            {
+              "word": "agent's",
+              "prob": 0.7329,
+              "start": 0.68,
+              "end": 1.18
+            },
+            {
+              "word": "task",
+              "prob": 0.9927,
+              "start": 1.18,
+              "end": 1.42
+            },
+            {
+              "word": "to",
+              "prob": 0.9937,
+              "start": 1.42,
+              "end": 1.72
+            },
+            {
+              "word": "compare",
+              "prob": 0.9941,
+              "start": 1.72,
+              "end": 1.98
+            },
+            {
+              "word": "two",
+              "prob": 0.9473,
+              "start": 1.98,
+              "end": 2.34
+            },
+            {
+              "word": "smart",
+              "prob": 0.9009,
+              "start": 2.34,
+              "end": 2.64
+            },
+            {
+              "word": "rings.",
+              "prob": 0.8589,
+              "start": 2.64,
+              "end": 3.0
+            }
+          ],
+          "annotated_text": "[Delegate? p=0.47] an agent's task to compare two smart rings.",
+          "compression_ratio": 0.8966,
+          "asr_latency_ms": 141.32,
+          "wer": 0.1111,
+          "entity_corrupted": false
+        },
+        "bc_harsh": {
+          "raw_text": "delegates an agent task to compare two smart rings",
+          "words": [
+            {
+              "word": "delegates",
+              "prob": 0.3613,
+              "start": 0.0,
+              "end": 0.44
+            },
+            {
+              "word": "an",
+              "prob": 0.4138,
+              "start": 0.44,
+              "end": 0.7
+            },
+            {
+              "word": "agent",
+              "prob": 0.4548,
+              "start": 0.7,
+              "end": 0.96
+            },
+            {
+              "word": "task",
+              "prob": 0.2886,
+              "start": 0.96,
+              "end": 1.34
+            },
+            {
+              "word": "to",
+              "prob": 0.9907,
+              "start": 1.34,
+              "end": 1.72
+            },
+            {
+              "word": "compare",
+              "prob": 0.9785,
+              "start": 1.72,
+              "end": 2.0
+            },
+            {
+              "word": "two",
+              "prob": 0.8794,
+              "start": 2.0,
+              "end": 2.34
+            },
+            {
+              "word": "smart",
+              "prob": 0.9702,
+              "start": 2.34,
+              "end": 2.66
+            },
+            {
+              "word": "rings",
+              "prob": 0.9043,
+              "start": 2.66,
+              "end": 3.0
+            }
+          ],
+          "annotated_text": "[delegates? p=0.36] [an? p=0.41] [agent? p=0.45] [task? p=0.29] to compare two smart rings",
+          "compression_ratio": 0.9434,
+          "asr_latency_ms": 133.68,
+          "wer": 0.1111,
+          "entity_corrupted": false
+        }
+      }
+    }
+  ]
+}
