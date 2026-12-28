@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store
+data/audio/
+data/pilot/*.wav
+data/pilot/*.opus
+data/pilot/*.mp3
+adapters/
+*.safetensors
+*.npz
