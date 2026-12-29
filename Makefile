@@ -33,3 +33,6 @@ record-ood:
 
 lint:
 	$(UV) run ruff check src tests scripts
+
+live-demo:
+	$(PY) scripts/live_demo_server.py
