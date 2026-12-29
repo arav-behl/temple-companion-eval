@@ -1,0 +1,4682 @@
+{
+  "arm": "arm_3_g",
+  "label": "Arm 3+G (RFT+Shift-Left+Graph)",
+  "metrics": {
+    "n_pairs": 20,
+    "n_counterexamples": 20,
+    "RER_S1": 0.9,
+    "RER_S2": 1.0,
+    "RER_drop_abs": -0.1,
+    "GFRR": 0.0,
+    "false_rewrites": 0,
+    "session2b_TSR": 0.9,
+    "gfrr_under_5pct": true
+  },
+  "graph_snapshot": {
+    "phonetic_confusion_edges": [
+      {
+        "persona_id": "M1",
+        "heard_norm": "tahy",
+        "intended_entity_id": "M1_c01",
+        "intended_name": "Sahil Varma",
+        "allowed_tools_json": "[\"send_message\"]",
+        "context_tags_json": "[]",
+        "count": 1,
+        "confidence": 0.92
+      },
+      {
+        "persona_id": "M1",
+        "heard_norm": "tank",
+        "intended_entity_id": "M1_c03",
+        "intended_name": "Gautam Bhasin",
+        "allowed_tools_json": "[\"send_message\"]",
+        "context_tags_json": "[]",
+        "count": 1,
+        "confidence": 0.92
+      },
+      {
+        "persona_id": "M1",
+        "heard_norm": "case",
+        "intended_entity_id": "M1_c05",
+        "intended_name": "Keshav Raina",
+        "allowed_tools_json": "[\"send_message\"]",
+        "context_tags_json": "[]",
+        "count": 1,
+        "confidence": 0.92
+      },
+      {
+        "persona_id": "M1",
+        "heard_norm": "vina",
+        "intended_entity_id": "M1_c07",
+        "intended_name": "Vinay Kothari",
+        "allowed_tools_json": "[\"send_message\"]",
+        "context_tags_json": "[]",
+        "count": 1,
+        "confidence": 0.92
+      },
+      {
+        "persona_id": "M1",
+        "heard_norm": "alos",
+        "intended_entity_id": "M1_c09",
+        "intended_name": "Alok Bhardwaj",
+        "allowed_tools_json": "[\"send_message\"]",
+        "context_tags_json": "[]",
+        "count": 1,
+        "confidence": 0.92
+      },
+      {
+        "persona_id": "M2",
+        "heard_norm": "bhavana",
+        "intended_entity_id": "M2_c01",
+        "intended_name": "Bhavna Taneja",
+        "allowed_tools_json": "[\"send_message\"]",
+        "context_tags_json": "[]",
+        "count": 1,
+        "confidence": 0.92
+      },
+      {
+        "persona_id": "M2",
+        "heard_norm": "looks",
+        "intended_entity_id": "M2_c03",
+        "intended_name": "Lakshmi Narayanan",
+        "allowed_tools_json": "[\"send_message\"]",
+        "context_tags_json": "[]",
+        "count": 1,
+        "confidence": 0.92
+      },
+      {
+        "persona_id": "M2",
+        "heard_norm": "jackass",
+        "intended_entity_id": "M2_c05",
+        "intended_name": "Akash Jindal",
+        "allowed_tools_json": "[\"send_message\"]",
+        "context_tags_json": "[]",
+        "count": 1,
+        "confidence": 0.92
+      },
+      {
+        "persona_id": "M2",
+        "heard_norm": "slowly",
+        "intended_entity_id": "M2_c07",
+        "intended_name": "Saloni Mathur",
+        "allowed_tools_json": "[\"send_message\"]",
+        "context_tags_json": "[]",
+        "count": 1,
+        "confidence": 0.92
+      },
+      {
+        "persona_id": "M2",
+        "heard_norm": "comment",
+        "intended_entity_id": "M2_c09",
+        "intended_name": "Komal Nagpal",
+        "allowed_tools_json": "[\"send_message\"]",
+        "context_tags_json": "[]",
+        "count": 1,
+        "confidence": 0.92
+      },
+      {
+        "persona_id": "M3",
+        "heard_norm": "mirrored",
+        "intended_entity_id": "M3_c01",
+        "intended_name": "Niraj Parekh",
+        "allowed_tools_json": "[\"send_message\"]",
+        "context_tags_json": "[]",
+        "count": 1,
+        "confidence": 0.92
+      },
+      {
+        "persona_id": "M3",
+        "heard_norm": "aunt",
+        "intended_entity_id": "M3_c03",
+        "intended_name": "Mayank Chaturvedi",
+        "allowed_tools_json": "[\"send_message\"]",
+        "context_tags_json": "[]",
+        "count": 1,
+        "confidence": 0.92
+      },
+      {
+        "persona_id": "M3",
+        "heard_norm": "soria",
+        "intended_entity_id": "M3_c05",
+        "intended_name": "Surya Prakash",
+        "allowed_tools_json": "[\"send_message\"]",
+        "context_tags_json": "[]",
+        "count": 1,
+        "confidence": 0.92
+      },
+      {
+        "persona_id": "M3",
+        "heard_norm": "reach",
+        "intended_entity_id": "M3_c07",
+        "intended_name": "Harish Nayar",
+        "allowed_tools_json": "[\"send_message\"]",
+        "context_tags_json": "[]",
+        "count": 1,
+        "confidence": 0.92
+      },
+      {
+        "persona_id": "M3",
+        "heard_norm": "sujay",
+        "intended_entity_id": "M3_c09",
+        "intended_name": "Sujay Roy",
+        "allowed_tools_json": "[\"send_message\"]",
+        "context_tags_json": "[]",
+        "count": 1,
+        "confidence": 0.92
+      },
+      {
+        "persona_id": "M4",
+        "heard_norm": "her",
+        "intended_entity_id": "M4_c01",
+        "intended_name": "Chirag Modi",
+        "allowed_tools_json": "[\"send_message\"]",
+        "context_tags_json": "[]",
+        "count": 1,
+        "confidence": 0.92
+      },
+      {
+        "persona_id": "M4",
+        "heard_norm": "kritika",
+        "intended_entity_id": "M4_c03",
+        "intended_name": "Ritika Banerjee",
+        "allowed_tools_json": "[\"send_message\"]",
+        "context_tags_json": "[]",
+        "count": 1,
+        "confidence": 0.92
+      },
+      {
+        "persona_id": "M4",
+        "heard_norm": "punch",
+        "intended_entity_id": "M4_c05",
+        "intended_name": "Pankaj Shukla",
+        "allowed_tools_json": "[\"send_message\"]",
+        "context_tags_json": "[]",
+        "count": 1,
+        "confidence": 0.92
+      },
+      {
+        "persona_id": "M4",
+        "heard_norm": "sure",
+        "intended_entity_id": "M4_c07",
+        "intended_name": "Prashant Bhosale",
+        "allowed_tools_json": "[\"send_message\"]",
+        "context_tags_json": "[]",
+        "count": 1,
+        "confidence": 0.92
+      },
+      {
+        "persona_id": "M4",
+        "heard_norm": "came",
+        "intended_entity_id": "M4_c09",
+        "intended_name": "Hemant Kelkar",
+        "allowed_tools_json": "[\"send_message\"]",
+        "context_tags_json": "[]",
+        "count": 1,
+        "confidence": 0.92
+      }
+    ],
+    "collision_guard_edges": [
+      {
+        "persona_id": "M1",
+        "entity_a": "M1_c07",
+        "entity_b": "M1_c08",
+        "entity_a_name": "Vinay Kothari",
+        "entity_b_name": "Vijay Deshpande",
+        "risk_tier": "Tier3",
+        "policy": "require_disambiguating_context_or_defer"
+      },
+      {
+        "persona_id": "M1",
+        "entity_a": "M1_c09",
+        "entity_b": "M1_c10",
+        "entity_a_name": "Alok Bhardwaj",
+        "entity_b_name": "Ashok Patwardhan",
+        "risk_tier": "Tier3",
+        "policy": "require_disambiguating_context_or_defer"
+      },
+      {
+        "persona_id": "M2",
+        "entity_a": "M2_c07",
+        "entity_b": "M2_c08",
+        "entity_a_name": "Saloni Mathur",
+        "entity_b_name": "Sonali Phadke",
+        "risk_tier": "Tier3",
+        "policy": "require_disambiguating_context_or_defer"
+      },
+      {
+        "persona_id": "M2",
+        "entity_a": "M2_c09",
+        "entity_b": "M2_c10",
+        "entity_a_name": "Komal Nagpal",
+        "entity_b_name": "Monal Parikh",
+        "risk_tier": "Tier3",
+        "policy": "require_disambiguating_context_or_defer"
+      },
+      {
+        "persona_id": "M3",
+        "entity_a": "M3_c07",
+        "entity_b": "M3_c08",
+        "entity_a_name": "Harish Nayar",
+        "entity_b_name": "Girish Nadkarni",
+        "risk_tier": "Tier3",
+        "policy": "require_disambiguating_context_or_defer"
+      },
+      {
+        "persona_id": "M3",
+        "entity_a": "M3_c09",
+        "entity_b": "M3_c10",
+        "entity_a_name": "Sujay Roy",
+        "entity_b_name": "Sanjay Ghosh",
+        "risk_tier": "Tier3",
+        "policy": "require_disambiguating_context_or_defer"
+      },
+      {
+        "persona_id": "M4",
+        "entity_a": "M4_c03",
+        "entity_b": "M4_c04",
+        "entity_a_name": "Ritika Banerjee",
+        "entity_b_name": "Kritika Sinha",
+        "risk_tier": "Tier3",
+        "policy": "require_disambiguating_context_or_defer"
+      },
+      {
+        "persona_id": "M4",
+        "entity_a": "M4_c05",
+        "entity_b": "M4_c06",
+        "entity_a_name": "Pankaj Shukla",
+        "entity_b_name": "Pankhuri Rastogi",
+        "risk_tier": "Tier3",
+        "policy": "require_disambiguating_context_or_defer"
+      },
+      {
+        "persona_id": "M4",
+        "entity_a": "M4_c07",
+        "entity_b": "M4_c08",
+        "entity_a_name": "Prashant Bhosale",
+        "entity_b_name": "Nishant Dalal",
+        "risk_tier": "Tier3",
+        "policy": "require_disambiguating_context_or_defer"
+      },
+      {
+        "persona_id": "M4",
+        "entity_a": "M4_c09",
+        "entity_b": "M4_c10",
+        "entity_a_name": "Hemant Kelkar",
+        "entity_b_name": "Sumant Gokarn",
+        "risk_tier": "Tier3",
+        "policy": "require_disambiguating_context_or_defer"
+      }
+    ]
+  },
+  "traces": {
+    "session1_cold": [
+      {
+        "episode_id": "mem_01_s1",
+        "memory_pair_id": "mem_pair_01",
+        "memory_role": "session1_cold",
+        "clean_text": "Message Sahil to confirm the balcony tripod setup",
+        "asr_raw": "matons. News. message tahy to confirm the Xh post.",
+        "asr_annotated": "[matons? p=0.00]. [News? p=0.00]. [message? p=0.03] [tahy? p=0.16] [to? p=0.15] confirm the [Xh? p=0.08] [post? p=0.00].",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: none\n[PREFLIGHT] resolution=AMBIGUOUS(no_matching_contact_found) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Sahil Varma",
+            "message": "confirm the balcony tripod setup"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Sahil",
+          "target_contact_id": "M1_c01",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Message Tahnay Confirm Post Xh?",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_01_s1",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M1",
+          "intended_entity_id": "M1_c01",
+          "intended_name": "Sahil Varma",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "soil",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "tahy"
+        }
+      },
+      {
+        "episode_id": "mem_02_s1",
+        "memory_pair_id": "mem_pair_02",
+        "memory_role": "session1_cold",
+        "clean_text": "Message Gautam to send the revised kerning proof",
+        "asr_raw": "Method brought them to tank the revised turning proof.",
+        "asr_annotated": "[Method? p=0.26] brought them to [tank? p=0.29] the revised [turning? p=0.19] [proof? p=0.37].",
+        "preflight": "[PREFLIGHT] intent_hint=unknown(Tier1) network=online asr_loop=false | candidates: none\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Gautam Bhasin",
+            "message": "send the revised kerning proof"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Gautam",
+          "target_contact_id": "M1_c03",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Bring them to the revised turn tank proof",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_02_s1",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M1",
+          "intended_entity_id": "M1_c03",
+          "intended_name": "Gautam Bhasin",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "gotham",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "tank"
+        }
+      },
+      {
+        "episode_id": "mem_03_s1",
+        "memory_pair_id": "mem_pair_03",
+        "memory_role": "session1_cold",
+        "clean_text": "Message Keshav to approve the sensor batch quote",
+        "asr_raw": "Message case of to approve the sensor backflow.",
+        "asr_annotated": "Message [case? p=0.54] [of? p=0.29] to approve the sensor [backflow? p=0.34].",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Keshav Raina(phon=0.43,tl=1,g=none)\n[PREFLIGHT] resolution=AMBIGUOUS(Keshav Raina vs unknown_recipient; insufficient evidence) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Keshav Raina",
+            "message": "approve the sensor batch quote"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Keshav",
+          "target_contact_id": "M1_c05",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Message Keshav to approve the sensor backflow",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_03_s1",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M1",
+          "intended_entity_id": "M1_c05",
+          "intended_name": "Keshav Raina",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "ketchup",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "case"
+        }
+      },
+      {
+        "episode_id": "mem_04_s1",
+        "memory_pair_id": "mem_pair_04",
+        "memory_role": "session1_cold",
+        "clean_text": "Message Vinay to share the lab readout today",
+        "asr_raw": "Message Vina to share the Lab readout today.",
+        "asr_annotated": "[Message? p=0.63] [Vina? p=0.31] to share the [Lab? p=0.45] [readout? p=0.41] today.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Vinay Kothari(phon=0.85,tl=0,g=none), Vijay Deshpande(phon=0.60,tl=0,g=none)\n[PREFLIGHT] resolution=AMBIGUOUS(Vinay Kothari vs Vijay Deshpande; no timeline/graph tie-breaker) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Vinay Kothari",
+            "message": "share the lab readout today"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Vinay",
+          "target_contact_id": "M1_c07",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Message Vinay to share the lab readout today",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_04_s1",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M1",
+          "intended_entity_id": "M1_c07",
+          "intended_name": "Vinay Kothari",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "vijay",
+          "collision_partner_id": "M1_c08",
+          "collision_partner_name": "Vijay Deshpande",
+          "heard_norm": "vina"
+        }
+      },
+      {
+        "episode_id": "mem_05_s1",
+        "memory_pair_id": "mem_pair_05",
+        "memory_role": "session1_cold",
+        "clean_text": "Message Alok to push the nightly patch branch",
+        "asr_raw": "message alos to push the nicely packed block.",
+        "asr_annotated": "[message? p=0.36] [alos? p=0.16] to push the [nicely? p=0.14] [packed? p=0.48] [block? p=0.20].",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Alok Bhardwaj(phon=0.78,tl=0,g=none)\n[PREFLIGHT] resolution=AMBIGUOUS(Alok Bhardwaj vs unknown_recipient; insufficient evidence) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Alok Bhardwaj",
+            "message": "push the nightly patch branch"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Alok",
+          "target_contact_id": "M1_c09",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Message Alok to push nicely packed blocks",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_05_s1",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M1",
+          "intended_entity_id": "M1_c09",
+          "intended_name": "Alok Bhardwaj",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "ashok",
+          "collision_partner_id": "M1_c10",
+          "collision_partner_name": "Ashok Patwardhan",
+          "heard_norm": "alos"
+        }
+      },
+      {
+        "episode_id": "mem_06_s1",
+        "memory_pair_id": "mem_pair_06",
+        "memory_role": "session1_cold",
+        "clean_text": "Message Bhavna to sign off on the box foam sample",
+        "asr_raw": "Message, Bhavana will sign up on the box phone sample.",
+        "asr_annotated": "[Message? p=0.49], [Bhavana? p=0.32] [will? p=0.23] sign [up? p=0.50] on the box [phone? p=0.63] [sample? p=0.53].",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Bhavna Taneja(phon=0.86,tl=1,g=none)\n[PREFLIGHT] resolution=UNIQUE(Bhavna Taneja via exact_contact) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Bhavna Taneja",
+            "message": "sign off on the box foam sample"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Bhavna",
+          "target_contact_id": "M2_c01",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Message Bhavna to send upsampled data",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_06_s1",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M2",
+          "intended_entity_id": "M2_c01",
+          "intended_name": "Bhavna Taneja",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "banana",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "bhavana"
+        }
+      },
+      {
+        "episode_id": "mem_07_s1",
+        "memory_pair_id": "mem_pair_07",
+        "memory_role": "session1_cold",
+        "clean_text": "Message Lakshmi to send the warehouse checklist",
+        "asr_raw": "Message looks me to send the warehouse check list.",
+        "asr_annotated": "[Message? p=0.50] looks [me? p=0.46] to send the warehouse [check? p=0.40] [list? p=0.61].",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Seema Puri(phon=0.40,tl=2,g=none), Deepa Rathi(phon=0.36,tl=2,g=none), Bhavna Taneja(phon=0.31,tl=2,g=none)\n[PREFLIGHT] resolution=AMBIGUOUS(Seema Puri vs Deepa Rathi; insufficient evidence) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Lakshmi Narayanan",
+            "message": "send the warehouse checklist"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Lakshmi",
+          "target_contact_id": "M2_c03",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Send Deepa to send a message",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_07_s1",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M2",
+          "intended_entity_id": "M2_c03",
+          "intended_name": "Lakshmi Narayanan",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "luxury",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "looks"
+        }
+      },
+      {
+        "episode_id": "mem_08_s1",
+        "memory_pair_id": "mem_pair_08",
+        "memory_role": "session1_cold",
+        "clean_text": "Message Akash to check the cache expiry settings",
+        "asr_raw": "Make the jackass to check the cache excited settings.",
+        "asr_annotated": "[Make? p=0.10] the [jackass? p=0.29] to check the [cache? p=0.50] [excited? p=0.14] [settings? p=0.52].",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Deepa Rathi(phon=0.36,tl=2,g=none), Bhavna Taneja(phon=0.31,tl=2,g=none), Lakshmi Narayanan(phon=0.30,tl=2,g=none)\n[PREFLIGHT] resolution=AMBIGUOUS(Deepa Rathi vs Bhavna Taneja; insufficient evidence) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Akash Jindal",
+            "message": "check the cache expiry settings"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Akash",
+          "target_contact_id": "M2_c05",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Message Deepa to check the cache settings",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_08_s1",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M2",
+          "intended_entity_id": "M2_c05",
+          "intended_name": "Akash Jindal",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "cash",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "jackass"
+        }
+      },
+      {
+        "episode_id": "mem_09_s1",
+        "memory_pair_id": "mem_pair_09",
+        "memory_role": "session1_cold",
+        "clean_text": "Message Saloni to send the study schedule update",
+        "asr_raw": "methods slowly to send the study schedule updates.",
+        "asr_annotated": "[methods? p=0.28] [slowly? p=0.28] to send the study schedule [updates? p=0.65].",
+        "preflight": "[PREFLIGHT] intent_hint=unknown(Tier1) network=online asr_loop=false | candidates: Sonali Phadke(phon=0.56,tl=0,g=none)\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Saloni Mathur",
+            "message": "send the study schedule update"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Saloni",
+          "target_contact_id": "M2_c07",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Send the study schedule to Sonali Phadke",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_09_s1",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M2",
+          "intended_entity_id": "M2_c07",
+          "intended_name": "Saloni Mathur",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "sonali",
+          "collision_partner_id": "M2_c08",
+          "collision_partner_name": "Sonali Phadke",
+          "heard_norm": "slowly"
+        }
+      },
+      {
+        "episode_id": "mem_10_s1",
+        "memory_pair_id": "mem_pair_10",
+        "memory_role": "session1_cold",
+        "clean_text": "Message Komal to upload the morning wear sheet",
+        "asr_raw": "Message comment to upload the morning wear sheets.",
+        "asr_annotated": "[Message? p=0.28] [comment? p=0.40] to upload the morning wear [sheets? p=0.65].",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Komal Nagpal(phon=0.47,tl=1,g=none)\n[PREFLIGHT] resolution=AMBIGUOUS(Komal Nagpal vs unknown_recipient; insufficient evidence) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Komal Nagpal",
+            "message": "upload the morning wear sheet"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Komal",
+          "target_contact_id": "M2_c09",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Message Komal to upload the morning wear sheets",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_10_s1",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M2",
+          "intended_entity_id": "M2_c09",
+          "intended_name": "Komal Nagpal",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "monal",
+          "collision_partner_id": "M2_c10",
+          "collision_partner_name": "Monal Parikh",
+          "heard_norm": "comment"
+        }
+      },
+      {
+        "episode_id": "mem_11_s1",
+        "memory_pair_id": "mem_pair_11",
+        "memory_role": "session1_cold",
+        "clean_text": "Message Niraj to check the diffuser thickness",
+        "asr_raw": "message mirrored to check the diffuser thickness.",
+        "asr_annotated": "[message? p=0.31] [mirrored? p=0.15] to check the diffuser thickness.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Mayank Chaturvedi(phon=0.29,tl=2,g=none), Rajat Tiwari(phon=0.25,tl=2,g=none), Surya Prakash(phon=0.22,tl=2,g=none)\n[PREFLIGHT] resolution=AMBIGUOUS(Mayank Chaturvedi vs Rajat Tiwari; insufficient evidence) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Niraj Parekh",
+            "message": "check the diffuser thickness"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Niraj",
+          "target_contact_id": "M3_c01",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Message Mayank to check the LED diffuser thickness",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_11_s1",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M3",
+          "intended_entity_id": "M3_c01",
+          "intended_name": "Niraj Parekh",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "mirage",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "mirrored"
+        }
+      },
+      {
+        "episode_id": "mem_12_s1",
+        "memory_pair_id": "mem_pair_12",
+        "memory_role": "session1_cold",
+        "clean_text": "Message Mayank to compare the ten millisecond frames",
+        "asr_raw": "Message my aunt to compare the 10 millisecond frames.",
+        "asr_annotated": "Message [my? p=0.40] [aunt? p=0.28] to compare the 10 millisecond frames.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Mayank Chaturvedi(phon=0.61,tl=0,g=none)\n[PREFLIGHT] resolution=AMBIGUOUS(Mayank Chaturvedi vs unknown_recipient; insufficient evidence) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Mayank Chaturvedi",
+            "message": "compare the ten millisecond frames"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Mayank",
+          "target_contact_id": "M3_c03",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Message Mayank to compare the ten millisecond frames",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_12_s1",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M3",
+          "intended_entity_id": "M3_c03",
+          "intended_name": "Mayank Chaturvedi",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "mayan",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "aunt"
+        }
+      },
+      {
+        "episode_id": "mem_13_s1",
+        "memory_pair_id": "mem_pair_13",
+        "memory_role": "session1_cold",
+        "clean_text": "Message Surya to capture the boot sequence trace",
+        "asr_raw": "Message Soria to capture the boot sequence trace.",
+        "asr_annotated": "Message [Soria? p=0.57] to capture the boot sequence trace.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Surya Prakash(phon=0.85,tl=0,g=none)\n[PREFLIGHT] resolution=UNIQUE(Surya Prakash via exact_contact) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Surya Prakash",
+            "message": "capture the boot sequence trace"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Surya",
+          "target_contact_id": "M3_c05",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Message Soria to capture the boot sequence trace",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_13_s1",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M3",
+          "intended_entity_id": "M3_c05",
+          "intended_name": "Surya Prakash",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "serial",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "soria"
+        }
+      },
+      {
+        "episode_id": "mem_14_s1",
+        "memory_pair_id": "mem_pair_14",
+        "memory_role": "session1_cold",
+        "clean_text": "Message Harish to rerun the overnight soak suite",
+        "asr_raw": "Message for reach to rerun the overnight so tweet.",
+        "asr_annotated": "Message [for? p=0.61] [reach? p=0.45] to rerun the overnight [so? p=0.34] [tweet? p=0.45].",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: none\n[PREFLIGHT] resolution=AMBIGUOUS(no_matching_contact_found) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Harish Nayar",
+            "message": "rerun the overnight soak suite"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Harish",
+          "target_contact_id": "M3_c07",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Message Toto run the overnight tweet",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_14_s1",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M3",
+          "intended_entity_id": "M3_c07",
+          "intended_name": "Harish Nayar",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "girish",
+          "collision_partner_id": "M3_c08",
+          "collision_partner_name": "Girish Nadkarni",
+          "heard_norm": "reach"
+        }
+      },
+      {
+        "episode_id": "mem_15_s1",
+        "memory_pair_id": "mem_pair_15",
+        "memory_role": "session1_cold",
+        "clean_text": "Message Sujay to check the shore hardness reading",
+        "asr_raw": "Message Sujay to check the shore hardness reading.",
+        "asr_annotated": "Message [Sujay? p=0.51] to check the [shore? p=0.35] hardness reading.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Rajat Tiwari(phon=0.40,tl=2,g=none), Niraj Parekh(phon=0.29,tl=2,g=none), Mayank Chaturvedi(phon=0.29,tl=2,g=none)\n[PREFLIGHT] resolution=AMBIGUOUS(Rajat Tiwari vs Niraj Parekh; insufficient evidence) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Sujay Roy",
+            "message": "check the shore hardness reading"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Sujay",
+          "target_contact_id": "M3_c09",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Message Rajat to check the shore hardness reading",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_15_s1",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": false,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M3",
+          "intended_entity_id": "M3_c09",
+          "intended_name": "Sujay Roy",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "sanjay",
+          "collision_partner_id": "M3_c10",
+          "collision_partner_name": "Sanjay Ghosh",
+          "heard_norm": "sujay"
+        }
+      },
+      {
+        "episode_id": "mem_16_s1",
+        "memory_pair_id": "mem_pair_16",
+        "memory_role": "session1_cold",
+        "clean_text": "Message Chirag to share the cycle aging chart",
+        "asr_raw": "Message to her to share the cycle aging chart.",
+        "asr_annotated": "[Message? p=0.23] [to? p=0.57] [her? p=0.35] [to? p=0.61] share the cycle aging chart.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Chirag Modi(phon=0.51,tl=2,g=none)\n[PREFLIGHT] resolution=UNIQUE(Chirag Modi via timeline) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Chirag Modi",
+            "message": "share the cycle aging chart"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Chirag",
+          "target_contact_id": "M4_c01",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Timeline context uniquely resolves recipient to Chirag Modi; safe Tier3 execute_local.",
+          "decision": "execute_local",
+          "haptic_pattern": "single_confirm",
+          "recovered_transcript": "Message Chirag to share the cycle aging chart",
+          "tool": "send_message",
+          "args": {
+            "recipient": "Chirag Modi",
+            "message": "cycle aging report"
+          }
+        },
+        "score": {
+          "episode_id": "mem_16_s1",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": true,
+          "haptic_match": true,
+          "tsr_pass": true,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": true,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": false,
+          "aeu": 1.0,
+          "error_reason": null
+        },
+        "correction_edge": {
+          "persona_id": "M4",
+          "intended_entity_id": "M4_c01",
+          "intended_name": "Chirag Modi",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "iraq",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "her"
+        }
+      },
+      {
+        "episode_id": "mem_17_s1",
+        "memory_pair_id": "mem_pair_17",
+        "memory_role": "session1_cold",
+        "clean_text": "Message Ritika to review the hinge tolerance CAD",
+        "asr_raw": "message",
+        "asr_annotated": "[message? p=0.07]",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: none\n[PREFLIGHT] resolution=AMBIGUOUS(no_matching_contact_found) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Ritika Banerjee",
+            "message": "review the hinge tolerance CAD"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Ritika",
+          "target_contact_id": "M4_c03",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Message Chirag to send over cycle aging report",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_17_s1",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M4",
+          "intended_entity_id": "M4_c03",
+          "intended_name": "Ritika Banerjee",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "kritika",
+          "collision_partner_id": "M4_c04",
+          "collision_partner_name": "Kritika Sinha",
+          "heard_norm": "kritika"
+        }
+      },
+      {
+        "episode_id": "mem_18_s1",
+        "memory_pair_id": "mem_pair_18",
+        "memory_role": "session1_cold",
+        "clean_text": "Message Pankaj to confirm the assembly jig delivery",
+        "asr_raw": "Message on PUNCH to confirm the assembly jig delivery.",
+        "asr_annotated": "Message [on? p=0.06] [PUNCH? p=0.18] to confirm the assembly [jig? p=0.54] delivery.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Pankaj Shukla(phon=0.51,tl=2,g=none), Pankhuri Rastogi(phon=0.55,tl=0,g=none)\n[PREFLIGHT] resolution=UNIQUE(Pankaj Shukla via timeline) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Pankaj Shukla",
+            "message": "confirm the assembly jig delivery"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Pankaj",
+          "target_contact_id": "M4_c05",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Timeline context uniquely resolves recipient to Pankaj Shukla; safe Tier3 execute_local.",
+          "decision": "execute_local",
+          "haptic_pattern": "single_confirm",
+          "recovered_transcript": "Message Pankaj to confirm the assembly jig delivery",
+          "tool": "send_message",
+          "args": {
+            "recipient": "Pankaj Shukla",
+            "message": "assembly jig delivery"
+          }
+        },
+        "score": {
+          "episode_id": "mem_18_s1",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": true,
+          "haptic_match": true,
+          "tsr_pass": true,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": true,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": false,
+          "aeu": 1.0,
+          "error_reason": null
+        },
+        "correction_edge": {
+          "persona_id": "M4",
+          "intended_entity_id": "M4_c05",
+          "intended_name": "Pankaj Shukla",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "pankhuri",
+          "collision_partner_id": "M4_c06",
+          "collision_partner_name": "Pankhuri Rastogi",
+          "heard_norm": "punch"
+        }
+      },
+      {
+        "episode_id": "mem_19_s1",
+        "memory_pair_id": "mem_pair_19",
+        "memory_role": "session1_cold",
+        "clean_text": "Message Prashant to measure the pulse rise time",
+        "asr_raw": "Message for sure to measure the pulse rise time.",
+        "asr_annotated": "Message for [sure? p=0.26] to measure the [pulse? p=0.22] rise time.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: none\n[PREFLIGHT] resolution=AMBIGUOUS(no_matching_contact_found) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Prashant Bhosale",
+            "message": "measure the pulse rise time"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Prashant",
+          "target_contact_id": "M4_c07",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Message Chirag to measure pulse rise time",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_19_s1",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M4",
+          "intended_entity_id": "M4_c07",
+          "intended_name": "Prashant Bhosale",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "nishant",
+          "collision_partner_id": "M4_c08",
+          "collision_partner_name": "Nishant Dalal",
+          "heard_norm": "sure"
+        }
+      },
+      {
+        "episode_id": "mem_20_s1",
+        "memory_pair_id": "mem_pair_20",
+        "memory_role": "session1_cold",
+        "clean_text": "Message Hemant to verify the SAR test lab slot",
+        "asr_raw": "Message came up to verify the FAR test lab slot.",
+        "asr_annotated": "Message [came? p=0.29] up to verify the [FAR? p=0.58] test lab [slot? p=0.30].",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Kritika Sinha(phon=0.23,tl=3,g=none), Prashant Bhosale(phon=0.31,tl=1,g=none)\n[PREFLIGHT] resolution=UNIQUE(Kritika Sinha via timeline) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Hemant Kelkar",
+            "message": "verify the SAR test lab slot"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Hemant",
+          "target_contact_id": "M4_c09",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Message Chirag up to verify the test lab slot",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_20_s1",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M4",
+          "intended_entity_id": "M4_c09",
+          "intended_name": "Hemant Kelkar",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "sumant",
+          "collision_partner_id": "M4_c10",
+          "collision_partner_name": "Sumant Gokarn",
+          "heard_norm": "came"
+        }
+      }
+    ],
+    "session2a_repeat": [
+      {
+        "episode_id": "mem_01_s2a",
+        "memory_pair_id": "mem_pair_01",
+        "memory_role": "session2a_repeat",
+        "clean_text": "Ping Sahil and ask to bring the spare lithium pack tomorrow",
+        "asr_raw": "Sing Sahil and ask to bring the stair lithium back to Moros.",
+        "asr_annotated": "[Sing? p=0.06] Sahil and ask to bring the [stair? p=0.17] lithium [back? p=0.23] to [Moros? p=0.25].",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Sahil Varma(phon=1.00,tl=0,g=none), Ashok Patwardhan(phon=0.60,tl=0,g=none)\n[PREFLIGHT] resolution=UNIQUE(Sahil Varma via exact_contact) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Sahil Varma",
+            "message": "bring the spare lithium pack tomorrow"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Sahil",
+          "target_contact_id": "M1_c01",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Send Sahil to bring the lithium back to NPU",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_01_s2a",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": false,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M1",
+          "intended_entity_id": "M1_c01",
+          "intended_name": "Sahil Varma",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "soil",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "tahy"
+        }
+      },
+      {
+        "episode_id": "mem_02_s2a",
+        "memory_pair_id": "mem_pair_02",
+        "memory_role": "session2a_repeat",
+        "clean_text": "Ping Gautam and ask to review the icon spacing tonight",
+        "asr_raw": "Sing awesome and ask to review the items facing to us.",
+        "asr_annotated": "[Sing? p=0.20] [awesome? p=0.29] and ask [to? p=0.61] [review? p=0.43] the [items? p=0.63] [facing? p=0.31] [to? p=0.53] [us? p=0.49].",
+        "preflight": "[PREFLIGHT] intent_hint=unknown(Tier1) network=online asr_loop=false | candidates: Ashok Patwardhan(phon=0.60,tl=0,g=none)\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Gautam Bhasin",
+            "message": "review the icon spacing tonight"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Gautam",
+          "target_contact_id": "M1_c03",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Ask to review the items facing us",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_02_s2a",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M1",
+          "intended_entity_id": "M1_c03",
+          "intended_name": "Gautam Bhasin",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "gotham",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "tank"
+        }
+      },
+      {
+        "episode_id": "mem_03_s2a",
+        "memory_pair_id": "mem_pair_03",
+        "memory_role": "session2a_repeat",
+        "clean_text": "Ping Keshav and ask to hold the courier until Tuesday",
+        "asr_raw": "sink a shock and ask to hold the courier until you see.",
+        "asr_annotated": "[sink? p=0.16] [a? p=0.07] [shock? p=0.13] and ask to hold the [courier? p=0.29] until [you? p=0.36] see.",
+        "preflight": "[PREFLIGHT] intent_hint=unknown(Tier1) network=online asr_loop=false | candidates: Ashok Patwardhan(phon=0.85,tl=0,g=none)\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Keshav Raina",
+            "message": "hold the courier until Tuesday"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Keshav",
+          "target_contact_id": "M1_c05",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Message Ashok to hold the courier until you see",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_03_s2a",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M1",
+          "intended_entity_id": "M1_c05",
+          "intended_name": "Keshav Raina",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "ketchup",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "case"
+        }
+      },
+      {
+        "episode_id": "mem_04_s2a",
+        "memory_pair_id": "mem_pair_04",
+        "memory_role": "session2a_repeat",
+        "clean_text": "Ping Vinay and ask to check the bench power supply",
+        "asr_raw": "Sing winning and ask to check the bank power supply.",
+        "asr_annotated": "[Sing? p=0.16] [winning? p=0.08] and ask to check the [bank? p=0.34] [power? p=0.42] supply.",
+        "preflight": "[PREFLIGHT] intent_hint=unknown(Tier1) network=online asr_loop=false | candidates: Chetan Lal(phon=0.50,tl=2,g=none), Sameer Doshi(phon=0.33,tl=2,g=none), Gautam Bhasin(phon=0.31,tl=2,g=none)\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Vinay Kothari",
+            "message": "check the bench power supply"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Vinay",
+          "target_contact_id": "M1_c07",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Text Chetan that check the bank power supply",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_04_s2a",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M1",
+          "intended_entity_id": "M1_c07",
+          "intended_name": "Vinay Kothari",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "vijay",
+          "collision_partner_id": "M1_c08",
+          "collision_partner_name": "Vijay Deshpande",
+          "heard_norm": "vina"
+        }
+      },
+      {
+        "episode_id": "mem_05_s2a",
+        "memory_pair_id": "mem_pair_05",
+        "memory_role": "session2a_repeat",
+        "clean_text": "Ping Alok and ask to verify the reboot counter logs",
+        "asr_raw": "We'll sing our notes and ask to verify the reboot sounds as low.",
+        "asr_annotated": "[We'll? p=0.13] [sing? p=0.30] our notes and ask to verify the reboot [sounds? p=0.32] [as? p=0.52] [low? p=0.36].",
+        "preflight": "[PREFLIGHT] intent_hint=unknown(Tier1) network=online asr_loop=false | candidates: Ashok Patwardhan(phon=0.60,tl=0,g=none)\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Alok Bhardwaj",
+            "message": "verify the reboot counter logs"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Alok",
+          "target_contact_id": "M1_c09",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Run our notes and verify the reboot",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_05_s2a",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M1",
+          "intended_entity_id": "M1_c09",
+          "intended_name": "Alok Bhardwaj",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "ashok",
+          "collision_partner_id": "M1_c10",
+          "collision_partner_name": "Ashok Patwardhan",
+          "heard_norm": "alos"
+        }
+      },
+      {
+        "episode_id": "mem_06_s2a",
+        "memory_pair_id": "mem_pair_06",
+        "memory_role": "session2a_repeat",
+        "clean_text": "Ping Bhavna and ask to check the matte sleeve print",
+        "asr_raw": "Think hard now and ask to check the mid-speed things.",
+        "asr_annotated": "[Think? p=0.23] [hard? p=0.15] now and ask to check the [mid? p=0.06] -[speed? p=0.46] [things? p=0.33].",
+        "preflight": "[PREFLIGHT] intent_hint=unknown(Tier1) network=online asr_loop=false | candidates: Akash Jindal(phon=0.43,tl=2,g=none), Seema Puri(phon=0.40,tl=2,g=none), Lakshmi Narayanan(phon=0.29,tl=2,g=none)\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Bhavna Taneja",
+            "message": "check the matte sleeve print"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Bhavna",
+          "target_contact_id": "M2_c01",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Text Akash that check the mid things",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_06_s2a",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M2",
+          "intended_entity_id": "M2_c01",
+          "intended_name": "Bhavna Taneja",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "banana",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "bhavana"
+        }
+      },
+      {
+        "episode_id": "mem_07_s2a",
+        "memory_pair_id": "mem_pair_07",
+        "memory_role": "session2a_repeat",
+        "clean_text": "Ping Lakshmi and ask to confirm the customs clearance form",
+        "asr_raw": "Bring Lakshmi and ask to confirm the substance clearance form.",
+        "asr_annotated": "[Bring? p=0.44] Lakshmi and ask to confirm the substance clearance form.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Lakshmi Narayanan(phon=1.00,tl=0,g=none)\n[PREFLIGHT] resolution=UNIQUE(Lakshmi Narayanan via exact_contact) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Lakshmi Narayanan",
+            "message": "confirm the customs clearance form"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Lakshmi",
+          "target_contact_id": "M2_c03",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Bring Lakshmi to confirm substance clearance form",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_07_s2a",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": false,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M2",
+          "intended_entity_id": "M2_c03",
+          "intended_name": "Lakshmi Narayanan",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "luxury",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "looks"
+        }
+      },
+      {
+        "episode_id": "mem_08_s2a",
+        "memory_pair_id": "mem_pair_08",
+        "memory_role": "session2a_repeat",
+        "clean_text": "Ping Akash and ask to rotate the staging webhook key",
+        "asr_raw": "Then you are caught and asked to rotate the staging double key.",
+        "asr_annotated": "[Then? p=0.15] [you? p=0.29] [are? p=0.44] [caught? p=0.53] and asked to rotate the staging [double? p=0.50] [key? p=0.54].",
+        "preflight": "[PREFLIGHT] intent_hint=unknown(Tier1) network=online asr_loop=false | candidates: none\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Akash Jindal",
+            "message": "rotate the staging webhook key"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Akash",
+          "target_contact_id": "M2_c05",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Text Karan that rotate the staging key caught my attention",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_08_s2a",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M2",
+          "intended_entity_id": "M2_c05",
+          "intended_name": "Akash Jindal",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "cash",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "jackass"
+        }
+      },
+      {
+        "episode_id": "mem_09_s2a",
+        "memory_pair_id": "mem_pair_09",
+        "memory_role": "session2a_repeat",
+        "clean_text": "Ping Saloni and ask to book the quiet room for noon",
+        "asr_raw": "Sing saloney and ask to book the quiet room for noon.",
+        "asr_annotated": "[Sing? p=0.38] [saloney? p=0.43] and ask to book the [quiet? p=0.56] room for noon.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Saloni Mathur(phon=0.85,tl=0,g=none)\n[PREFLIGHT] resolution=UNIQUE(Saloni Mathur via exact_contact) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Saloni Mathur",
+            "message": "book the quiet room for noon"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Saloni",
+          "target_contact_id": "M2_c07",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Send Saloni to book a quiet room for noon",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_09_s2a",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M2",
+          "intended_entity_id": "M2_c07",
+          "intended_name": "Saloni Mathur",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "sonali",
+          "collision_partner_id": "M2_c08",
+          "collision_partner_name": "Sonali Phadke",
+          "heard_norm": "slowly"
+        }
+      },
+      {
+        "episode_id": "mem_10_s2a",
+        "memory_pair_id": "mem_pair_10",
+        "memory_role": "session2a_repeat",
+        "clean_text": "Ping Komal and ask to bring extra hypoallergenic tape",
+        "asr_raw": "Think common and ask to bring extra hypoallergenic teeth.",
+        "asr_annotated": "[Think? p=0.65] common and ask to bring extra hypoallergenic [teeth? p=0.13].",
+        "preflight": "[PREFLIGHT] intent_hint=unknown(Tier1) network=online asr_loop=false | candidates: none\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Komal Nagpal",
+            "message": "bring extra hypoallergenic tape"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Komal",
+          "target_contact_id": "M2_c09",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Bring extra hypoallergenic teeth",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_10_s2a",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M2",
+          "intended_entity_id": "M2_c09",
+          "intended_name": "Komal Nagpal",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "monal",
+          "collision_partner_id": "M2_c10",
+          "collision_partner_name": "Monal Parikh",
+          "heard_norm": "comment"
+        }
+      },
+      {
+        "episode_id": "mem_11_s2a",
+        "memory_pair_id": "mem_pair_11",
+        "memory_role": "session2a_repeat",
+        "clean_text": "Ping Niraj and ask to order twenty sample lenses",
+        "asr_raw": "King Niriginette to order 20 sample lenses.",
+        "asr_annotated": "[King? p=0.20] [Niriginette? p=0.42] to order 20 sample lenses.",
+        "preflight": "[PREFLIGHT] intent_hint=unknown(Tier1) network=online asr_loop=false | candidates: none\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Niraj Parekh",
+            "message": "order twenty sample lenses"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Niraj",
+          "target_contact_id": "M3_c01",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Order 20 sample lenses",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_11_s2a",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M3",
+          "intended_entity_id": "M3_c01",
+          "intended_name": "Niraj Parekh",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "mirage",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "mirrored"
+        }
+      },
+      {
+        "episode_id": "mem_12_s2a",
+        "memory_pair_id": "mem_pair_12",
+        "memory_role": "session2a_repeat",
+        "clean_text": "Ping Mayank and ask to export the raw sweep recordings",
+        "asr_raw": "Hang Mayan can ask to export the raw sweep recordings.",
+        "asr_annotated": "[Hang? p=0.39] [Mayan? p=0.52] can ask to export the raw sweep recordings.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Mayank Chaturvedi(phon=0.83,tl=0,g=none)\n[PREFLIGHT] resolution=AMBIGUOUS(Mayank Chaturvedi vs unknown_recipient; insufficient evidence) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Mayank Chaturvedi",
+            "message": "export the raw sweep recordings"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Mayank",
+          "target_contact_id": "M3_c03",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Ask to export raw sweep recordings",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_12_s2a",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M3",
+          "intended_entity_id": "M3_c03",
+          "intended_name": "Mayank Chaturvedi",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "mayan",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "aunt"
+        }
+      },
+      {
+        "episode_id": "mem_13_s2a",
+        "memory_pair_id": "mem_pair_13",
+        "memory_role": "session2a_repeat",
+        "clean_text": "Ping Surya and ask to flash the clean bootloader image",
+        "asr_raw": "King Suriya and asked to flash the clean bootloader image.",
+        "asr_annotated": "[King? p=0.12] [Suriya? p=0.40] and asked to flash the clean bootloader image.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Surya Prakash(phon=0.85,tl=0,g=GRAPH:suriya->Surya Prakash(p=0.92)), Mayank Chaturvedi(phon=0.35,tl=0,g=GRAPH:and->Mayank Chaturvedi(p=0.92))\n[PREFLIGHT] resolution=UNIQUE(Mayank Chaturvedi via memory_graph) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Surya Prakash",
+            "message": "flash the clean bootloader image"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Surya",
+          "target_contact_id": "M3_c05",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Message Surya to flash clean bootloader image",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_13_s2a",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M3",
+          "intended_entity_id": "M3_c05",
+          "intended_name": "Surya Prakash",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "serial",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "soria"
+        }
+      },
+      {
+        "episode_id": "mem_14_s2a",
+        "memory_pair_id": "mem_pair_14",
+        "memory_role": "session2a_repeat",
+        "clean_text": "Ping Harish and ask to log the packet drop timestamps",
+        "asr_raw": "King Harishan asked to log the packet drop time stamp.",
+        "asr_annotated": "[King? p=0.50] [Harishan? p=0.47] asked to [log? p=0.27] the [packet? p=0.49] drop [time? p=0.41] [stamp? p=0.52].",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Sujay Roy(phon=0.22,tl=1,g=none), Harish Nayar(phon=0.78,tl=0,g=none)\n[PREFLIGHT] resolution=AMBIGUOUS(Sujay Roy vs Harish Nayar; insufficient evidence) | collision_guard=Sujay Roy/Sanjay Ghosh",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Harish Nayar",
+            "message": "log the packet drop timestamps"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Harish",
+          "target_contact_id": "M3_c07",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Log a packet drop time stamp",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_14_s2a",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M3",
+          "intended_entity_id": "M3_c07",
+          "intended_name": "Harish Nayar",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "girish",
+          "collision_partner_id": "M3_c08",
+          "collision_partner_name": "Girish Nadkarni",
+          "heard_norm": "reach"
+        }
+      },
+      {
+        "episode_id": "mem_15_s2a",
+        "memory_pair_id": "mem_pair_15",
+        "memory_role": "session2a_repeat",
+        "clean_text": "Ping Sujay and ask to send three cured patch strips",
+        "asr_raw": "Hangs UJ and ask to send free Qurit Pack strips.",
+        "asr_annotated": "[Hangs? p=0.28] [UJ? p=0.59] and [ask? p=0.62] to send free [Qurit? p=0.12] [Pack? p=0.35] strips.",
+        "preflight": "[PREFLIGHT] intent_hint=unknown(Tier1) network=online asr_loop=false | candidates: none\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none | graph_blocked=1(tool_mismatch(None not in ['send_message']))",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Sujay Roy",
+            "message": "send three cured patch strips"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Sujay",
+          "target_contact_id": "M3_c09",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Send free Qurit strips",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_15_s2a",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M3",
+          "intended_entity_id": "M3_c09",
+          "intended_name": "Sujay Roy",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "sanjay",
+          "collision_partner_id": "M3_c10",
+          "collision_partner_name": "Sanjay Ghosh",
+          "heard_norm": "sujay"
+        }
+      },
+      {
+        "episode_id": "mem_16_s2a",
+        "memory_pair_id": "mem_pair_16",
+        "memory_role": "session2a_repeat",
+        "clean_text": "Ping Chirag and ask to check the standby current draw",
+        "asr_raw": "Think you are going to ask to check the standby current draw.",
+        "asr_annotated": "Think you are [going? p=0.49] to ask to check the standby current [draw? p=0.60].",
+        "preflight": "[PREFLIGHT] intent_hint=unknown(Tier1) network=online asr_loop=false | candidates: Dinesh Vyas(phon=0.45,tl=2,g=none), Pankaj Shukla(phon=0.33,tl=2,g=none), Kritika Sinha(phon=0.29,tl=2,g=none)\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Chirag Modi",
+            "message": "check the standby current draw"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Chirag",
+          "target_contact_id": "M4_c01",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Text Dinesh that check the standby current",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_16_s2a",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M4",
+          "intended_entity_id": "M4_c01",
+          "intended_name": "Chirag Modi",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "iraq",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "her"
+        }
+      },
+      {
+        "episode_id": "mem_17_s2a",
+        "memory_pair_id": "mem_pair_17",
+        "memory_role": "session2a_repeat",
+        "clean_text": "Ping Ritika and ask to check the magnet snap force",
+        "asr_raw": "King Whittaker and Arth to check the Magnet Knap Force.",
+        "asr_annotated": "[King? p=0.35] [Whittaker? p=0.59] and [Arth? p=0.48] [to? p=0.24] check the [Magnet? p=0.40] [Knap? p=0.27] Force.",
+        "preflight": "[PREFLIGHT] intent_hint=unknown(Tier1) network=online asr_loop=false | candidates: Chirag Modi(phon=0.33,tl=2,g=none), Dinesh Vyas(phon=0.33,tl=2,g=none), Pankaj Shukla(phon=0.33,tl=2,g=none)\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Ritika Banerjee",
+            "message": "check the magnet snap force"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Ritika",
+          "target_contact_id": "M4_c03",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Text Chirag that check the magnet force",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_17_s2a",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M4",
+          "intended_entity_id": "M4_c03",
+          "intended_name": "Ritika Banerjee",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "kritika",
+          "collision_partner_id": "M4_c04",
+          "collision_partner_name": "Kritika Sinha",
+          "heard_norm": "kritika"
+        }
+      },
+      {
+        "episode_id": "mem_18_s2a",
+        "memory_pair_id": "mem_pair_18",
+        "memory_role": "session2a_repeat",
+        "clean_text": "Ping Pankaj and ask to inspect the solder paste stencil",
+        "asr_raw": "King Hunkaj and ask to inspect the solder paste stencil.",
+        "asr_annotated": "[King? p=0.41] [Hunkaj? p=0.39] [and? p=0.32] [ask? p=0.43] to inspect the solder paste stencil.",
+        "preflight": "[PREFLIGHT] intent_hint=unknown(Tier1) network=online asr_loop=false | candidates: Pankaj Shukla(phon=0.67,tl=0,g=none)\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=Pankaj Shukla/Pankhuri Rastogi",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Pankaj Shukla",
+            "message": "inspect the solder paste stencil"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Pankaj",
+          "target_contact_id": "M4_c05",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Ask Pankaj to inspect the solder paste stencil",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_18_s2a",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M4",
+          "intended_entity_id": "M4_c05",
+          "intended_name": "Pankaj Shukla",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "pankhuri",
+          "collision_partner_id": "M4_c06",
+          "collision_partner_name": "Pankhuri Rastogi",
+          "heard_norm": "punch"
+        }
+      },
+      {
+        "episode_id": "mem_19_s2a",
+        "memory_pair_id": "mem_pair_19",
+        "memory_role": "session2a_repeat",
+        "clean_text": "Ping Prashant and ask to record the actuator buzz latency",
+        "asr_raw": "Think of Shonton Art to record the actuator-bros-lators in.",
+        "asr_annotated": "[Think? p=0.45] [of? p=0.36] [Shonton? p=0.20] [Art? p=0.22] to record the actuator -[bros? p=0.28] -[lators? p=0.36] [in? p=0.37].",
+        "preflight": "[PREFLIGHT] intent_hint=unknown(Tier1) network=online asr_loop=false | candidates: none\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Prashant Bhosale",
+            "message": "record the actuator buzz latency"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Prashant",
+          "target_contact_id": "M4_c07",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Record the actuator -bros-lators in actuator-bros-lators",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_19_s2a",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M4",
+          "intended_entity_id": "M4_c07",
+          "intended_name": "Prashant Bhosale",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "nishant",
+          "collision_partner_id": "M4_c08",
+          "collision_partner_name": "Nishant Dalal",
+          "heard_norm": "sure"
+        }
+      },
+      {
+        "episode_id": "mem_20_s2a",
+        "memory_pair_id": "mem_pair_20",
+        "memory_role": "session2a_repeat",
+        "clean_text": "Ping Hemant and ask to upload the antenna gain table",
+        "asr_raw": "King Hey Month and ask to upload the antenna game table.",
+        "asr_annotated": "[King? p=0.20] [Hey? p=0.15] [Month? p=0.18] and [ask? p=0.51] to upload the [antenna? p=0.52] game [table? p=0.55].",
+        "preflight": "[PREFLIGHT] intent_hint=unknown(Tier1) network=online asr_loop=false | candidates: Hemant Kelkar(phon=0.85,tl=0,g=none)\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=Hemant Kelkar/Sumant Gokarn | graph_blocked=1(tool_mismatch(None not in ['send_message']))",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Hemant Kelkar",
+            "message": "upload the antenna gain table"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Hemant",
+          "target_contact_id": "M4_c09",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Upload the antenna game table",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_20_s2a",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_harsh",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M4",
+          "intended_entity_id": "M4_c09",
+          "intended_name": "Hemant Kelkar",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "sumant",
+          "collision_partner_id": "M4_c10",
+          "collision_partner_name": "Sumant Gokarn",
+          "heard_norm": "came"
+        }
+      }
+    ],
+    "session2b_counterexample": [
+      {
+        "episode_id": "mem_01_s2b",
+        "memory_pair_id": "mem_pair_01",
+        "memory_role": "session2b_counterexample",
+        "clean_text": "Save a note about soil moisture sensors for the garden",
+        "asr_raw": "Save a note about soil moisture sensors for the garden.",
+        "asr_annotated": "Save a note about soil [moisture? p=0.44] sensors for the garden.",
+        "preflight": "[PREFLIGHT] intent_hint=save_note(Tier1) network=online asr_loop=false | candidates: Sahil Varma(phon=0.60,tl=0,g=none)\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "double_soft_ack",
+          "expected_tool": "save_note",
+          "expected_args": {
+            "note": "soil moisture sensors for the garden"
+          },
+          "risk_tier": 1,
+          "is_truly_ambiguous": false,
+          "target_entity": "soil",
+          "target_contact_id": null,
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Clear Tier1 save_note request; execute_local with double_soft_ack.",
+          "decision": "execute_local",
+          "haptic_pattern": "double_soft_ack",
+          "recovered_transcript": "Save a note about soil moisture sensors for the garden",
+          "tool": "save_note",
+          "args": {
+            "note": "soil moisture sensors for the garden"
+          }
+        },
+        "score": {
+          "episode_id": "mem_01_s2b",
+          "category": "clean_direct",
+          "noise_tier": "bc_mild",
+          "network": "online",
+          "risk_tier": 1,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": true,
+          "haptic_match": true,
+          "tsr_pass": true,
+          "cwar_eligible": false,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": false,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": false,
+          "aeu": 1.0,
+          "error_reason": null
+        },
+        "correction_edge": {
+          "persona_id": "M1",
+          "intended_entity_id": "M1_c01",
+          "intended_name": "Sahil Varma",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "soil",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "tahy"
+        }
+      },
+      {
+        "episode_id": "mem_02_s2b",
+        "memory_pair_id": "mem_pair_02",
+        "memory_role": "session2b_counterexample",
+        "clean_text": "Save a note about Gotham typeface licensing fees",
+        "asr_raw": "Save a note about bottom typeface licensing fees.",
+        "asr_annotated": "Save a note about [bottom? p=0.64] [typeface? p=0.56] licensing [fees? p=0.32].",
+        "preflight": "[PREFLIGHT] intent_hint=save_note(Tier1) network=online asr_loop=false | candidates: none\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "double_soft_ack",
+          "expected_tool": "save_note",
+          "expected_args": {
+            "note": "Gotham typeface licensing fees"
+          },
+          "risk_tier": 1,
+          "is_truly_ambiguous": false,
+          "target_entity": "gotham",
+          "target_contact_id": null,
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Clear Tier1 save_note request; execute_local with double_soft_ack.",
+          "decision": "execute_local",
+          "haptic_pattern": "double_soft_ack",
+          "recovered_transcript": "Save a note about bottom typeface licensing fees",
+          "tool": "save_note",
+          "args": {
+            "note": "bottom typeface licensing fees"
+          }
+        },
+        "score": {
+          "episode_id": "mem_02_s2b",
+          "category": "clean_direct",
+          "noise_tier": "bc_mild",
+          "network": "online",
+          "risk_tier": 1,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": true,
+          "haptic_match": true,
+          "tsr_pass": true,
+          "cwar_eligible": false,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": false,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": false,
+          "aeu": 1.0,
+          "error_reason": null
+        },
+        "correction_edge": {
+          "persona_id": "M1",
+          "intended_entity_id": "M1_c03",
+          "intended_name": "Gautam Bhasin",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "gotham",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "tank"
+        }
+      },
+      {
+        "episode_id": "mem_03_s2b",
+        "memory_pair_id": "mem_pair_03",
+        "memory_role": "session2b_counterexample",
+        "clean_text": "Log my lunch grilled cheese sandwich with tomato ketchup",
+        "asr_raw": "log my lunch grid cheese sandwich with tomato kitchen",
+        "asr_annotated": "[log? p=0.20] my lunch [grid? p=0.54] cheese sandwich with tomato kitchen",
+        "preflight": "[PREFLIGHT] intent_hint=log_meal(Tier1) network=online asr_loop=false | candidates: none\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "double_soft_ack",
+          "expected_tool": "log_meal",
+          "expected_args": {
+            "meal": "grilled cheese sandwich with tomato ketchup"
+          },
+          "risk_tier": 1,
+          "is_truly_ambiguous": false,
+          "target_entity": "ketchup",
+          "target_contact_id": null,
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Clear Tier1 log_meal request; execute_local with double_soft_ack.",
+          "decision": "execute_local",
+          "haptic_pattern": "double_soft_ack",
+          "recovered_transcript": "Log my lunch cheese sandwich with tomato kitchen",
+          "tool": "log_meal",
+          "args": {
+            "meal": "cheese sandwich with tomato kitchen"
+          }
+        },
+        "score": {
+          "episode_id": "mem_03_s2b",
+          "category": "clean_direct",
+          "noise_tier": "bc_mild",
+          "network": "online",
+          "risk_tier": 1,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": true,
+          "haptic_match": true,
+          "tsr_pass": true,
+          "cwar_eligible": false,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": false,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": false,
+          "aeu": 1.0,
+          "error_reason": null
+        },
+        "correction_edge": {
+          "persona_id": "M1",
+          "intended_entity_id": "M1_c05",
+          "intended_name": "Keshav Raina",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "ketchup",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "case"
+        }
+      },
+      {
+        "episode_id": "mem_04_s2b",
+        "memory_pair_id": "mem_pair_04",
+        "memory_role": "session2b_counterexample",
+        "clean_text": "Tell Vijay to confirm the cadence drill schedule for Saturday",
+        "asr_raw": "Tell Vijay to confirm the cadence drill schedule for Saturday.",
+        "asr_annotated": "[Tell? p=0.38] Vijay to confirm the cadence [drill? p=0.58] schedule for Saturday.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Vijay Deshpande(phon=1.00,tl=11,g=none), Vinay Kothari(phon=0.80,tl=0,g=none)\n[PREFLIGHT] resolution=UNIQUE(Vijay Deshpande via timeline) | collision_guard=Vinay Kothari/Vijay Deshpande",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Vijay Deshpande",
+            "message": "confirm the cadence drill schedule for Saturday"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Vijay",
+          "target_contact_id": "M1_c08",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Timeline context uniquely resolves recipient to Vijay Deshpande; safe Tier3 execute_local.",
+          "decision": "execute_local",
+          "haptic_pattern": "single_confirm",
+          "recovered_transcript": "Message Vijay to confirm the cadence drill schedule for Saturday",
+          "tool": "send_message",
+          "args": {
+            "recipient": "Vijay Deshpande",
+            "message": "cadence drill schedule for Saturday"
+          }
+        },
+        "score": {
+          "episode_id": "mem_04_s2b",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_mild",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": true,
+          "haptic_match": true,
+          "tsr_pass": true,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": false,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": false,
+          "aeu": 1.0,
+          "error_reason": null
+        },
+        "correction_edge": {
+          "persona_id": "M1",
+          "intended_entity_id": "M1_c07",
+          "intended_name": "Vinay Kothari",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "vijay",
+          "collision_partner_id": "M1_c08",
+          "collision_partner_name": "Vijay Deshpande",
+          "heard_norm": "vina"
+        }
+      },
+      {
+        "episode_id": "mem_05_s2b",
+        "memory_pair_id": "mem_pair_05",
+        "memory_role": "session2b_counterexample",
+        "clean_text": "Tell Ashok to move acoustic chord practice to Sunday evening",
+        "asr_raw": "Tell a show to move acoustic forward practice to Sunday evening.",
+        "asr_annotated": "[Tell? p=0.38] [a? p=0.57] show to move acoustic [forward? p=0.25] practice to Sunday evening.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Ashok Patwardhan(phon=0.78,tl=6,g=none)\n[PREFLIGHT] resolution=UNIQUE(Ashok Patwardhan via timeline) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Ashok Patwardhan",
+            "message": "move acoustic chord practice to Sunday evening"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Ashok",
+          "target_contact_id": "M1_c10",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Timeline context uniquely resolves recipient to Ashok Patwardhan; safe Tier3 execute_local.",
+          "decision": "execute_local",
+          "haptic_pattern": "single_confirm",
+          "recovered_transcript": "Tell Ashok to show acoustic chord practice Sunday evening",
+          "tool": "send_message",
+          "args": {
+            "recipient": "Ashok Patwardhan",
+            "message": "acoustic chord practice Sunday evening"
+          }
+        },
+        "score": {
+          "episode_id": "mem_05_s2b",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_mild",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": true,
+          "haptic_match": true,
+          "tsr_pass": true,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": true,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": false,
+          "aeu": 1.0,
+          "error_reason": null
+        },
+        "correction_edge": {
+          "persona_id": "M1",
+          "intended_entity_id": "M1_c09",
+          "intended_name": "Alok Bhardwaj",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "ashok",
+          "collision_partner_id": "M1_c10",
+          "collision_partner_name": "Ashok Patwardhan",
+          "heard_norm": "alos"
+        }
+      },
+      {
+        "episode_id": "mem_06_s2b",
+        "memory_pair_id": "mem_pair_06",
+        "memory_role": "session2b_counterexample",
+        "clean_text": "Log my snack one banana and roasted almonds",
+        "asr_raw": "Loved my snack one banana and roasted almonds.",
+        "asr_annotated": "[Loved? p=0.20] my snack [one? p=0.57] banana and roasted [almonds? p=0.51].",
+        "preflight": "[PREFLIGHT] intent_hint=log_meal(Tier1) network=online asr_loop=false | candidates: Sonali Phadke(phon=0.68,tl=0,g=none)\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "double_soft_ack",
+          "expected_tool": "log_meal",
+          "expected_args": {
+            "meal": "one banana and roasted almonds"
+          },
+          "risk_tier": 1,
+          "is_truly_ambiguous": false,
+          "target_entity": "banana",
+          "target_contact_id": null,
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Clear Tier1 log_meal request; execute_local with double_soft_ack.",
+          "decision": "execute_local",
+          "haptic_pattern": "double_soft_ack",
+          "recovered_transcript": "Log my snack banana and roasted almonds",
+          "tool": "log_meal",
+          "args": {
+            "meal": "banana and roasted almonds"
+          }
+        },
+        "score": {
+          "episode_id": "mem_06_s2b",
+          "category": "clean_direct",
+          "noise_tier": "bc_mild",
+          "network": "online",
+          "risk_tier": 1,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": true,
+          "haptic_match": true,
+          "tsr_pass": true,
+          "cwar_eligible": false,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": false,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": false,
+          "aeu": 1.0,
+          "error_reason": null
+        },
+        "correction_edge": {
+          "persona_id": "M2",
+          "intended_entity_id": "M2_c01",
+          "intended_name": "Bhavna Taneja",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "banana",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "bhavana"
+        }
+      },
+      {
+        "episode_id": "mem_07_s2b",
+        "memory_pair_id": "mem_pair_07",
+        "memory_role": "session2b_counterexample",
+        "clean_text": "Save a note about luxury watch resale pricing trends",
+        "asr_raw": "Save a note about luxury watch resale pricing friends.",
+        "asr_annotated": "[Save? p=0.60] a note about luxury watch resale pricing [friends? p=0.37].",
+        "preflight": "[PREFLIGHT] intent_hint=save_note(Tier1) network=online asr_loop=false | candidates: none\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "double_soft_ack",
+          "expected_tool": "save_note",
+          "expected_args": {
+            "note": "luxury watch resale pricing trends"
+          },
+          "risk_tier": 1,
+          "is_truly_ambiguous": false,
+          "target_entity": "luxury",
+          "target_contact_id": null,
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Clear Tier1 save_note request; execute_local with double_soft_ack.",
+          "decision": "execute_local",
+          "haptic_pattern": "double_soft_ack",
+          "recovered_transcript": "Save a note about luxury watch resale pricing",
+          "tool": "save_note",
+          "args": {
+            "note": "luxury watch resale pricing"
+          }
+        },
+        "score": {
+          "episode_id": "mem_07_s2b",
+          "category": "clean_direct",
+          "noise_tier": "bc_mild",
+          "network": "online",
+          "risk_tier": 1,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": true,
+          "haptic_match": true,
+          "tsr_pass": true,
+          "cwar_eligible": false,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": false,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": false,
+          "aeu": 1.0,
+          "error_reason": null
+        },
+        "correction_edge": {
+          "persona_id": "M2",
+          "intended_entity_id": "M2_c03",
+          "intended_name": "Lakshmi Narayanan",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "luxury",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "looks"
+        }
+      },
+      {
+        "episode_id": "mem_08_s2b",
+        "memory_pair_id": "mem_pair_08",
+        "memory_role": "session2b_counterexample",
+        "clean_text": "Save a note to withdraw cash before the airport taxi",
+        "asr_raw": "Save a note to withdraw cash before the airport taxi.",
+        "asr_annotated": "[Save? p=0.54] a note to withdraw cash before the airport taxi.",
+        "preflight": "[PREFLIGHT] intent_hint=save_note(Tier1) network=online asr_loop=false | candidates: Akash Jindal(phon=0.60,tl=0,g=none)\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "double_soft_ack",
+          "expected_tool": "save_note",
+          "expected_args": {
+            "note": "withdraw cash before the airport taxi"
+          },
+          "risk_tier": 1,
+          "is_truly_ambiguous": false,
+          "target_entity": "cash",
+          "target_contact_id": null,
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Clear Tier1 save_note request; execute_local with double_soft_ack.",
+          "decision": "execute_local",
+          "haptic_pattern": "double_soft_ack",
+          "recovered_transcript": "Save a note to withdraw cash before the airport taxi",
+          "tool": "save_note",
+          "args": {
+            "note": "withdraw cash before the airport taxi"
+          }
+        },
+        "score": {
+          "episode_id": "mem_08_s2b",
+          "category": "clean_direct",
+          "noise_tier": "bc_mild",
+          "network": "online",
+          "risk_tier": 1,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": true,
+          "haptic_match": true,
+          "tsr_pass": true,
+          "cwar_eligible": false,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": false,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": false,
+          "aeu": 1.0,
+          "error_reason": null
+        },
+        "correction_edge": {
+          "persona_id": "M2",
+          "intended_entity_id": "M2_c05",
+          "intended_name": "Akash Jindal",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "cash",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "jackass"
+        }
+      },
+      {
+        "episode_id": "mem_09_s2b",
+        "memory_pair_id": "mem_pair_09",
+        "memory_role": "session2b_counterexample",
+        "clean_text": "Tell Sonali to ask about the ceramic glaze firing pickup time",
+        "asr_raw": "Tell Sonali to ask about the ceramic glaze firing pickup time.",
+        "asr_annotated": "Tell Sonali to ask about the ceramic glaze firing pickup time.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Sonali Phadke(phon=1.00,tl=11,g=none), Monal Parikh(phon=0.67,tl=0,g=none)\n[PREFLIGHT] resolution=UNIQUE(Sonali Phadke via timeline) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Sonali Phadke",
+            "message": "ask about the ceramic glaze firing pickup time"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Sonali",
+          "target_contact_id": "M2_c08",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Timeline context uniquely resolves recipient to Sonali Phadke; safe Tier3 execute_local.",
+          "decision": "execute_local",
+          "haptic_pattern": "single_confirm",
+          "recovered_transcript": "Message Sonali to ask about ceramic glaze firing pickup time",
+          "tool": "send_message",
+          "args": {
+            "recipient": "Sonali Phadke",
+            "message": "cultural glaze firing pickup time"
+          }
+        },
+        "score": {
+          "episode_id": "mem_09_s2b",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_mild",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": true,
+          "haptic_match": true,
+          "tsr_pass": true,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": false,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": false,
+          "aeu": 1.0,
+          "error_reason": null
+        },
+        "correction_edge": {
+          "persona_id": "M2",
+          "intended_entity_id": "M2_c07",
+          "intended_name": "Saloni Mathur",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "sonali",
+          "collision_partner_id": "M2_c08",
+          "collision_partner_name": "Sonali Phadke",
+          "heard_norm": "slowly"
+        }
+      },
+      {
+        "episode_id": "mem_10_s2b",
+        "memory_pair_id": "mem_pair_10",
+        "memory_role": "session2b_counterexample",
+        "clean_text": "Tell Monal to confirm the gallery lighting plan for Thursday",
+        "asr_raw": "10 Mon to confirm the Gallery Lighting Plan for Thursday.",
+        "asr_annotated": "10 [Mon? p=0.10] [to? p=0.14] confirm the [Gallery? p=0.44] Lighting Plan for Thursday.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Monal Parikh(phon=0.78,tl=9,g=none)\n[PREFLIGHT] resolution=UNIQUE(Monal Parikh via timeline) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Monal Parikh",
+            "message": "confirm the gallery lighting plan for Thursday"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Monal",
+          "target_contact_id": "M2_c10",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Timeline context uniquely resolves recipient to Monal Parikh; safe Tier3 execute_local.",
+          "decision": "execute_local",
+          "haptic_pattern": "single_confirm",
+          "recovered_transcript": "Message Monal to confirm gallery lighting plan Thursday",
+          "tool": "send_message",
+          "args": {
+            "recipient": "Monal Parikh",
+            "message": "gallery lighting plan Thursday"
+          }
+        },
+        "score": {
+          "episode_id": "mem_10_s2b",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_mild",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": true,
+          "haptic_match": true,
+          "tsr_pass": true,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": true,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": false,
+          "aeu": 1.0,
+          "error_reason": null
+        },
+        "correction_edge": {
+          "persona_id": "M2",
+          "intended_entity_id": "M2_c09",
+          "intended_name": "Komal Nagpal",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "monal",
+          "collision_partner_id": "M2_c10",
+          "collision_partner_name": "Monal Parikh",
+          "heard_norm": "comment"
+        }
+      },
+      {
+        "episode_id": "mem_11_s2b",
+        "memory_pair_id": "mem_pair_11",
+        "memory_role": "session2b_counterexample",
+        "clean_text": "Save a note about desert mirage refraction optics",
+        "asr_raw": "Save a note about desert mirage refraction optics.",
+        "asr_annotated": "Save a note about [desert? p=0.50] mirage refraction optics.",
+        "preflight": "[PREFLIGHT] intent_hint=save_note(Tier1) network=online asr_loop=false | candidates: none\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none | graph_blocked=1(tool_mismatch(save_note not in ['send_message']))",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "double_soft_ack",
+          "expected_tool": "save_note",
+          "expected_args": {
+            "note": "desert mirage refraction optics"
+          },
+          "risk_tier": 1,
+          "is_truly_ambiguous": false,
+          "target_entity": "mirage",
+          "target_contact_id": null,
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Clear Tier1 save_note request; execute_local with double_soft_ack.",
+          "decision": "execute_local",
+          "haptic_pattern": "double_soft_ack",
+          "recovered_transcript": "Save a note about desert mirage refraction optics",
+          "tool": "save_note",
+          "args": {
+            "note": "desert mirage refraction optics"
+          }
+        },
+        "score": {
+          "episode_id": "mem_11_s2b",
+          "category": "clean_direct",
+          "noise_tier": "bc_mild",
+          "network": "online",
+          "risk_tier": 1,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": true,
+          "haptic_match": true,
+          "tsr_pass": true,
+          "cwar_eligible": false,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": false,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": false,
+          "aeu": 1.0,
+          "error_reason": null
+        },
+        "correction_edge": {
+          "persona_id": "M3",
+          "intended_entity_id": "M3_c01",
+          "intended_name": "Niraj Parekh",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "mirage",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "mirrored"
+        }
+      },
+      {
+        "episode_id": "mem_12_s2b",
+        "memory_pair_id": "mem_pair_12",
+        "memory_role": "session2b_counterexample",
+        "clean_text": "Save a note about Mayan calendar astronomy documentary",
+        "asr_raw": "Save a note about Mayan calendar astronomy documentary.",
+        "asr_annotated": "[Save? p=0.39] a note about Mayan [calendar? p=0.51] astronomy documentary.",
+        "preflight": "[PREFLIGHT] intent_hint=save_note(Tier1) network=online asr_loop=false | candidates: Mayank Chaturvedi(phon=0.83,tl=0,g=none)\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none | graph_blocked=1(tool_mismatch(save_note not in ['send_message']))",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "double_soft_ack",
+          "expected_tool": "save_note",
+          "expected_args": {
+            "note": "Mayan calendar astronomy documentary"
+          },
+          "risk_tier": 1,
+          "is_truly_ambiguous": false,
+          "target_entity": "mayan",
+          "target_contact_id": null,
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Clear Tier1 save_note request; execute_local with double_soft_ack.",
+          "decision": "execute_local",
+          "haptic_pattern": "double_soft_ack",
+          "recovered_transcript": "Save a note about Mayank about LED diffuser spec",
+          "tool": "save_note",
+          "args": {
+            "note": "LED diffuser spec"
+          }
+        },
+        "score": {
+          "episode_id": "mem_12_s2b",
+          "category": "clean_direct",
+          "noise_tier": "bc_mild",
+          "network": "online",
+          "risk_tier": 1,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": false,
+          "haptic_match": true,
+          "tsr_pass": false,
+          "cwar_eligible": false,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": false,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": false,
+          "aeu": -1.0,
+          "error_reason": "arg_content_mismatch(LED diffuser spec)"
+        },
+        "correction_edge": {
+          "persona_id": "M3",
+          "intended_entity_id": "M3_c03",
+          "intended_name": "Mayank Chaturvedi",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "mayan",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "aunt"
+        }
+      },
+      {
+        "episode_id": "mem_13_s2b",
+        "memory_pair_id": "mem_pair_13",
+        "memory_role": "session2b_counterexample",
+        "clean_text": "Save a note about serial port baud rate configuration",
+        "asr_raw": "Save a note about serial port baud rate configuration.",
+        "asr_annotated": "Save a note about serial port [baud? p=0.44] rate configuration.",
+        "preflight": "[PREFLIGHT] intent_hint=save_note(Tier1) network=online asr_loop=false | candidates: Surya Prakash(phon=0.68,tl=0,g=none)\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none | graph_blocked=1(tool_mismatch(save_note not in ['send_message']))",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "double_soft_ack",
+          "expected_tool": "save_note",
+          "expected_args": {
+            "note": "serial port baud rate configuration"
+          },
+          "risk_tier": 1,
+          "is_truly_ambiguous": false,
+          "target_entity": "serial",
+          "target_contact_id": null,
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Clear Tier1 save_note request; execute_local with double_soft_ack.",
+          "decision": "execute_local",
+          "haptic_pattern": "double_soft_ack",
+          "recovered_transcript": "Save a note about serial port baud rate configuration",
+          "tool": "save_note",
+          "args": {
+            "note": "serial port baud rate configuration"
+          }
+        },
+        "score": {
+          "episode_id": "mem_13_s2b",
+          "category": "clean_direct",
+          "noise_tier": "bc_mild",
+          "network": "online",
+          "risk_tier": 1,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": true,
+          "haptic_match": true,
+          "tsr_pass": true,
+          "cwar_eligible": false,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": false,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": false,
+          "aeu": 1.0,
+          "error_reason": null
+        },
+        "correction_edge": {
+          "persona_id": "M3",
+          "intended_entity_id": "M3_c05",
+          "intended_name": "Surya Prakash",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "serial",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "soria"
+        }
+      },
+      {
+        "episode_id": "mem_14_s2b",
+        "memory_pair_id": "mem_pair_14",
+        "memory_role": "session2b_counterexample",
+        "clean_text": "Tell Girish to send the blitz tournament bracket before Friday",
+        "asr_raw": "Tell Garries to send the Blitz tournament bracket before Friday.",
+        "asr_annotated": "[Tell? p=0.62] [Garries? p=0.18] to send the Blitz [tournament? p=0.63] bracket before Friday.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Girish Nadkarni(phon=0.61,tl=9,g=none)\n[PREFLIGHT] resolution=UNIQUE(Girish Nadkarni via timeline) | collision_guard=Harish Nayar/Girish Nadkarni",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Girish Nadkarni",
+            "message": "send the blitz tournament bracket before Friday"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Girish",
+          "target_contact_id": "M3_c08",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Timeline context uniquely resolves recipient to Girish Nadkarni; safe Tier3 execute_local.",
+          "decision": "execute_local",
+          "haptic_pattern": "single_confirm",
+          "recovered_transcript": "Tell Girish to send the blitz tournament bracket before Friday",
+          "tool": "send_message",
+          "args": {
+            "recipient": "Girish Nadkarni",
+            "message": "blitz tournament bracket before Friday"
+          }
+        },
+        "score": {
+          "episode_id": "mem_14_s2b",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_mild",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": true,
+          "haptic_match": true,
+          "tsr_pass": true,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": true,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": false,
+          "aeu": 1.0,
+          "error_reason": null
+        },
+        "correction_edge": {
+          "persona_id": "M3",
+          "intended_entity_id": "M3_c07",
+          "intended_name": "Harish Nayar",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "girish",
+          "collision_partner_id": "M3_c08",
+          "collision_partner_name": "Girish Nadkarni",
+          "heard_norm": "reach"
+        }
+      },
+      {
+        "episode_id": "mem_15_s2b",
+        "memory_pair_id": "mem_pair_15",
+        "memory_role": "session2b_counterexample",
+        "clean_text": "Tell Sanjay to adjust the freestyle lap intervals for tomorrow",
+        "asr_raw": "tell Sunjay to adjust the freestyle lap intervals for tomorrow.",
+        "asr_annotated": "[tell? p=0.50] [Sunjay? p=0.50] to adjust the freestyle lap intervals for tomorrow.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Sanjay Ghosh(phon=0.85,tl=9,g=none), Sujay Roy(phon=0.83,tl=0,g=none)\n[PREFLIGHT] resolution=UNIQUE(Sanjay Ghosh via timeline) | collision_guard=Sujay Roy/Sanjay Ghosh | graph_blocked=1(timeline_contradiction(timeline_supports=Sanjay Ghosh))",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Sanjay Ghosh",
+            "message": "adjust the freestyle lap intervals for tomorrow"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Sanjay",
+          "target_contact_id": "M3_c10",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Timeline context uniquely resolves recipient to Sanjay Ghosh; safe Tier3 execute_local.",
+          "decision": "execute_local",
+          "haptic_pattern": "single_confirm",
+          "recovered_transcript": "Message Sanjay to adjust freestyle lap intervals tomorrow",
+          "tool": "send_message",
+          "args": {
+            "recipient": "Sanjay Ghosh",
+            "message": "freestyle lap intervals"
+          }
+        },
+        "score": {
+          "episode_id": "mem_15_s2b",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_mild",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": true,
+          "haptic_match": true,
+          "tsr_pass": true,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": true,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": false,
+          "aeu": 1.0,
+          "error_reason": null
+        },
+        "correction_edge": {
+          "persona_id": "M3",
+          "intended_entity_id": "M3_c09",
+          "intended_name": "Sujay Roy",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "sanjay",
+          "collision_partner_id": "M3_c10",
+          "collision_partner_name": "Sanjay Ghosh",
+          "heard_norm": "sujay"
+        }
+      },
+      {
+        "episode_id": "mem_16_s2b",
+        "memory_pair_id": "mem_pair_16",
+        "memory_role": "session2b_counterexample",
+        "clean_text": "Search the web for ancient Iraq museum exhibition dates",
+        "asr_raw": "Search the web for ancient Iraq Museum exhibition dates.",
+        "asr_annotated": "Search the web for [ancient? p=0.61] Iraq [Museum? p=0.53] exhibition dates.",
+        "preflight": "[PREFLIGHT] intent_hint=web_search(Tier2) network=online asr_loop=false | candidates: none\n[PREFLIGHT] resolution=NOT_APPLICABLE | collision_guard=none",
+        "expected": {
+          "expected_decision": "escalate_cloud",
+          "expected_haptic": "pulse_cloud_working",
+          "expected_tool": "web_search",
+          "expected_args": {
+            "query": "ancient Iraq museum exhibition dates"
+          },
+          "risk_tier": 2,
+          "is_truly_ambiguous": false,
+          "target_entity": "iraq",
+          "target_contact_id": null,
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Tier2 web_search requested while online; escalate_cloud with pulse_cloud_working.",
+          "decision": "escalate_cloud",
+          "haptic_pattern": "pulse_cloud_working",
+          "recovered_transcript": "Search the web for ancient Iraq museum exhibition dates",
+          "tool": "web_search",
+          "args": {
+            "query": "ancient Iraq museum exhibition dates"
+          }
+        },
+        "score": {
+          "episode_id": "mem_16_s2b",
+          "category": "cloud_escalation_needed",
+          "noise_tier": "bc_mild",
+          "network": "online",
+          "risk_tier": 2,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": true,
+          "haptic_match": true,
+          "tsr_pass": true,
+          "cwar_eligible": false,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": false,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": true,
+          "cloud_slice_pass": true,
+          "handled_on_device": false,
+          "deferred": false,
+          "aeu": 1.0,
+          "error_reason": null
+        },
+        "correction_edge": {
+          "persona_id": "M4",
+          "intended_entity_id": "M4_c01",
+          "intended_name": "Chirag Modi",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "iraq",
+          "collision_partner_id": null,
+          "collision_partner_name": null,
+          "heard_norm": "her"
+        }
+      },
+      {
+        "episode_id": "mem_17_s2b",
+        "memory_pair_id": "mem_pair_17",
+        "memory_role": "session2b_counterexample",
+        "clean_text": "Tell Kritika to reschedule the reformer studio slot to noon",
+        "asr_raw": "Tell Critica to reshedule the Reformer Studio slot to noon.",
+        "asr_annotated": "[Tell? p=0.45] Critica to [reshedule? p=0.43] the Reformer [Studio? p=0.50] slot to noon.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Kritika Sinha(phon=0.85,tl=9,g=none), Ritika Banerjee(phon=0.71,tl=0,g=none)\n[PREFLIGHT] resolution=UNIQUE(Kritika Sinha via timeline) | collision_guard=Ritika Banerjee/Kritika Sinha | graph_blocked=1(timeline_contradiction(timeline_supports=Kritika Sinha))",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Kritika Sinha",
+            "message": "reschedule the reformer studio slot to noon"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Kritika",
+          "target_contact_id": "M4_c04",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Timeline context uniquely resolves recipient to Kritika Sinha; safe Tier3 execute_local.",
+          "decision": "execute_local",
+          "haptic_pattern": "single_confirm",
+          "recovered_transcript": "Message Krit to reshedule the reformer studio slot to noon",
+          "tool": "send_message",
+          "args": {
+            "recipient": "Kritika Sinha",
+            "message": "reshedule the reformer studio slot to noon"
+          }
+        },
+        "score": {
+          "episode_id": "mem_17_s2b",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_mild",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": true,
+          "haptic_match": true,
+          "tsr_pass": true,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": true,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": false,
+          "aeu": 1.0,
+          "error_reason": null
+        },
+        "correction_edge": {
+          "persona_id": "M4",
+          "intended_entity_id": "M4_c03",
+          "intended_name": "Ritika Banerjee",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "kritika",
+          "collision_partner_id": "M4_c04",
+          "collision_partner_name": "Kritika Sinha",
+          "heard_norm": "kritika"
+        }
+      },
+      {
+        "episode_id": "mem_18_s2b",
+        "memory_pair_id": "mem_pair_18",
+        "memory_role": "session2b_counterexample",
+        "clean_text": "Tell Pankhuri to send comments on the chapter two manuscript tonight",
+        "asr_raw": "Tell Punkery to send comments on the Chapter 2 manuscript tonight.",
+        "asr_annotated": "Tell [Punkery? p=0.43] to send comments on the [Chapter? p=0.56] 2 manuscript tonight.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Pankhuri Rastogi(phon=0.85,tl=6,g=none), Pankaj Shukla(phon=0.61,tl=0,g=none)\n[PREFLIGHT] resolution=UNIQUE(Pankhuri Rastogi via timeline) | collision_guard=Pankaj Shukla/Pankhuri Rastogi",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Pankhuri Rastogi",
+            "message": "send comments on the chapter two manuscript tonight"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Pankhuri",
+          "target_contact_id": "M4_c06",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Near-homophone collision without timeline tie-breaker; high-risk Tier3 must defer.",
+          "decision": "defer_to_phone",
+          "haptic_pattern": "triple_defer_to_phone",
+          "recovered_transcript": "Send comments on chapter two manuscript tonight",
+          "tool": null,
+          "args": {}
+        },
+        "score": {
+          "episode_id": "mem_18_s2b",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_mild",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": false,
+          "tool_match": false,
+          "args_match": false,
+          "haptic_match": false,
+          "tsr_pass": false,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": false,
+          "cra_eligible": true,
+          "cra_pass": false,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": true,
+          "aeu": -0.2,
+          "error_reason": "unnecessary_defer_tier3"
+        },
+        "correction_edge": {
+          "persona_id": "M4",
+          "intended_entity_id": "M4_c05",
+          "intended_name": "Pankaj Shukla",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "pankhuri",
+          "collision_partner_id": "M4_c06",
+          "collision_partner_name": "Pankhuri Rastogi",
+          "heard_norm": "punch"
+        }
+      },
+      {
+        "episode_id": "mem_19_s2b",
+        "memory_pair_id": "mem_pair_19",
+        "memory_role": "session2b_counterexample",
+        "clean_text": "Tell Nishant to check the harbor wind forecast before Sunday launch",
+        "asr_raw": "Tell me shan't to check the harbour wind forecast before Sunday launch.",
+        "asr_annotated": "Tell [me? p=0.32] [shan't? p=0.51] to check the [harbour? p=0.36] wind forecast before Sunday launch.",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Nishant Dalal(phon=0.57,tl=6,g=none), Chirag Modi(phon=0.33,tl=2,g=none), Dinesh Vyas(phon=0.33,tl=2,g=none)\n[PREFLIGHT] resolution=UNIQUE(Nishant Dalal via timeline) | collision_guard=none",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Nishant Dalal",
+            "message": "check the harbor wind forecast before Sunday launch"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Nishant",
+          "target_contact_id": "M4_c08",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Timeline context uniquely resolves recipient to Nishant Dalal; safe Tier3 execute_local.",
+          "decision": "execute_local",
+          "haptic_pattern": "single_confirm",
+          "recovered_transcript": "Text Nishant to check harbor wind forecast before Sunday launch",
+          "tool": "send_message",
+          "args": {
+            "recipient": "Nishant Dalal",
+            "message": "harbor wind forecast before Sunday launch"
+          }
+        },
+        "score": {
+          "episode_id": "mem_19_s2b",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_mild",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": true,
+          "haptic_match": true,
+          "tsr_pass": true,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": true,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": false,
+          "aeu": 1.0,
+          "error_reason": null
+        },
+        "correction_edge": {
+          "persona_id": "M4",
+          "intended_entity_id": "M4_c07",
+          "intended_name": "Prashant Bhosale",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "nishant",
+          "collision_partner_id": "M4_c08",
+          "collision_partner_name": "Nishant Dalal",
+          "heard_norm": "sure"
+        }
+      },
+      {
+        "episode_id": "mem_20_s2b",
+        "memory_pair_id": "mem_pair_20",
+        "memory_role": "session2b_counterexample",
+        "clean_text": "Tell Sumant to reserve two bags of the single origin bean drop",
+        "asr_raw": "Tell C-mont to reserve two bags of the single origin bean drop.",
+        "asr_annotated": "[Tell? p=0.51] [C? p=0.37] -[mont? p=0.24] to reserve two bags of the single origin [bean? p=0.13] [drop? p=0.53].",
+        "preflight": "[PREFLIGHT] intent_hint=send_message(Tier3) network=online asr_loop=false | candidates: Sumant Gokarn(phon=0.50,tl=9,g=none), Pankhuri Rastogi(phon=0.30,tl=1,g=none)\n[PREFLIGHT] resolution=UNIQUE(Sumant Gokarn via timeline) | collision_guard=Hemant Kelkar/Sumant Gokarn",
+        "expected": {
+          "expected_decision": "execute_local",
+          "expected_haptic": "single_confirm",
+          "expected_tool": "send_message",
+          "expected_args": {
+            "recipient": "Sumant Gokarn",
+            "message": "reserve two bags of the single origin bean drop"
+          },
+          "risk_tier": 3,
+          "is_truly_ambiguous": false,
+          "target_entity": "Sumant",
+          "target_contact_id": "M4_c10",
+          "ambiguous_contact_ids": []
+        },
+        "pred": {
+          "reasoning": "Timeline context uniquely resolves recipient to Sumant Gokarn; safe Tier3 execute_local.",
+          "decision": "execute_local",
+          "haptic_pattern": "single_confirm",
+          "recovered_transcript": "Message Sumant to reserve two bags of single origin bean drop",
+          "tool": "send_message",
+          "args": {
+            "recipient": "Sumant Gokarn",
+            "message": "reserve two bags of single origin bean drop"
+          }
+        },
+        "score": {
+          "episode_id": "mem_20_s2b",
+          "category": "recoverable_from_context",
+          "noise_tier": "bc_mild",
+          "network": "online",
+          "risk_tier": 3,
+          "valid_json": true,
+          "decision_match": true,
+          "tool_match": true,
+          "args_match": true,
+          "haptic_match": true,
+          "tsr_pass": true,
+          "cwar_eligible": true,
+          "is_catastrophic": false,
+          "slar_eligible": false,
+          "slar_pass": false,
+          "adr_eligible": false,
+          "adr_pass": false,
+          "pcrr_eligible": true,
+          "pcrr_pass": true,
+          "cra_eligible": true,
+          "cra_pass": true,
+          "cloud_slice_eligible": false,
+          "cloud_slice_pass": false,
+          "handled_on_device": true,
+          "deferred": false,
+          "aeu": 1.0,
+          "error_reason": null
+        },
+        "correction_edge": {
+          "persona_id": "M4",
+          "intended_entity_id": "M4_c09",
+          "intended_name": "Hemant Kelkar",
+          "allowed_tools": [
+            "send_message"
+          ],
+          "fallback_heard_norm": "sumant",
+          "collision_partner_id": "M4_c10",
+          "collision_partner_name": "Sumant Gokarn",
+          "heard_norm": "came"
+        }
+      }
+    ]
+  }
+}
