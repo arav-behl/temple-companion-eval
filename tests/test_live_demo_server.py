@@ -37,7 +37,7 @@ def test_presets_and_html_templates() -> None:
     assert "Arm 2 · Standard SFT" in laptop_html
     assert "Arm 3+G · Risk-Aware RFT" in laptop_html
     assert "Skull Muffle: ON" in laptop_html
-    assert "Run Real Skull Clip" in laptop_html
+    assert "Hear Your Skull Audio" in laptop_html
 
 
 def test_live_demo_http_clip_and_memory_loop(tmp_path: Path) -> None:
