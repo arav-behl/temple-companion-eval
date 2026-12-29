@@ -111,7 +111,7 @@ All splits are strictly disjoint across **personas**, **contact names**, **phras
 
 ### 4.1 Primary 6-Arm Comparison (with 95% Bootstrap CIs)
 
-| Arm | `CWAR` ↓ (95% CI) | `TSR` ↑ (95% CI) | `SLAR` ↑ | `ADR` ↑ | `PCRR` ↑ | `CRA` ↑ | `CRA (Cloud)` ↑ | `AEU` ↑ (95% CI) | Defer | Invalid JSON | On-Device | Cloud Cost / 1k |
+| Arm | `CWAR` (lower) (95% CI) | `TSR` (higher) (95% CI) | `SLAR` (higher) | `ADR` (higher) | `PCRR` (higher) | `CRA` (higher) | `CRA (Cloud)` (higher) | `AEU` (higher) (95% CI) | Defer | Invalid JSON | On-Device | Cloud Cost / 1k |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: |
 | **Arm R** (Rules+Firewall) | `0.0%` `[0.0, 0.0]` | `41.0%` `[32.0, 52.0]` | `13.3%` | `100.0%` | `28.0%` | `26.2%` | `20.0%` | `+0.160` `[+0.038, +0.280]` | `79.0%` | `0.0%` | `98.0%` | `$0.05` |
 | **Arm 1** (Base 3B) | `25.4%` `[14.6, 36.4]` | `24.0%` `[16.0, 33.0]` | `20.0%` | `25.0%` | `28.0%` | `57.5%` | `20.0%` | `-1.404` `[-1.770, -1.038]` | `12.0%` | `39.0%` | `100.0%` | `$0.00` |
@@ -151,7 +151,7 @@ All splits are strictly disjoint across **personas**, **contact names**, **phras
 
 ---
 
-## 5. Multi-Session Mistake-Memory Evaluation & Acoustic Discovery (`n = 60`)
+## 5. Multi-Session Mistake-Memory Evaluation and Acoustic Finding (`n = 60`)
 
 We evaluated the persistent local Mistake-Memory Graph across 20 3-turn user journeys (`Session 1` initial harsh error → user 1-tap correction stored in SQLite → `Session 2a` repeated harsh error testing recall → `Session 2b` non-messaging or timeline-contradicting anti-regression counter-example):
 
@@ -160,7 +160,7 @@ We evaluated the persistent local Mistake-Memory Graph across 20 3-turn user jou
 | **Graph False-Rewrite Rate (`GFRR`)** | **`0.0%` (`0/20`)** | `< 5.0%` | **PASS** — zero over-triggering or silent corruptions on anti-regression counter-examples (`Session 2b TSR = 90.0%`). |
 | **Session 1 → Session 2a Error Rate (`RER`)** | `90.0% → 100.0%` (`0/20` graph hits) | Decrease | **Real acoustic discovery (see root-cause audit below).** |
 
-### Why Did Real Audio Produce `0/20` Graph Hits? (A Valuable Hardware + ML Finding)
+### Why Did Real Audio Produce `0/20` Graph Hits?
 
 Instead of hiding or patching around this result on synthetic text, inspecting the actual Whisper waveforms uncovered **two physical realities of harsh bone-conduction audio** that directly inform Temple 01's V2 memory stack:
 
