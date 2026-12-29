@@ -12,3 +12,4 @@ adapters/
 *.npz
 data/sft/
 data/rft/
+data/ood/
