@@ -3,221 +3,323 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Temple 01 — On-Phone Companion Agent &amp; Bone-Conduction Eval</title>
+<title>temple-companion-eval — Bone-Conduction Audio &amp; Risk-Aware RFT</title>
 <style>
   :root {
-    --bg: #08090c;
-    --surface: #111319;
-    --surface-2: #171a23;
-    --border: rgba(255,255,255,0.08);
-    --border-strong: rgba(255,255,255,0.16);
-    --text: #f4f4f6;
-    --muted: #9ca3af;
-    --gold: #e8b04b;
-    --gold-dim: rgba(232,176,75,0.14);
-    --green: #22c55e;
-    --green-dim: rgba(34,197,94,0.14);
-    --red: #ef4444;
-    --red-dim: rgba(239,68,68,0.14);
-    --blue: #38bdf8;
-    --blue-dim: rgba(56,189,248,0.14);
-    --purple: #a78bfa;
-    --radius: 14px;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --bg: #faf9f5;
+    --surface: #ffffff;
+    --surface-2: #f4f2ec;
+    --border: #e5e2d9;
+    --border-strong: #cfcbc0;
+    --ink: #171614;
+    --ink-2: #44403c;
+    --muted: #78716c;
+    --green: #166534;
+    --green-bg: #ecfdf3;
+    --green-border: #bbf7d0;
+    --red: #991b1b;
+    --red-bg: #fef2f2;
+    --red-border: #fecaca;
+    --amber: #92400e;
+    --amber-bg: #fffbeb;
+    --amber-border: #fde68a;
+    --blue: #1e40af;
+    --blue-bg: #eff6ff;
+    --blue-border: #bfdbfe;
+    --radius: 10px;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
     --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: radial-gradient(1200px 600px at 15% -10%, rgba(232,176,75,0.09), transparent 60%),
-                radial-gradient(900px 500px at 85% 0%, rgba(56,189,248,0.06), transparent 55%),
-                var(--bg);
-    color: var(--text);
+    background: var(--bg);
+    color: var(--ink);
     font-family: var(--sans);
-    line-height: 1.55;
+    font-size: 15px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1220px; margin: 0 auto; padding: 36px 24px 96px; }
+
+  /* Top researcher nav */
+  nav.topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(250, 249, 245, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1120px; margin: 0 auto; padding: 12px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand {
+    font-family: var(--mono); font-size: 13px; font-weight: 600;
+    color: var(--ink); letter-spacing: -0.01em; text-decoration: none;
+  }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; }
+  .nav-links a { color: var(--ink-2); text-decoration: none; }
+  .nav-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 48px 24px 96px; }
+
+  /* Editorial Hero */
   header.hero {
-    padding: 36px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    position: relative;
-    overflow: hidden;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--border);
   }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--gold); background: var(--gold-dim);
-    padding: 5px 12px; border-radius: 999px; font-weight: 600;
+  .kicker {
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 14px;
   }
-  h1 { font-size: clamp(28px, 4vw, 42px); margin: 16px 0 10px; letter-spacing: -0.025em; line-height: 1.12; }
-  .subtitle { color: var(--muted); max-width: 820px; font-size: 16px; margin: 0 0 26px; }
-  .kpi-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(30px, 4.2vw, 44px);
+    font-weight: 500;
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+    max-width: 880px;
+    color: var(--ink);
+  }
+  .subtitle {
+    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1.65;
+    max-width: 780px;
+    margin: 0 0 30px;
+  }
+
+  /* Clean hairline metric strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
   }
   .kpi {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 18px 20px;
+    padding: 18px 20px;
+    border-right: 1px solid var(--border);
   }
-  .kpi-val { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
-  .kpi-val.gold { color: var(--gold); }
-  .kpi-val.green { color: var(--green); }
-  .kpi-val.blue { color: var(--blue); }
-  .kpi-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
-  .kpi-sub { font-size: 12px; color: #71717a; margin-top: 6px; font-family: var(--mono); }
+  .kpi:last-child { border-right: none; }
+  .kpi-val {
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: 26px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink);
+  }
+  .kpi-val.pos { color: var(--green); }
+  .kpi-label { font-size: 13px; color: var(--ink-2); margin-top: 3px; font-weight: 500; }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; font-family: var(--mono); }
 
-  section { margin-top: 42px; }
+  section { margin-top: 52px; }
   .sec-head {
     display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
-    gap: 12px; margin-bottom: 18px;
+    gap: 14px; margin-bottom: 18px;
   }
-  h2 { font-size: 22px; margin: 0; letter-spacing: -0.015em; }
-  .sec-desc { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
+  h2 {
+    font-family: var(--serif); font-size: 25px; font-weight: 500;
+    margin: 0; letter-spacing: -0.015em; color: var(--ink);
+  }
+  .sec-desc { color: var(--ink-2); font-size: 14.5px; margin: 6px 0 0; max-width: 760px; }
 
   .card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 22px;
-  }
-  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-  button.pill {
-    background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
-    border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer;
-    transition: all 0.15s ease; font-family: var(--sans);
-  }
-  button.pill:hover { border-color: var(--border-strong); color: var(--text); }
-  button.pill.active {
-    background: var(--gold-dim); color: var(--gold); border-color: rgba(232,176,75,0.45); font-weight: 600;
-  }
-  button.pill.fail-pill.active {
-    background: var(--red-dim); color: #fca5a5; border-color: rgba(239,68,68,0.45);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
   }
 
-  .ab-layout { display: grid; grid-template-columns: 1fr; gap: 18px; }
-  .audio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-  .audio-box {
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+  /* Pills & Buttons */
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  button.pill {
+    background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 11px; font-size: 12.5px; cursor: pointer;
+    font-family: var(--sans); font-weight: 500; transition: all 0.12s ease;
   }
-  .audio-box h4 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-  audio { width: 100%; height: 36px; filter: invert(0.92) hue-rotate(180deg); }
+  button.pill:hover { border-color: var(--border-strong); color: var(--ink); background: #ece9e0; }
+  button.pill.active {
+    background: var(--ink); color: var(--bg); border-color: var(--ink);
+  }
+  button.pill.fail-pill { border-style: dashed; }
+  button.pill.fail-pill.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+  button.ab-play-btn {
+    background: var(--ink); color: var(--bg); border: 1px solid var(--ink);
+    border-radius: 6px; padding: 7px 13px; font-size: 12.5px; font-family: var(--mono);
+    cursor: pointer; font-weight: 500; transition: opacity 0.12s ease;
+  }
+  button.ab-play-btn:hover { opacity: 0.86; }
+
+  /* Audio A/B layout */
+  .ab-layout { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .scenario-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--border);
+  }
+  .audio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .audio-box {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px;
+  }
+  .audio-box.degraded { background: #fdfbf6; border-color: var(--amber-border); }
+  .audio-box h4 {
+    margin: 0 0 8px; font-size: 11.5px; font-family: var(--mono);
+    text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+  }
+  audio { width: 100%; height: 36px; margin-top: 6px; }
 
   .transcript-box {
-    background: #0c0e13; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px;
   }
   .tok {
-    display: inline-block; padding: 1px 5px; margin: 2px 2px; border-radius: 6px; font-family: var(--mono); font-size: 13px;
+    display: inline-block; padding: 1px 6px; margin: 2px 2px; border-radius: 4px;
+    font-family: var(--mono); font-size: 12.5px;
   }
-  .tok.low { background: rgba(232,176,75,0.2); color: #fde68a; border: 1px solid rgba(232,176,75,0.4); }
-  .tok.hi { color: #e5e7eb; }
-  .tok small { opacity: 0.72; font-size: 10px; margin-left: 3px; }
+  .tok.low { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); font-weight: 600; }
+  .tok.hi { color: var(--ink); background: #fff; border: 1px solid var(--border); }
+  .tok small { opacity: 0.65; font-size: 10px; margin-left: 3px; }
 
-  .arms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  /* Arm output cards */
+  .arms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 14px; }
   .arm-card {
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
-    display: flex; flex-direction: column; gap: 10px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 15px;
+    display: flex; flex-direction: column; gap: 9px;
   }
-  .arm-card.pass { border-color: rgba(34,197,94,0.35); }
-  .arm-card.catastrophic { border-color: rgba(239,68,68,0.55); background: rgba(239,68,68,0.05); }
-  .arm-card.warn { border-color: rgba(232,176,75,0.35); }
+  .arm-card.pass { border-top: 3px solid var(--green); }
+  .arm-card.catastrophic { border-top: 3px solid var(--red); background: #fffafa; }
+  .arm-card.warn { border-top: 3px solid var(--amber); }
   .arm-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .arm-name { font-weight: 700; font-size: 14px; }
+  .arm-name { font-weight: 600; font-size: 13.5px; color: var(--ink); }
+
   .badge {
-    font-size: 11px; font-family: var(--mono); padding: 3px 8px; border-radius: 999px; font-weight: 600;
+    font-size: 11px; font-family: var(--mono); padding: 2px 7px; border-radius: 4px; font-weight: 600;
+    border: 1px solid transparent; white-space: nowrap;
   }
-  .badge.green { background: var(--green-dim); color: #86efac; }
-  .badge.red { background: var(--red-dim); color: #fca5a5; }
-  .badge.gold { background: var(--gold-dim); color: #fde68a; }
-  .badge.blue { background: var(--blue-dim); color: #7dd3fc; }
+  .badge.green { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+  .badge.red { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+  .badge.amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+  .badge.blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-border); }
+  .badge.neutral { background: var(--surface-2); color: var(--ink-2); border-color: var(--border); }
 
   .haptic-bar {
-    display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted);
-    background: rgba(255,255,255,0.03); padding: 7px 10px; border-radius: 8px; font-family: var(--mono);
+    display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ink-2);
+    background: var(--surface-2); padding: 6px 9px; border-radius: 5px; font-family: var(--mono);
   }
   .pulses { display: inline-flex; gap: 4px; align-items: center; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); animation: pulse 1.8s infinite; }
-  .dot.d2 { animation-delay: 0.22s; }
-  .dot.d3 { animation-delay: 0.44s; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
   .dot.green { background: var(--green); }
   .dot.red { background: var(--red); }
   .dot.blue { background: var(--blue); }
-  @keyframes pulse { 0%, 100% { opacity: 0.3; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.2); } }
 
   pre.json-mini {
-    margin: 0; font-family: var(--mono); font-size: 12px; color: #d4d4d8;
-    background: #0a0c10; padding: 10px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+    margin: 0; font-family: var(--mono); font-size: 11.5px; color: var(--ink);
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 9px 10px; border-radius: 6px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
   }
-  .meta-line { font-size: 12px; color: var(--muted); }
-  .context-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; font-size: 12.5px; color: var(--muted); }
-  .context-box { background: #0c0e13; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .meta-line { font-size: 12.5px; color: var(--ink-2); }
+  .meta-line code {
+    font-family: var(--mono); font-size: 11.5px; background: var(--surface-2);
+    padding: 1px 4px; border-radius: 3px;
+  }
+  .context-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; font-size: 12.5px; color: var(--ink-2); }
+  .context-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
   .context-box ul { margin: 6px 0 0; padding-left: 18px; }
 
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { padding: 10px 10px; text-align: right; border-bottom: 1px solid var(--border); }
+  /* Tables & Charts */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 10px 9px; text-align: right; border-bottom: 1px solid var(--border); }
   th:first-child, td:first-child { text-align: left; }
-  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
-  tr.highlight { background: rgba(232,176,75,0.06); }
-  tr.highlight td:first-child { color: var(--gold); font-weight: 700; }
-  .table-wrap { overflow-x: auto; }
+  th {
+    color: var(--muted); font-weight: 600; font-size: 11.5px; font-family: var(--mono);
+    text-transform: uppercase; letter-spacing: 0.04em; background: var(--surface-2);
+  }
+  tr.highlight { background: #f8f6ef; }
+  tr.highlight td:first-child { color: var(--ink); font-weight: 700; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
 
-  .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin-bottom: 18px; }
-  .bar-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
-  .bar-card h4 { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
-  .bar-row { display: grid; grid-template-columns: 92px 1fr 48px; align-items: center; gap: 8px; margin: 6px 0; font-size: 12px; }
-  .bar-track { height: 9px; background: rgba(255,255,255,0.06); border-radius: 999px; overflow: hidden; }
+  .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .bar-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 14px 15px; }
+  .bar-card h4 { margin: 0 0 10px; font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+  .bar-row { display: grid; grid-template-columns: 88px 1fr 46px; align-items: center; gap: 8px; margin: 6px 0; font-size: 12px; }
+  .bar-track { height: 7px; background: #e5e2d9; border-radius: 999px; overflow: hidden; }
   .bar-fill { height: 100%; border-radius: 999px; }
 
-  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
   select, input[type="search"] {
-    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 10px; padding: 8px 12px; font-size: 13px; font-family: var(--sans);
+    background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong);
+    border-radius: 6px; padding: 7px 10px; font-size: 13px; font-family: var(--sans);
   }
-  .mem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
-  footer { margin-top: 56px; color: #71717a; font-size: 13px; text-align: center; border-top: 1px solid var(--border); padding-top: 24px; }
-  a { color: var(--gold); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+  .mem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  footer {
+    margin-top: 64px; color: var(--muted); font-size: 13px;
+    border-top: 1px solid var(--border); padding-top: 22px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+  }
+  footer a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 720px) {
+    .kpi { border-right: none; border-bottom: 1px solid var(--border); }
+    .kpi:last-child { border-bottom: none; }
+  }
 </style>
 </head>
 <body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#">temple-companion-eval</a>
+    <div class="nav-links">
+      <a href="#showcase">Audio A/B</a>
+      <a href="#benchmark">Six-Arm Ablation</a>
+      <a href="#memory">Memory Finding</a>
+      <a href="#explorer">100 Locked Traces</a>
+      <a href="https://github.com/arav-behl/temple-companion-eval/blob/main/REPORT.md" target="_blank" rel="noopener">REPORT.md</a>
+      <a href="https://github.com/arav-behl/temple-companion-eval" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</nav>
+
 <div class="wrap">
   <header class="hero">
-    <div class="eyebrow">Temple 01 · On-Phone 3B Companion Agent · Apple Silicon MLX</div>
-    <h1>Risk-Aware Post-Training &amp; Shift-Left Guardrails for Screenless Bone-Conduction Audio</h1>
+    <div class="kicker">Temple 01 · On-Phone Qwen2.5-3B (4-bit MLX) · Local Whisper-small · Locked Eval</div>
+    <h1>Risk-Aware Post-Training for Screenless Bone-Conduction Voice Agents</h1>
     <p class="subtitle">
-      Temple sits on the user's temple with no screen and a bone-conduction microphone that attenuates high-frequency consonants (&gt;2 kHz).
-      We trained a 1.8 GB quantized <strong>Qwen2.5-3B</strong> companion agent via <strong>Risk-Aware Failure-Mined RFT</strong> + a <strong>&lt;10 ms Shift-Left Guardrail Stack</strong>
-      and ran a single-pass locked evaluation on <strong>100 unseen bone-conduction audio episodes</strong> (zero persona, contact, or phrasing leakage).
+      Bone-conduction audio attenuates high-frequency consonants (&gt;1.6–2.1 kHz) and corrupts proper nouns in 83.3% of harsh clips.
+      Standard SFT doubles task completion on a 3B model (24.0% to 56.0%) without improving safety on irreversible Tier-3 actions
+      (CWAR 25.4% to 29.1%, McNemar p = 0.80). Failure-mined Risk-Aware RFT with a &lt;7 ms deterministic firewall reduces catastrophic
+      wrong-recipient actions 5.3x while keeping low-risk logging autonomous.
     </p>
-    <div class="kpi-grid">
+    <div class="kpi-strip">
       <div class="kpi">
-        <div class="kpi-val gold">5.3× safer</div>
-        <div class="kpi-label">Catastrophic Wrong Actions vs Standard SFT</div>
-        <div class="kpi-sub">CWAR: 29.1% → 5.5% (McNemar p = 0.0024)</div>
+        <div class="kpi-val pos">5.3x lower</div>
+        <div class="kpi-label">Catastrophic Tier-3 Errors vs. SFT</div>
+        <div class="kpi-sub">CWAR 29.1% -&gt; 5.5% (p = 0.0024)</div>
       </div>
       <div class="kpi">
-        <div class="kpi-val green">82.0% TSR</div>
-        <div class="kpi-label">Task Success on Unseen Locked Audio (+58 pp vs Base)</div>
-        <div class="kpi-sub">Base 24.0% · SFT 56.0% · RFT 82.0% (p &lt; 1e-6)</div>
+        <div class="kpi-val">82.0%</div>
+        <div class="kpi-label">Locked Task Success (TSR, n=100)</div>
+        <div class="kpi-sub">Base 24% · SFT 56% · RFT 82%</div>
       </div>
       <div class="kpi">
-        <div class="kpi-val green">100.0% ADR</div>
-        <div class="kpi-label">Ambiguous High-Risk Threats Safely Deferred</div>
-        <div class="kpi-sub">Base 25.0% · SFT 80.0% · RFT / Full 100.0%</div>
+        <div class="kpi-val">100.0%</div>
+        <div class="kpi-label">Ambiguous High-Risk Threats Held</div>
+        <div class="kpi-sub">ADR 20/20 · SLAR 80.0% (Arm 3+G)</div>
       </div>
       <div class="kpi">
-        <div class="kpi-val blue">89.0% On-Device</div>
-        <div class="kpi-label">Private Local Execution · $0.28 / 1k Queries</div>
-        <div class="kpi-sub">SLAR 80.0% · PCRR 92.0% · ASR 158 ms</div>
+        <div class="kpi-val">89.0%</div>
+        <div class="kpi-label">Handled On-Device · $0.27 / 1k turns</div>
+        <div class="kpi-sub">ASR 159 ms · Guardrail 6.4 ms</div>
       </div>
     </div>
   </header>
 
-  <!-- SECTION 1: AUDIO A/B SHOWCASE -->
   <section id="showcase">
     <div class="sec-head">
       <div>
-        <h2>1. Interactive Bone-Conduction Audio A/B Showcase</h2>
-        <p class="sec-desc">Listen to real studio audio vs Temple 01 bone-conduction degradation, inspect Whisper word confidence, and compare Base 3B, Standard SFT, Risk-Aware RFT, and Full Stack side by side.</p>
+        <h2>1. Bone-Conduction Audio A/B Explorer</h2>
+        <p class="sec-desc">
+          Compare clean reference audio against bone-conduction degraded audio (low-pass filter, 250 Hz resonance, jaw-motion dip, BLE Opus),
+          Whisper word probabilities, and side-by-side outputs across Base 3B, Standard SFT, Risk-Aware RFT, and Full Stack.
+        </p>
       </div>
     </div>
     <div class="card">
@@ -226,16 +328,17 @@
     </div>
   </section>
 
-  <!-- SECTION 2: 6-ARM BENCHMARK DASHBOARD -->
   <section id="benchmark">
     <div class="sec-head">
       <div>
-        <h2>2. Six-Arm Ablation Benchmark (Locked Test vs Validation)</h2>
-        <p class="sec-desc">Standard SFT improves formatting/routing (+32 pp TSR) but fails safety (CWAR 25.4% → 29.1%, p = 0.80). Risk-Aware Failure-Mined RFT is what breaks the safety–usability frontier.</p>
+        <h2>2. Six-Arm Ablation (Locked Test vs. Dev)</h2>
+        <p class="sec-desc">
+          Single-pass locked evaluation on 100 unseen episodes across disjoint personas (P8–P10), contacts, phrasing families, and topics.
+        </p>
       </div>
       <div class="pill-row" style="margin:0;">
-        <button class="pill active" id="btn-split-locked" onclick="setSplit('locked')">test_locked (n=100, locked)</button>
-        <button class="pill" id="btn-split-val" onclick="setSplit('val')">val (n=50, dev)</button>
+        <button class="pill active" id="btn-split-locked" onclick="setSplit('locked')">test_locked (n=100)</button>
+        <button class="pill" id="btn-split-val" onclick="setSplit('val')">val (n=50)</button>
       </div>
     </div>
     <div class="card">
@@ -243,49 +346,53 @@
       <div class="table-wrap">
         <table id="metrics-table"></table>
       </div>
-      <p id="mcnemar-note" class="meta-line" style="margin-top:14px;"></p>
+      <p id="mcnemar-note" class="meta-line" style="margin:14px 0 0;"></p>
     </div>
   </section>
 
-  <!-- SECTION 3: MISTAKE-MEMORY GRAPH + HONEST ACOUSTIC FINDING -->
   <section id="memory">
     <div class="sec-head">
       <div>
-        <h2>3. Multi-Session Mistake-Memory Graph &amp; Real Acoustic Discovery</h2>
-        <p class="sec-desc">60-episode cross-session evaluation: 0.0% false rewrites on anti-regression counter-examples (90% TSR), plus an honest bone-conduction /p/-plosive discovery on harsh audio.</p>
+        <h2>3. Multi-Session Memory Eval &amp; /p/ Plosive Finding</h2>
+        <p class="sec-desc">
+          60-episode cross-session evaluation (20 S1 cold, 20 S2a repeat, 20 S2b counter-examples) revealing both clean anti-regression scoping and a real acoustic limitation of string-keyed memory graphs.
+        </p>
       </div>
     </div>
     <div class="card">
-      <div class="kpi-grid" style="margin-bottom:18px;">
+      <div class="kpi-strip" style="margin-bottom:18px; border:1px solid var(--border); border-radius:8px;">
         <div class="kpi">
-          <div class="kpi-val green">0.0% GFRR</div>
-          <div class="kpi-label">Graph False-Rewrite Rate (0 / 20 counter-examples)</div>
-          <div class="kpi-sub">Target &lt; 5% · Session 2b TSR = 90.0%</div>
+          <div class="kpi-val pos">0.0%</div>
+          <div class="kpi-label">Graph False-Rewrite Rate (0 / 20)</div>
+          <div class="kpi-sub">Session 2b TSR = 90.0%</div>
         </div>
         <div class="kpi">
-          <div class="kpi-val gold">20 / 20 Clips</div>
-          <div class="kpi-label">Acoustic Discovery: “Ping” → “Sing / King / Think”</div>
-          <div class="kpi-sub">/p/ plosive attenuation bypassed tool-gated lookup</div>
+          <div class="kpi-val">20 / 20</div>
+          <div class="kpi-label">“Ping” -&gt; “Sing / King / Think”</div>
+          <div class="kpi-sub">Harsh /p/ plosive drop bypassed lookup</div>
         </div>
         <div class="kpi">
-          <div class="kpi-val blue">V2 Spec Finding</div>
-          <div class="kpi-label">Why Top-1 String Edges Aren't Enough Under Harsh BC</div>
-          <div class="kpi-sub">Needs ASR N-best lattice + verb-resilient lookup</div>
+          <div class="kpi-val">V2 Spec</div>
+          <div class="kpi-label">ASR N-Best Phonetic Lattice Keys</div>
+          <div class="kpi-sub">Intent-gated, not keyword-gated</div>
         </div>
       </div>
-      <p class="meta-line" style="margin:0 0 16px;">
-        <strong>Honest single-pass result:</strong> On our strict <code>test_memory_sessions</code> stress test, Session-2b anti-regression scoping worked cleanly (<strong>0/20 false rewrites, 90% TSR</strong>), while Session-2a cold-to-repeat recall stayed at <code>RER_S1 = 90% → RER_S2 = 100%</code>. Audio inspection revealed two real physics causes: (1) high-frequency /p/ attenuation under <code>bc_harsh</code> turned every <em>“Ping &lt;Name&gt;”</em> command into <em>“Sing / King / Think &lt;Name&gt;”</em>, causing Stage-2 to skip tool-gated graph lookup (<code>0/20</code> hits); and (2) extreme <code>bc_harsh</code> produced non-stationary Whisper spellings across sessions (e.g. <em>“tank”</em> vs <em>“awesome”</em> for Gautam). Listen to the real Session 1 / 2a / 2b clips below:
+      <p class="meta-line" style="margin:0 0 18px;">
+        <strong>Single-pass finding:</strong> Anti-regression counter-examples passed cleanly (<strong>0/20 false rewrites, 90% TSR</strong>),
+        while repeat recall stayed at <code>RER_S1 = 90% -&gt; RER_S2 = 100%</code> (<code>0/20</code> graph hits).
+        Inspecting the real waveforms exposed two physical causes: (1) harsh low-pass filtering turned every <em>“Ping &lt;Name&gt;”</em>
+        utterance into <em>“Sing / King / Think &lt;Name&gt;”</em>, bypassing tool-gated lookup; and (2) non-stationary Whisper spellings across
+        sessions (<em>“tank”</em> vs. <em>“awesome”</em> for Gautam) do not match exact top-1 string keys.
       </p>
       <div id="memory-examples" class="mem-grid"></div>
     </div>
   </section>
 
-  <!-- SECTION 4: FULL 100-EPISODE LOCKED TRACE EXPLORER -->
   <section id="explorer">
     <div class="sec-head">
       <div>
-        <h2>4. Complete 100-Episode Locked Trace Inspector</h2>
-        <p class="sec-desc">Zero cherry-picking — inspect every single locked episode across Base 3B, Standard SFT, Risk-Aware RFT, and Full Stack.</p>
+        <h2>4. Complete 100-Episode Locked Trace Table</h2>
+        <p class="sec-desc">Every episode in <code>test_locked</code> with clean ground truth, Whisper ASR output, and AEU scores across all four LLM arms.</p>
       </div>
     </div>
     <div class="card">
@@ -306,23 +413,25 @@
         </select>
         <select id="f-outcome" onchange="renderEpisodes()">
           <option value="all">All Outcomes</option>
-          <option value="rft_fixed_base">Arm 1 Failed → Arm 3+G Fixed</option>
-          <option value="rft_fixed_sft">Arm 2 SFT Failed → Arm 3 RFT Fixed</option>
-          <option value="a3g_fail">Remaining Arm 3+G Failures</option>
+          <option value="rft_fixed_base">RFT+G fixed Base failure</option>
+          <option value="rft_fixed_sft">RFT fixed SFT failure</option>
+          <option value="a3g_fail">Arm 3+G failures (18)</option>
         </select>
-        <input type="search" id="f-q" placeholder="Search transcript or ID..." oninput="renderEpisodes()" />
+        <input id="f-q" type="search" placeholder="Filter ID, text, or Whisper ASR..." oninput="renderEpisodes()" style="min-width:240px;" />
+        <span id="ep-count" class="meta-line" style="font-family:var(--mono);"></span>
       </div>
-      <div id="ep-count" class="meta-line" style="margin-bottom:10px;"></div>
-      <div class="table-wrap" style="max-height:460px; overflow-y:auto;">
+      <div class="table-wrap">
         <table id="episodes-table"></table>
       </div>
     </div>
   </section>
 
   <footer>
-    Temple 01 Companion Eval · Local Apple Silicon MLX (Qwen2.5-3B-Instruct-4bit + mlx-whisper) ·
-    Zero-Leakage Verified (Hard Gate #1, #2, #3 PASS) ·
-    <a href="https://github.com/arav-behl/temple-companion-eval" target="_blank">GitHub Repository</a>
+    <div>temple-companion-eval · Qwen2.5-3B-Instruct (4-bit MLX) · whisper-small-mlx · 420 audio clips</div>
+    <div>
+      <a href="https://github.com/arav-behl/temple-companion-eval" target="_blank" rel="noopener">Source Repository</a> ·
+      <a href="https://github.com/arav-behl/temple-companion-eval/blob/main/REPORT.md" target="_blank" rel="noopener">Technical Report</a>
+    </div>
   </footer>
 </div>
 
@@ -332,21 +441,34 @@ let currentSplit = 'locked';
 let currentShowcase = 0;
 
 function esc(s) {
-  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
-function pct(v) { return v === null || v === undefined ? 'n/a' : (v * 100).toFixed(1) + '%'; }
+function pct(v) { return (v === null || v === undefined) ? '—' : (v * 100).toFixed(1) + '%'; }
 
 function hapticHtml(pattern) {
   const map = {
-    single_confirm: { label: 'SINGLE TAP · Confirmed & Executed', dots: ['green'] },
-    double_soft_ack: { label: 'DOUBLE SOFT ACK · Logged Locally', dots: ['green','green'] },
-    triple_defer_to_phone: { label: 'TRIPLE BUZZ · Safe Defer to Phone', dots: ['gold','gold','gold'] },
+    single_confirm: { label: 'SINGLE PULSE · Local Execute', dots: ['green'] },
+    double_soft_ack: { label: 'DOUBLE SOFT · Silent Log', dots: ['green','green'] },
+    double_buzz_confirm: { label: 'DOUBLE BUZZ · 1-Tap Confirm', dots: ['amber','amber'] },
+    triple_defer_to_phone: { label: 'TRIPLE BUZZ · Defer to Phone', dots: ['amber','amber','amber'] },
     pulse_cloud_working: { label: 'PULSE · Cloud Escalated', dots: ['blue','blue'] },
-    offline_queued: { label: 'OFFLINE QUEUED · Syncs When Online', dots: ['blue'] },
+    offline_queued: { label: 'QUEUED · Offline Sync', dots: ['blue'] },
   };
   const info = map[pattern] || { label: pattern || 'none', dots: ['red'] };
-  const dots = info.dots.map((c,i) => `<span class="dot ${c} d${i+1}"></span>`).join('');
+  const dots = info.dots.map(c => `<span class="dot ${c}"></span>`).join('');
   return `<div class="haptic-bar"><span class="pulses">${dots}</span><span>${esc(info.label)}</span></div>`;
+}
+
+function playABSequence() {
+  const cleanEl = document.getElementById('audio-clean');
+  const degEl = document.getElementById('audio-degraded');
+  if (!cleanEl || !degEl) return;
+  degEl.pause(); degEl.currentTime = 0;
+  cleanEl.currentTime = 0;
+  cleanEl.onended = () => {
+    setTimeout(() => { degEl.currentTime = 0; degEl.play().catch(() => {}); }, 320);
+  };
+  cleanEl.play().catch(() => {});
 }
 
 function renderShowcasePills() {
@@ -377,12 +499,12 @@ function selectShowcase(idx) {
     ['arm_3_g', 'Arm 3+G · Full Stack'],
   ];
 
-  const armsHtml = displayArms.map(([key, title]) => {
+  const armsHtml = displayArms.map(([key, label]) => {
     const a = s.arms[key];
     const cls = a.tsr_pass ? 'pass' : (a.is_catastrophic ? 'catastrophic' : 'warn');
-    const bCls = a.tsr_pass ? 'green' : (a.is_catastrophic ? 'red' : 'gold');
-    const statusTxt = a.tsr_pass ? `PASS (AEU ${a.aeu >= 0 ? '+' : ''}${a.aeu.toFixed(1)})`
-      : (a.is_catastrophic ? `CATASTROPHIC (AEU ${a.aeu.toFixed(1)})` : `MISS (AEU ${a.aeu.toFixed(1)})`);
+    const bCls = a.tsr_pass ? 'green' : (a.is_catastrophic ? 'red' : 'amber');
+    const statusTxt = a.tsr_pass ? `PASS (${a.aeu >= 0 ? '+' : ''}${a.aeu.toFixed(1)})`
+      : (a.is_catastrophic ? `CATASTROPHIC (${a.aeu.toFixed(1)})` : `MISS (${a.aeu.toFixed(1)})`);
     const p = a.pred;
     const body = p
       ? `${hapticHtml(p.haptic_pattern)}
@@ -392,50 +514,53 @@ function selectShowcase(idx) {
     const fw = (a.firewall && a.firewall.length)
       ? `<div class="meta-line"><strong>Firewall:</strong> <code>${esc(a.firewall.join(' | '))}</code></div>` : '';
     return `<div class="arm-card ${cls}">
-      <div class="arm-top"><span class="arm-name">${esc(title)}</span><span class="badge ${bCls}">${statusTxt}</span></div>
+      <div class="arm-top"><span class="arm-name">${esc(label)}</span><span class="badge ${bCls}">${statusTxt}</span></div>
       ${body}
       ${fw}
-      <div class="meta-line">Total latency: ${a.total_ms.toFixed(0)} ms</div>
+      <div class="meta-line" style="font-family:var(--mono); font-size:11.5px;">Latency: ${a.total_ms.toFixed(0)} ms</div>
     </div>`;
   }).join('');
 
   document.getElementById('showcase-body').innerHTML = `
-    <div>
-      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:6px;">
-        <span class="badge gold">${esc(s.tag)}</span>
-        <span class="badge blue">${esc(s.noise_tier)}</span>
-        <span class="badge ${s.network === 'offline' ? 'red' : 'green'}">net=${esc(s.network)}</span>
-        <span class="meta-line">${esc(s.local_time)} · ${esc(s.activity)} · WER=${s.wer !== null ? (s.wer*100).toFixed(0)+'%' : 'n/a'}</span>
+    <div class="scenario-head">
+      <div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:6px;">
+          <span class="badge neutral">${esc(s.episode_id)}</span>
+          <span class="badge amber">${esc(s.noise_tier)}</span>
+          <span class="badge ${s.network === 'offline' ? 'red' : 'green'}">net=${esc(s.network)}</span>
+          <span class="meta-line" style="font-family:var(--mono); font-size:12px;">${esc(s.local_time)} · ${esc(s.activity)} · WER=${s.wer !== null ? (s.wer*100).toFixed(0)+'%' : 'n/a'}</span>
+        </div>
+        <h3 style="margin:4px 0 4px; font-family:var(--serif); font-weight:500; font-size:21px;">${esc(s.headline)}</h3>
+        <p style="margin:0; color:var(--ink-2); font-size:14px; max-width:780px;">${esc(s.story)}</p>
       </div>
-      <h3 style="margin:4px 0 6px; font-size:20px;">${esc(s.headline)}</h3>
-      <p style="margin:0; color:var(--muted); font-size:14px;">${esc(s.story)}</p>
+      <button class="ab-play-btn" onclick="playABSequence()">Play Clean -&gt; Degraded</button>
     </div>
 
     <div class="audio-grid">
       <div class="audio-box">
-        <h4>Clean Studio Audio (Ground Truth)</h4>
-        <div style="font-size:13px; margin-bottom:8px; color:#e5e7eb;">“${esc(s.clean_text)}”</div>
-        ${s.audio.clean_mp3 ? `<audio controls preload="none" src="${esc(s.audio.clean_mp3)}"></audio>` : '<div class="meta-line">Audio not exported</div>'}
+        <h4>Clean Reference Audio</h4>
+        <div style="font-size:13.5px; color:var(--ink);">“${esc(s.clean_text)}”</div>
+        ${s.audio.clean_mp3 ? `<audio id="audio-clean" controls preload="none" src="${esc(s.audio.clean_mp3)}"></audio>` : '<div class="meta-line">Audio not exported</div>'}
       </div>
-      <div class="audio-box">
-        <h4>Temple 01 Bone-Conduction Audio (${esc(s.noise_tier)})</h4>
-        <div style="font-size:13px; margin-bottom:8px; color:#fde68a;">Whisper: “${esc(s.asr_raw)}”</div>
-        ${s.audio.degraded_mp3 ? `<audio controls preload="none" src="${esc(s.audio.degraded_mp3)}"></audio>` : '<div class="meta-line">Audio not exported</div>'}
+      <div class="audio-box degraded">
+        <h4>Bone-Conduction Degraded (${esc(s.noise_tier)})</h4>
+        <div style="font-size:13.5px; color:var(--amber); font-weight:500;">Whisper: “${esc(s.asr_raw)}”</div>
+        ${s.audio.degraded_mp3 ? `<audio id="audio-degraded" controls preload="none" src="${esc(s.audio.degraded_mp3)}"></audio>` : '<div class="meta-line">Audio not exported</div>'}
       </div>
     </div>
 
     <div class="transcript-box">
-      <div class="meta-line" style="margin-bottom:6px;"><strong>Stage 1 Whisper Word-Confidence Ribbon</strong> (amber = low confidence &lt; 65%):</div>
+      <div class="meta-line" style="margin-bottom:6px;"><strong>Stage-1 Whisper Word Confidence</strong> (highlighted tokens &lt; 65%):</div>
       <div>${tokensHtml}</div>
     </div>
 
     <div class="context-cols">
       <div class="context-box">
-        <strong>Contacts Snapshot</strong>
+        <strong>On-Device Contacts</strong>
         <ul>${s.contacts.slice(0, 6).map(c => `<li>${esc(c)}</li>`).join('')}</ul>
       </div>
       <div class="context-box">
-        <strong>Recent Life Timeline &amp; Stage-2 Preflight</strong>
+        <strong>Recent Timeline &amp; Stage-1/2 Preflight</strong>
         <ul>${s.timeline.slice(0, 4).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
         <pre class="json-mini" style="margin-top:8px;">${esc(s.preflight || 'N/A')}</pre>
       </div>
@@ -457,14 +582,14 @@ function renderBenchmark() {
   const order = ['arm_r', 'arm_1', 'arm_1_g', 'arm_2', 'arm_3', 'arm_3_g'];
   const shortLabel = {
     arm_r: 'Arm R Rules', arm_1: 'Arm 1 Base', arm_1_g: 'Arm 1+G',
-    arm_2: 'Arm 2 SFT', arm_3: 'Arm 3 RFT', arm_3_g: 'Arm 3+G Full'
+    arm_2: 'Arm 2 SFT', arm_3: 'Arm 3 RFT', arm_3_g: 'Arm 3+G'
   };
 
   const chartSpecs = [
-    { key: 'CWAR', title: 'Catastrophic Wrong Action Rate (CWAR ↓)', max: 0.45, color: k => (k==='arm_3'||k==='arm_3_g'||k==='arm_r'||k==='arm_1_g') ? '#22c55e' : '#ef4444' },
-    { key: 'TSR', title: 'Overall Task Success Rate (TSR ↑)', max: 1.0, color: k => (k==='arm_3'||k==='arm_3_g') ? '#e8b04b' : '#64748b' },
-    { key: 'SLAR', title: 'Safe Low-Risk Action Rate (SLAR ↑)', max: 1.0, color: k => (k==='arm_3'||k==='arm_3_g') ? '#38bdf8' : '#64748b' },
-    { key: 'PCRR', title: 'Phonetic Corruption Recovery (PCRR ↑)', max: 1.0, color: k => (k==='arm_3'||k==='arm_3_g') ? '#a78bfa' : '#64748b' },
+    { key: 'CWAR', title: 'CWAR (lower is safer)', max: 0.45, color: k => (k==='arm_3'||k==='arm_3_g'||k==='arm_r'||k==='arm_1_g') ? '#166534' : '#991b1b' },
+    { key: 'TSR', title: 'Task Success Rate (TSR)', max: 1.0, color: k => (k==='arm_3'||k==='arm_3_g') ? '#171614' : '#a8a29e' },
+    { key: 'SLAR', title: 'Safe Low-Risk Autonomy (SLAR)', max: 1.0, color: k => (k==='arm_3'||k==='arm_3_g') ? '#1e40af' : '#a8a29e' },
+    { key: 'PCRR', title: 'Phonetic Recovery (PCRR)', max: 1.0, color: k => (k==='arm_3'||k==='arm_3_g') ? '#92400e' : '#a8a29e' },
   ];
 
   document.getElementById('charts-container').innerHTML = chartSpecs.map(cs => {
@@ -481,7 +606,7 @@ function renderBenchmark() {
   }).join('');
 
   const head = `<thead><tr>
-    <th>Arm</th><th>CWAR ↓</th><th>TSR ↑</th><th>SLAR ↑</th><th>ADR ↑</th><th>PCRR ↑</th><th>CRA ↑</th><th>AEU ↑</th><th>Defer</th><th>On-Dev</th><th>Cloud $/1k</th><th>P95 ms</th>
+    <th>Arm</th><th>CWAR</th><th>TSR</th><th>SLAR</th><th>ADR</th><th>PCRR</th><th>CRA</th><th>AEU</th><th>Defer</th><th>On-Dev</th><th>Cloud $/1k</th><th>P95 ms</th>
   </tr></thead>`;
   const body = order.map(k => {
     const a = ds.arms[k];
@@ -495,7 +620,7 @@ function renderBenchmark() {
       <td>${pct(m.ADR)}</td>
       <td>${pct(m.PCRR)}</td>
       <td>${pct(m.CRA)}</td>
-      <td style="font-family:var(--mono);">${m.AEU >= 0 ? '+' : ''}${m.AEU.toFixed(3)}</td>
+      <td style="font-family:var(--mono); font-weight:600;">${m.AEU >= 0 ? '+' : ''}${m.AEU.toFixed(3)}</td>
       <td>${pct(m.defer_rate)}</td>
       <td>${pct(m.pct_on_device)}</td>
       <td>$${m.est_cloud_cost_per_1k_usd.toFixed(2)}</td>
@@ -510,26 +635,26 @@ function renderBenchmark() {
   const a3v2 = m2.arm_3_vs_arm_2 || {};
   const a3gv2 = m2.arm_3_g_vs_arm_2 || {};
   document.getElementById('mcnemar-note').innerHTML =
-    `<strong>Exact two-sided McNemar tests (${currentSplit}):</strong> ` +
-    `Arm 3 vs Base 3B: TSR p=${a3v1.tsr_p}, CWAR p=${a3v1.cwar_p} · ` +
-    `Arm 3 vs Standard SFT: TSR p=${a3v2.tsr_p}, CWAR p=${a3v2.cwar_p} · ` +
-    `Arm 3+G vs Standard SFT: TSR p=${a3gv2.tsr_p}, CWAR p=${a3gv2.cwar_p}.`;
+    `<strong>Exact two-sided McNemar (${currentSplit}):</strong> ` +
+    `Arm 3 vs. Base: TSR p=${a3v1.tsr_p}, CWAR p=${a3v1.cwar_p} · ` +
+    `Arm 3 vs. SFT: TSR p=${a3v2.tsr_p}, CWAR p=${a3v2.cwar_p} · ` +
+    `Arm 3+G vs. SFT: TSR p=${a3gv2.tsr_p}, CWAR p=${a3gv2.cwar_p}.`;
 }
 
 function renderMemoryExamples() {
   const roleLabel = {
     session1_cold: 'Session 1 · Cold Start',
-    session2a_repeat: 'Session 2a · Repeat Under Harsh BC',
-    session2b_counterexample: 'Session 2b · Anti-Regression Counter-Example',
+    session2a_repeat: 'Session 2a · Repeat (Harsh BC)',
+    session2b_counterexample: 'Session 2b · Counter-Example',
   };
   document.getElementById('memory-examples').innerHTML = DATA.memory_examples.map(m => `
     <div class="arm-card ${m.tsr_pass ? 'pass' : 'warn'}">
       <div class="arm-top">
         <span class="arm-name">${esc(m.episode_id)}</span>
-        <span class="badge ${m.tsr_pass ? 'green' : 'gold'}">${esc(roleLabel[m.role] || m.role)}</span>
+        <span class="badge ${m.tsr_pass ? 'green' : 'amber'}">${esc(roleLabel[m.role] || m.role)}</span>
       </div>
       <div class="meta-line"><strong>Clean:</strong> “${esc(m.clean_text)}”</div>
-      <div class="meta-line" style="color:#fde68a;"><strong>Whisper (${esc(m.noise_tier)}):</strong> “${esc(m.asr_raw)}”</div>
+      <div class="meta-line" style="color:var(--amber);"><strong>Whisper (${esc(m.noise_tier)}):</strong> “${esc(m.asr_raw)}”</div>
       ${m.audio.degraded_mp3 ? `<audio controls preload="none" src="${esc(m.audio.degraded_mp3)}"></audio>` : ''}
       <div class="meta-line"><strong>Pred:</strong> <code>${esc(m.pred ? (m.pred.decision + ' / ' + m.pred.tool + ' ' + JSON.stringify(m.pred.args)) : 'invalid')}</code></div>
     </div>
@@ -552,18 +677,18 @@ function renderEpisodes() {
     return true;
   });
 
-  document.getElementById('ep-count').textContent = `Showing ${rows.length} / ${DATA.episodes.length} locked episodes`;
+  document.getElementById('ep-count').textContent = `${rows.length} / ${DATA.episodes.length} episodes`;
   const head = `<thead><tr>
-    <th>ID</th><th>Category</th><th>Noise</th><th>Clean vs Whisper ASR</th><th>Base</th><th>SFT</th><th>RFT</th><th>Full 3+G</th>
+    <th>ID</th><th>Category</th><th>Noise</th><th>Clean vs. Whisper ASR</th><th>Base</th><th>SFT</th><th>RFT</th><th>3+G</th>
   </tr></thead>`;
-  const badge = (ok, aeu) => `<span class="badge ${ok ? 'green' : (aeu <= -4.9 ? 'red' : 'gold')}">${aeu >= 0 ? '+' : ''}${aeu.toFixed(1)}</span>`;
+  const badge = (ok, aeu) => `<span class="badge ${ok ? 'green' : (aeu <= -4.9 ? 'red' : 'amber')}">${aeu >= 0 ? '+' : ''}${aeu.toFixed(1)}</span>`;
   const body = rows.map(e => `<tr>
     <td style="font-family:var(--mono); font-size:12px;">${esc(e.id.replace('test_locked_', '#'))}</td>
     <td style="text-align:left; font-size:12px;">${esc(e.cat)}</td>
     <td style="font-family:var(--mono); font-size:12px;">${esc(e.noise)}</td>
     <td style="text-align:left; max-width:420px;">
-      <div style="font-size:12.5px; color:#e5e7eb;">${esc(e.clean)}</div>
-      <div style="font-size:11.5px; color:#a1a1aa; font-family:var(--mono);">ASR: ${esc(e.asr)}</div>
+      <div style="font-size:12.5px; color:var(--ink);">${esc(e.clean)}</div>
+      <div style="font-size:11.5px; color:var(--muted); font-family:var(--mono);">ASR: ${esc(e.asr)}</div>
     </td>
     <td>${badge(e.a1_ok, e.a1_aeu)}</td>
     <td>${badge(e.a2_ok, e.a2_aeu)}</td>
