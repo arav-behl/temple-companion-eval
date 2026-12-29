@@ -13,3 +13,6 @@ adapters/
 data/sft/
 data/rft/
 data/ood/
+
+# Local private demo notes and self-signed HTTPS certs
+.private/
