@@ -82,12 +82,12 @@ uv run python scripts/record_ood.py --noise bc_harsh --duration 5
 │   ├── audio/                    # 36 paired clean + bone-conduction MP3 clips
 │   └── methods.md                # Evaluation protocol & hard-gate criteria
 ├── src/temple_eval/
-│   ├── audio_dsp.py              # Bone-conduction DSP chain & Whisper word-confidence wrapper
-│   ├── schemas.py                # Pydantic v2 action schemas, risk tiers & haptic codes
+│   ├── audio.py              # Bone-conduction DSP chain & Whisper word-confidence wrapper
+│   ├── schema.py                # Pydantic v2 action schemas, risk tiers & haptic codes
 │   ├── guardrails.py             # Stage-1 preflight & Stage-3 deterministic action firewall
 │   ├── memory_graph.py           # Persistent SQLite mistake-memory graph
 │   ├── metrics.py                # Deterministic scorer, AEU schedule, bootstrap CIs & McNemar
-│   ├── dataset_gen.py            # Disjoint persona/contact/phrasing benchmark generator
+│   ├── dataset.py            # Disjoint persona/contact/phrasing benchmark generator
 │   ├── prompts.py                # Compact prompt templates & strict JSON parser
 │   ├── inference.py              # Unified MLX inference + shared KV-cache runner
 │   └── post_training.py          # Verifier-checked SFT & failure-mined RFT data builders
