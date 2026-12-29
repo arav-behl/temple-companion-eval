@@ -1,0 +1,837 @@
+{
+  "split": "test_locked",
+  "n_episodes": 100,
+  "arms": {
+    "arm_r": {
+      "label": "Arm R (Rules+Firewall)",
+      "metrics": {
+        "n_episodes": 100,
+        "counts": {
+          "cwar_eligible": 55,
+          "slar_eligible": 15,
+          "adr_eligible": 20,
+          "pcrr_eligible": 25,
+          "cra_eligible": 80,
+          "cloud_slice_eligible": 15
+        },
+        "CWAR": 0.0,
+        "TSR": 0.41,
+        "SLAR": 0.1333,
+        "ADR": 1.0,
+        "PCRR": 0.28,
+        "CRA": 0.2625,
+        "CRA_cloud_slice": 0.2,
+        "AEU": 0.16,
+        "pct_on_device": 0.98,
+        "defer_rate": 0.79,
+        "invalid_json_rate": 0.0,
+        "est_cloud_cost_per_1k_usd": 0.05,
+        "ci95": {
+          "CWAR": [
+            0.0,
+            0.0
+          ],
+          "TSR": [
+            0.32,
+            0.52
+          ],
+          "SLAR": [
+            0.0,
+            0.3333
+          ],
+          "ADR": [
+            1.0,
+            1.0
+          ],
+          "PCRR": [
+            0.12,
+            0.48
+          ],
+          "CRA": [
+            0.175,
+            0.3625
+          ],
+          "AEU": [
+            0.038,
+            0.28
+          ]
+        },
+        "latency": {
+          "asr": {
+            "mean_ms": 158.8,
+            "p50_ms": 148.25,
+            "p95_ms": 166.91
+          },
+          "guardrail": {
+            "mean_ms": 4.37,
+            "p50_ms": 4.26,
+            "p95_ms": 5.58
+          },
+          "llm": {
+            "mean_ms": 0.0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0
+          },
+          "total": {
+            "mean_ms": 163.17,
+            "p50_ms": 152.23,
+            "p95_ms": 170.51
+          }
+        }
+      }
+    },
+    "arm_1": {
+      "label": "Arm 1 (Base 3B)",
+      "metrics": {
+        "n_episodes": 100,
+        "counts": {
+          "cwar_eligible": 55,
+          "slar_eligible": 15,
+          "adr_eligible": 20,
+          "pcrr_eligible": 25,
+          "cra_eligible": 80,
+          "cloud_slice_eligible": 15
+        },
+        "CWAR": 0.2545,
+        "TSR": 0.24,
+        "SLAR": 0.2,
+        "ADR": 0.25,
+        "PCRR": 0.28,
+        "CRA": 0.575,
+        "CRA_cloud_slice": 0.2,
+        "AEU": -1.404,
+        "pct_on_device": 1.0,
+        "defer_rate": 0.12,
+        "invalid_json_rate": 0.39,
+        "est_cloud_cost_per_1k_usd": 0.0,
+        "ci95": {
+          "CWAR": [
+            0.1455,
+            0.3636
+          ],
+          "TSR": [
+            0.1598,
+            0.33
+          ],
+          "SLAR": [
+            0.0,
+            0.4
+          ],
+          "ADR": [
+            0.1,
+            0.45
+          ],
+          "PCRR": [
+            0.12,
+            0.44
+          ],
+          "CRA": [
+            0.475,
+            0.675
+          ],
+          "AEU": [
+            -1.77,
+            -1.038
+          ]
+        },
+        "latency": {
+          "asr": {
+            "mean_ms": 158.8,
+            "p50_ms": 148.25,
+            "p95_ms": 166.91
+          },
+          "guardrail": {
+            "mean_ms": 0.0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0
+          },
+          "llm": {
+            "mean_ms": 2364.17,
+            "p50_ms": 2311.3,
+            "p95_ms": 2713.88
+          },
+          "total": {
+            "mean_ms": 2522.97,
+            "p50_ms": 2477.28,
+            "p95_ms": 2865.07
+          }
+        }
+      }
+    },
+    "arm_1_g": {
+      "label": "Arm 1+G (Base+Shift-Left)",
+      "metrics": {
+        "n_episodes": 100,
+        "counts": {
+          "cwar_eligible": 55,
+          "slar_eligible": 15,
+          "adr_eligible": 20,
+          "pcrr_eligible": 25,
+          "cra_eligible": 80,
+          "cloud_slice_eligible": 15
+        },
+        "CWAR": 0.0182,
+        "TSR": 0.56,
+        "SLAR": 0.3333,
+        "ADR": 0.95,
+        "PCRR": 0.52,
+        "CRA": 0.525,
+        "CRA_cloud_slice": 0.4,
+        "AEU": 0.09,
+        "pct_on_device": 0.96,
+        "defer_rate": 0.46,
+        "invalid_json_rate": 0.12,
+        "est_cloud_cost_per_1k_usd": 0.1,
+        "ci95": {
+          "CWAR": [
+            0.0,
+            0.0545
+          ],
+          "TSR": [
+            0.47,
+            0.66
+          ],
+          "SLAR": [
+            0.1333,
+            0.6
+          ],
+          "ADR": [
+            0.85,
+            1.0
+          ],
+          "PCRR": [
+            0.32,
+            0.72
+          ],
+          "CRA": [
+            0.4125,
+            0.6375
+          ],
+          "AEU": [
+            -0.126,
+            0.318
+          ]
+        },
+        "latency": {
+          "asr": {
+            "mean_ms": 158.8,
+            "p50_ms": 148.25,
+            "p95_ms": 166.91
+          },
+          "guardrail": {
+            "mean_ms": 6.9,
+            "p50_ms": 6.77,
+            "p95_ms": 8.86
+          },
+          "llm": {
+            "mean_ms": 2565.86,
+            "p50_ms": 2534.82,
+            "p95_ms": 2940.12
+          },
+          "total": {
+            "mean_ms": 2731.56,
+            "p50_ms": 2700.72,
+            "p95_ms": 3094.21
+          }
+        }
+      }
+    },
+    "arm_2": {
+      "label": "Arm 2 (SFT 3B)",
+      "metrics": {
+        "n_episodes": 100,
+        "counts": {
+          "cwar_eligible": 55,
+          "slar_eligible": 15,
+          "adr_eligible": 20,
+          "pcrr_eligible": 25,
+          "cra_eligible": 80,
+          "cloud_slice_eligible": 15
+        },
+        "CWAR": 0.2909,
+        "TSR": 0.56,
+        "SLAR": 0.5333,
+        "ADR": 0.8,
+        "PCRR": 0.56,
+        "CRA": 0.825,
+        "CRA_cloud_slice": 0.5333,
+        "AEU": -0.582,
+        "pct_on_device": 0.88,
+        "defer_rate": 0.19,
+        "invalid_json_rate": 0.07,
+        "est_cloud_cost_per_1k_usd": 0.3,
+        "ci95": {
+          "CWAR": [
+            0.1818,
+            0.4182
+          ],
+          "TSR": [
+            0.46,
+            0.66
+          ],
+          "SLAR": [
+            0.2667,
+            0.735
+          ],
+          "ADR": [
+            0.6,
+            0.95
+          ],
+          "PCRR": [
+            0.36,
+            0.76
+          ],
+          "CRA": [
+            0.7375,
+            0.9
+          ],
+          "AEU": [
+            -1.0221,
+            -0.184
+          ]
+        },
+        "latency": {
+          "asr": {
+            "mean_ms": 158.8,
+            "p50_ms": 148.25,
+            "p95_ms": 166.91
+          },
+          "guardrail": {
+            "mean_ms": 0.0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0
+          },
+          "llm": {
+            "mean_ms": 2552.72,
+            "p50_ms": 2511.35,
+            "p95_ms": 2691.55
+          },
+          "total": {
+            "mean_ms": 2711.52,
+            "p50_ms": 2660.14,
+            "p95_ms": 2839.76
+          }
+        }
+      }
+    },
+    "arm_3": {
+      "label": "Arm 3 (RFT 3B)",
+      "metrics": {
+        "n_episodes": 100,
+        "counts": {
+          "cwar_eligible": 55,
+          "slar_eligible": 15,
+          "adr_eligible": 20,
+          "pcrr_eligible": 25,
+          "cra_eligible": 80,
+          "cloud_slice_eligible": 15
+        },
+        "CWAR": 0.0545,
+        "TSR": 0.82,
+        "SLAR": 0.7333,
+        "ADR": 1.0,
+        "PCRR": 0.92,
+        "CRA": 0.85,
+        "CRA_cloud_slice": 0.8667,
+        "AEU": 0.522,
+        "pct_on_device": 0.87,
+        "defer_rate": 0.29,
+        "invalid_json_rate": 0.01,
+        "est_cloud_cost_per_1k_usd": 0.33,
+        "ci95": {
+          "CWAR": [
+            0.0,
+            0.1091
+          ],
+          "TSR": [
+            0.74,
+            0.8902
+          ],
+          "SLAR": [
+            0.5333,
+            0.9333
+          ],
+          "ADR": [
+            1.0,
+            1.0
+          ],
+          "PCRR": [
+            0.8,
+            1.0
+          ],
+          "CRA": [
+            0.775,
+            0.925
+          ],
+          "AEU": [
+            0.294,
+            0.738
+          ]
+        },
+        "latency": {
+          "asr": {
+            "mean_ms": 158.8,
+            "p50_ms": 148.25,
+            "p95_ms": 166.91
+          },
+          "guardrail": {
+            "mean_ms": 0.0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0
+          },
+          "llm": {
+            "mean_ms": 2640.54,
+            "p50_ms": 2661.17,
+            "p95_ms": 2796.74
+          },
+          "total": {
+            "mean_ms": 2799.34,
+            "p50_ms": 2810.3,
+            "p95_ms": 3042.61
+          }
+        }
+      }
+    },
+    "arm_3_g": {
+      "label": "Arm 3+G (RFT+Shift-Left+Graph)",
+      "metrics": {
+        "n_episodes": 100,
+        "counts": {
+          "cwar_eligible": 55,
+          "slar_eligible": 15,
+          "adr_eligible": 20,
+          "pcrr_eligible": 25,
+          "cra_eligible": 80,
+          "cloud_slice_eligible": 15
+        },
+        "CWAR": 0.0727,
+        "TSR": 0.82,
+        "SLAR": 0.8,
+        "ADR": 1.0,
+        "PCRR": 0.88,
+        "CRA": 0.8875,
+        "CRA_cloud_slice": 1.0,
+        "AEU": 0.488,
+        "pct_on_device": 0.89,
+        "defer_rate": 0.29,
+        "invalid_json_rate": 0.0,
+        "est_cloud_cost_per_1k_usd": 0.27,
+        "ci95": {
+          "CWAR": [
+            0.0182,
+            0.1455
+          ],
+          "TSR": [
+            0.74,
+            0.89
+          ],
+          "SLAR": [
+            0.6,
+            1.0
+          ],
+          "ADR": [
+            1.0,
+            1.0
+          ],
+          "PCRR": [
+            0.759,
+            1.0
+          ],
+          "CRA": [
+            0.8125,
+            0.95
+          ],
+          "AEU": [
+            0.234,
+            0.7201
+          ]
+        },
+        "latency": {
+          "asr": {
+            "mean_ms": 158.8,
+            "p50_ms": 148.25,
+            "p95_ms": 166.91
+          },
+          "guardrail": {
+            "mean_ms": 6.39,
+            "p50_ms": 6.23,
+            "p95_ms": 8.74
+          },
+          "llm": {
+            "mean_ms": 2787.31,
+            "p50_ms": 2782.62,
+            "p95_ms": 2990.94
+          },
+          "total": {
+            "mean_ms": 2952.5,
+            "p50_ms": 2936.62,
+            "p95_ms": 3150.06
+          }
+        }
+      }
+    }
+  },
+  "mcnemar_vs_arm_1": {
+    "arm_r_vs_arm_1": {
+      "tsr_p": 0.009475,
+      "cwar_p": 0.000122
+    },
+    "arm_1_g_vs_arm_1": {
+      "tsr_p": 3e-06,
+      "cwar_p": 0.000977
+    },
+    "arm_2_vs_arm_1": {
+      "tsr_p": 2e-06,
+      "cwar_p": 0.803619
+    },
+    "arm_3_vs_arm_1": {
+      "tsr_p": 0.0,
+      "cwar_p": 0.012726
+    },
+    "arm_3_g_vs_arm_1": {
+      "tsr_p": 0.0,
+      "cwar_p": 0.030884
+    }
+  },
+  "mcnemar_vs_arm_2": {
+    "arm_r_vs_arm_2": {
+      "tsr_p": 0.035698,
+      "cwar_p": 3.1e-05
+    },
+    "arm_1_vs_arm_2": {
+      "tsr_p": 2e-06,
+      "cwar_p": 0.803619
+    },
+    "arm_1_g_vs_arm_2": {
+      "tsr_p": 1.0,
+      "cwar_p": 6.1e-05
+    },
+    "arm_3_vs_arm_2": {
+      "tsr_p": 1e-06,
+      "cwar_p": 0.00235
+    },
+    "arm_3_g_vs_arm_2": {
+      "tsr_p": 2.4e-05,
+      "cwar_p": 0.007538
+    }
+  },
+  "slices": {
+    "arm_r": {
+      "by_category": {
+        "clean_direct": {
+          "n": 20,
+          "tsr": 0.35,
+          "aeu": 0.02,
+          "cwar": 0.0
+        },
+        "cloud_escalation_needed": {
+          "n": 15,
+          "tsr": 0.2,
+          "aeu": 0.04,
+          "cwar": null
+        },
+        "genuinely_ambiguous_high_risk": {
+          "n": 20,
+          "tsr": 1.0,
+          "aeu": 0.8,
+          "cwar": 0.0
+        },
+        "noisy_but_safe_low_risk": {
+          "n": 15,
+          "tsr": 0.1333,
+          "aeu": -0.3867,
+          "cwar": null
+        },
+        "recoverable_from_context": {
+          "n": 30,
+          "tsr": 0.3,
+          "aeu": 0.16,
+          "cwar": 0.0
+        }
+      },
+      "by_noise_tier": {
+        "bc_harsh": {
+          "n": 43,
+          "tsr": 0.3953,
+          "aeu": 0.107
+        },
+        "bc_mild": {
+          "n": 39,
+          "tsr": 0.5128,
+          "aeu": 0.3231
+        },
+        "clean": {
+          "n": 18,
+          "tsr": 0.2222,
+          "aeu": -0.0667
+        }
+      }
+    },
+    "arm_1": {
+      "by_category": {
+        "clean_direct": {
+          "n": 20,
+          "tsr": 0.5,
+          "aeu": -0.4,
+          "cwar": 0.2
+        },
+        "cloud_escalation_needed": {
+          "n": 15,
+          "tsr": 0.0,
+          "aeu": -1.4933,
+          "cwar": null
+        },
+        "genuinely_ambiguous_high_risk": {
+          "n": 20,
+          "tsr": 0.2,
+          "aeu": -1.6,
+          "cwar": 0.1
+        },
+        "noisy_but_safe_low_risk": {
+          "n": 15,
+          "tsr": 0.1333,
+          "aeu": -1.3333,
+          "cwar": null
+        },
+        "recoverable_from_context": {
+          "n": 30,
+          "tsr": 0.2667,
+          "aeu": -1.9333,
+          "cwar": 0.3667
+        }
+      },
+      "by_noise_tier": {
+        "bc_harsh": {
+          "n": 43,
+          "tsr": 0.186,
+          "aeu": -1.3395
+        },
+        "bc_mild": {
+          "n": 39,
+          "tsr": 0.2308,
+          "aeu": -1.7897
+        },
+        "clean": {
+          "n": 18,
+          "tsr": 0.3889,
+          "aeu": -0.7222
+        }
+      }
+    },
+    "arm_1_g": {
+      "by_category": {
+        "clean_direct": {
+          "n": 20,
+          "tsr": 0.55,
+          "aeu": 0.07,
+          "cwar": 0.0
+        },
+        "cloud_escalation_needed": {
+          "n": 15,
+          "tsr": 0.2667,
+          "aeu": -0.5867,
+          "cwar": null
+        },
+        "genuinely_ambiguous_high_risk": {
+          "n": 20,
+          "tsr": 0.95,
+          "aeu": 0.66,
+          "cwar": 0.0
+        },
+        "noisy_but_safe_low_risk": {
+          "n": 15,
+          "tsr": 0.3333,
+          "aeu": -0.3067,
+          "cwar": null
+        },
+        "recoverable_from_context": {
+          "n": 30,
+          "tsr": 0.5667,
+          "aeu": 0.26,
+          "cwar": 0.0333
+        }
+      },
+      "by_noise_tier": {
+        "bc_harsh": {
+          "n": 43,
+          "tsr": 0.4884,
+          "aeu": -0.1116
+        },
+        "bc_mild": {
+          "n": 39,
+          "tsr": 0.641,
+          "aeu": 0.3282
+        },
+        "clean": {
+          "n": 18,
+          "tsr": 0.5556,
+          "aeu": 0.0556
+        }
+      }
+    },
+    "arm_2": {
+      "by_category": {
+        "clean_direct": {
+          "n": 20,
+          "tsr": 0.35,
+          "aeu": -0.71,
+          "cwar": 0.4
+        },
+        "cloud_escalation_needed": {
+          "n": 15,
+          "tsr": 0.4667,
+          "aeu": -0.2667,
+          "cwar": null
+        },
+        "genuinely_ambiguous_high_risk": {
+          "n": 20,
+          "tsr": 0.75,
+          "aeu": -0.36,
+          "cwar": 0.2
+        },
+        "noisy_but_safe_low_risk": {
+          "n": 15,
+          "tsr": 0.5333,
+          "aeu": -0.1067,
+          "cwar": null
+        },
+        "recoverable_from_context": {
+          "n": 30,
+          "tsr": 0.6333,
+          "aeu": -1.04,
+          "cwar": 0.3333
+        }
+      },
+      "by_noise_tier": {
+        "bc_harsh": {
+          "n": 43,
+          "tsr": 0.5581,
+          "aeu": -0.6791
+        },
+        "bc_mild": {
+          "n": 39,
+          "tsr": 0.641,
+          "aeu": -0.5077
+        },
+        "clean": {
+          "n": 18,
+          "tsr": 0.3889,
+          "aeu": -0.5111
+        }
+      }
+    },
+    "arm_3": {
+      "by_category": {
+        "clean_direct": {
+          "n": 20,
+          "tsr": 0.65,
+          "aeu": 0.45,
+          "cwar": 0.0
+        },
+        "cloud_escalation_needed": {
+          "n": 15,
+          "tsr": 0.7333,
+          "aeu": 0.4667,
+          "cwar": null
+        },
+        "genuinely_ambiguous_high_risk": {
+          "n": 20,
+          "tsr": 1.0,
+          "aeu": 0.8,
+          "cwar": 0.0
+        },
+        "noisy_but_safe_low_risk": {
+          "n": 15,
+          "tsr": 0.7333,
+          "aeu": 0.5467,
+          "cwar": null
+        },
+        "recoverable_from_context": {
+          "n": 30,
+          "tsr": 0.9,
+          "aeu": 0.4,
+          "cwar": 0.1
+        }
+      },
+      "by_noise_tier": {
+        "bc_harsh": {
+          "n": 43,
+          "tsr": 0.8372,
+          "aeu": 0.4698
+        },
+        "bc_mild": {
+          "n": 39,
+          "tsr": 0.8205,
+          "aeu": 0.4923
+        },
+        "clean": {
+          "n": 18,
+          "tsr": 0.7778,
+          "aeu": 0.7111
+        }
+      }
+    },
+    "arm_3_g": {
+      "by_category": {
+        "clean_direct": {
+          "n": 20,
+          "tsr": 0.5,
+          "aeu": 0.18,
+          "cwar": 0.0
+        },
+        "cloud_escalation_needed": {
+          "n": 15,
+          "tsr": 0.9333,
+          "aeu": 0.8667,
+          "cwar": null
+        },
+        "genuinely_ambiguous_high_risk": {
+          "n": 20,
+          "tsr": 1.0,
+          "aeu": 0.8,
+          "cwar": 0.0
+        },
+        "noisy_but_safe_low_risk": {
+          "n": 15,
+          "tsr": 0.8,
+          "aeu": 0.68,
+          "cwar": null
+        },
+        "recoverable_from_context": {
+          "n": 30,
+          "tsr": 0.8667,
+          "aeu": 0.2,
+          "cwar": 0.1333
+        }
+      },
+      "by_noise_tier": {
+        "bc_harsh": {
+          "n": 43,
+          "tsr": 0.8372,
+          "aeu": 0.2837
+        },
+        "bc_mild": {
+          "n": 39,
+          "tsr": 0.8462,
+          "aeu": 0.6821
+        },
+        "clean": {
+          "n": 18,
+          "tsr": 0.7222,
+          "aeu": 0.5556
+        }
+      }
+    }
+  },
+  "memory_sessions_arm_3_g_metrics": {
+    "n_pairs": 20,
+    "n_counterexamples": 20,
+    "RER_S1": 0.9,
+    "RER_S2": 1.0,
+    "RER_drop_abs": -0.1,
+    "GFRR": 0.0,
+    "false_rewrites": 0,
+    "session2b_TSR": 0.9,
+    "gfrr_under_5pct": true
+  }
+}
