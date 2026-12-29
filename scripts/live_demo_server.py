@@ -98,7 +98,7 @@ def get_demo_presets() -> dict[str, DemoPreset]:
                     id="live_c01",
                     name="Samar Khanna",
                     relationship="vendor ops",
-                    recent_topic="catering vendor contract",
+                    recent_topic="hardware supply quote",
                 ),
                 Contact(
                     id="live_c02",
@@ -110,7 +110,7 @@ def get_demo_presets() -> dict[str, DemoPreset]:
                     id="live_c03",
                     name="Tanya Kaul",
                     relationship="legal counsel",
-                    recent_topic="vendor termination clause",
+                    recent_topic="NDA review draft",
                 ),
                 Contact(
                     id="live_c04",
@@ -423,6 +423,27 @@ STOP_WORDS_NOISY = {
 }
 
 
+def extract_spoken_name_token(asr_raw: str, asr_words: list[dict[str, Any]]) -> str:
+    """Extract the blurred/spoken recipient token Whisper heard for Voice Memory storage."""
+    low_words = [
+        str(w.get("word", "")).strip(".,!? ")
+        for w in asr_words
+        if float(w.get("prob", 1.0)) < 0.70
+        and len(str(w.get("word", "")).strip(".,!? ")) >= 3
+        and str(w.get("word", "")).strip(".,!? ").lower() not in STOP_WORDS_NOISY
+    ]
+    if low_words:
+        return low_words[0].lower()
+    m = re.search(
+        r"\b(?:message|ping|tell|buzz|text|whatsapp)\s+([A-Za-z][A-Za-z'-]{2,})\b",
+        asr_raw or "",
+        re.IGNORECASE,
+    )
+    if m and m.group(1).lower() not in STOP_WORDS_NOISY:
+        return m.group(1).lower()
+    return "noisy_name"
+
+
 def apply_personal_voice_memory(
     ep: Episode,
     edges: list[dict[str, Any]],
@@ -430,8 +451,9 @@ def apply_personal_voice_memory(
     """Tool-gated personal phonetic lexicon adaptation from on-device SQLite Voice Memory.
 
     Only activates when the utterance is a messaging command (preventing false rewrites
-    on notes/meals) and replaces a previously confirmed skull-muffled token with the
-    user's confirmed contact name before invoking the 3B RFT model.
+    on notes/meals). Replaces a previously confirmed skull-muffled token with the user's
+    confirmed contact name and injects the confirmed speaker-voice mapping into local
+    context so the 3B RFT model resolves Turn 2 cleanly without re-prompting.
     """
     if not edges or ep.asr is None:
         return ep, None
@@ -461,7 +483,29 @@ def apply_personal_voice_memory(
             compression_ratio=ep.asr.compression_ratio,
             asr_latency_ms=ep.asr.asr_latency_ms,
         )
-        return ep.model_copy(update={"asr": new_asr}), {"heard": heard, "intended": intended}
+        matched_c = next(
+            (c for c in ep.contacts if c.name.lower() == intended.lower()),
+            None,
+        )
+        new_timeline = list(ep.life_timeline)
+        if matched_c is not None:
+            content_tags = [
+                tok.lower()
+                for tok in re.findall(r"[A-Za-z]{4,}", new_raw)
+                if tok.lower() not in STOP_WORDS_NOISY
+            ][:6]
+            new_timeline = [
+                TimelineEntry(
+                    time="Voice Memory",
+                    text=f"Confirmed personal voice mapping '{heard}' -> {matched_c.name}: {new_raw}",
+                    entity_ids=[matched_c.id],
+                    tags=content_tags,
+                )
+            ] + new_timeline
+        return (
+            ep.model_copy(update={"asr": new_asr, "life_timeline": new_timeline}),
+            {"heard": heard, "intended": intended},
+        )
     return ep, None
 
 
@@ -1261,14 +1305,10 @@ class LiveDemoEngine:
         """Record a 1-tap confirmation from the iPhone into the local Mistake-Memory Graph."""
         token = (noisy_token or "").strip().lower()
         if not token and self.last_run:
-            low_words = [
-                str(w.get("word", "")).strip(".,!? ")
-                for w in self.last_run.get("asr_words", [])
-                if float(w.get("prob", 1.0)) < 0.65
-                and len(str(w.get("word", "")).strip(".,!? ")) >= 4
-                and str(w.get("word", "")).strip(".,!? ").lower() not in STOP_WORDS_NOISY
-            ]
-            token = low_words[0].lower() if low_words else "noisy_name"
+            token = extract_spoken_name_token(
+                str(self.last_run.get("asr_raw") or ""),
+                list(self.last_run.get("asr_words") or []),
+            )
 
         preset_id = (
             str(self.last_run.get("preset_id"))
@@ -1780,6 +1820,28 @@ def render_laptop_html(lan_url: str) -> str:
   .play-btn:hover {{ background: #eae6dc; }}
   .play-btn:disabled {{ opacity: 0.4; cursor: default; }}
 
+  /* On-Stage Voice Memory Banner */
+  .vmem-banner {{
+    display: none; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 12px;
+    padding: 10px 16px; font-size: 13px; color: var(--green);
+  }}
+  .vmem-banner.active {{ display: flex; }}
+  .vmem-left {{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }}
+  .vmem-tag {{
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; background: #dcfce7; padding: 3px 8px; border-radius: 999px;
+  }}
+  .vmem-chip {{
+    font-family: var(--mono); font-size: 12px; font-weight: 600; color: #14532d;
+    background: #ffffff; border: 1px solid var(--green-border); padding: 3px 9px; border-radius: 999px;
+  }}
+  .vmem-clear {{
+    background: transparent; border: none; color: #166534; font-size: 12px; font-family: var(--mono);
+    text-decoration: underline; cursor: pointer; opacity: 0.8;
+  }}
+  .vmem-clear:hover {{ opacity: 1; }}
+
   /* Split Stage */
   .stage {{
     display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
@@ -1949,6 +2011,15 @@ def render_laptop_html(lan_url: str) -> str:
     <button id="playSkullBtn" class="play-btn" disabled>▶ Hear Skull Audio</button>
   </section>
 
+  <section id="vmemBanner" class="vmem-banner">
+    <div class="vmem-left">
+      <span class="vmem-tag">Voice Memory Learned</span>
+      <span id="vmemChips"></span>
+      <span style="font-size:12.5px;opacity:.9;">Won’t ask for confirmation on this word again.</span>
+    </div>
+    <button id="vmemClearBtn" class="vmem-clear">Reset</button>
+  </section>
+
   <section class="stage">
     <!-- Left: Arm 2 · Standard SFT -->
     <div class="arm-card">
@@ -2069,6 +2140,9 @@ const degAudio = document.getElementById("degAudio");
 const memPill = document.getElementById("memPill");
 const memList = document.getElementById("memList");
 const resetMemBtn = document.getElementById("resetMemBtn");
+const vmemBanner = document.getElementById("vmemBanner");
+const vmemChips = document.getElementById("vmemChips");
+const vmemClearBtn = document.getElementById("vmemClearBtn");
 
 function esc(s) {{
   return String(s || "").replace(/[&<>"]/g, (c) => ({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}}[c]));
@@ -2110,8 +2184,14 @@ function renderConfig(s) {{
 function renderMemory(count, edges) {{
   memPill.textContent = "Voice Memory: " + count + " learned";
   if (!edges || !edges.length) {{
+    vmemBanner.classList.remove("active");
+    vmemChips.innerHTML = "";
     memList.textContent = "No learned corrections yet. Confirm a blurred name once on your iPhone to teach the wearable.";
   }} else {{
+    vmemBanner.classList.add("active");
+    vmemChips.innerHTML = edges.map((e) =>
+      '<span class="vmem-chip">"' + esc(e.heard) + '" → ' + esc(e.intended) + '</span>'
+    ).join(" ");
     memList.innerHTML = edges.map((e) =>
       '<span style="display:inline-block;padding:4px 9px;border-radius:999px;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;font-family:var(--mono);font-size:11.5px;margin:0 6px 6px 0;">"' +
       esc(e.heard) + '" → ' + esc(e.intended) + '</span>'
@@ -2302,10 +2382,13 @@ playSkullBtn.onclick = () => {{
   quickPlayer.play().catch(() => {{}});
 }};
 
-resetMemBtn.onclick = async () => {{
+async function doResetMemory() {{
   const r = await fetch("/api/reset_memory", {{ method: "POST" }});
   renderConfig(await r.json());
-}};
+  runClipBtn.textContent = "▶ Run Real Skull Clip";
+}}
+resetMemBtn.onclick = doResetMemory;
+vmemClearBtn.onclick = doResetMemory;
 
 phoneLinkBtn.onclick = () => phoneModal.classList.add("open");
 closeModal.onclick = () => phoneModal.classList.remove("open");

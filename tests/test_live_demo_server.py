@@ -132,3 +132,17 @@ def test_live_demo_http_clip_and_memory_loop(tmp_path: Path) -> None:
         server.shutdown()
         server.server_close()
         thread.join(timeout=2.0)
+
+
+def test_extract_spoken_name_token_and_banner() -> None:
+    mod = _load_live_server_module()
+    assert mod.extract_spoken_name_token(
+        "Message Summer that we are pausing the vendor contract.",
+        [{"word": "Message", "prob": 0.94}, {"word": "Summer", "prob": 0.42}],
+    ) == "summer"
+    assert mod.extract_spoken_name_token(
+        "Message Sagar about the board update",
+        [{"word": "Message", "prob": 0.95}, {"word": "Sagar", "prob": 0.88}],
+    ) == "sagar"
+    laptop_html = mod.render_laptop_html("https://192.168.0.10:8443")
+    assert "Voice Memory Learned" in laptop_html
