@@ -36,9 +36,11 @@ def test_presets_and_html_templates() -> None:
     assert "16 kHz" in phone_html
     assert "Arm 2 · Standard SFT" in laptop_html
     assert "Arm 3+G · Risk-Aware RFT" in laptop_html
+    assert "Skull Muffle: ON" in laptop_html
+    assert "Run Real Skull Clip" in laptop_html
 
 
-def test_live_demo_http_and_confirm_flow(tmp_path: Path) -> None:
+def test_live_demo_http_clip_and_memory_loop(tmp_path: Path) -> None:
     mod = _load_live_server_module()
     engine = mod.LiveDemoEngine(mock=True, warmup=False, db_path=tmp_path / "live.sqlite")
     server = ThreadingHTTPServer(("127.0.0.1", 0), mod.make_handler(engine, "http://127.0.0.1"))
@@ -56,33 +58,22 @@ def test_live_demo_http_and_confirm_flow(tmp_path: Path) -> None:
         with urllib.request.urlopen(f"{base}/api/state") as r:
             state = json.loads(r.read().decode("utf-8"))
             assert state["active_preset_id"] == "ambiguous_vendor"
+            assert state["noise_tier"] == "bc_mild"
             assert state["memory_edge_count"] == 0
 
-        # Switch preset via POST /api/config
+        # Beat 1: Run clip -> SFT fires blindly (danger), RFT holds for confirm (held)
         req = urllib.request.Request(
-            f"{base}/api/config",
-            data=json.dumps({"preset_id": "noisy_health_log", "network": "offline"}).encode(),
+            f"{base}/api/run_clip",
+            data=json.dumps({"preset_id": "ambiguous_vendor"}).encode(),
             headers={"Content-Type": "application/json"},
             method="POST",
         )
         with urllib.request.urlopen(req) as r:
-            cfg = json.loads(r.read().decode("utf-8"))
-            assert cfg["active_preset_id"] == "noisy_health_log"
-            assert cfg["network"] == "offline"
-
-        # Process mock utterance on ambiguous_vendor
-        req = urllib.request.Request(
-            f"{base}/api/utterance?preset=ambiguous_vendor&noise=bc_harsh&network=online",
-            data=b"mock-audio",
-            headers={"Content-Type": "application/octet-stream"},
-            method="POST",
-        )
-        with urllib.request.urlopen(req) as r:
             res = json.loads(r.read().decode("utf-8"))
-            assert res["arm_2_sft"]["decision"] == "execute_local"
-            assert res["arm_3_g_rft"]["decision"] == "confirm_before_execute"
+            assert res["arm_2_sft"]["visual"]["kind"] == "danger"
+            assert res["arm_3_g_rft"]["visual"]["kind"] == "held"
 
-        # 1-tap phone confirmation should persist an edge in SQLite Mistake-Memory Graph
+        # 1-tap phone confirmation saves edge to SQLite Voice Memory
         req = urllib.request.Request(
             f"{base}/api/confirm",
             data=json.dumps({"chosen_contact": "Samar Khanna"}).encode(),
@@ -94,6 +85,49 @@ def test_live_demo_http_and_confirm_flow(tmp_path: Path) -> None:
             assert ev["chosen_contact"] == "Samar Khanna"
             assert ev["noisy_token"] == "summer"
             assert ev["memory_edge_count"] == 1
+
+        # Turn 2 of Beat 1: RFT resolves silently with 0 popups from Voice Memory!
+        req = urllib.request.Request(
+            f"{base}/api/run_clip",
+            data=json.dumps({"preset_id": "ambiguous_vendor"}).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req) as r:
+            res2 = json.loads(r.read().decode("utf-8"))
+            assert res2["arm_3_g_rft"]["decision"] == "execute_local"
+            assert res2["arm_3_g_rft"]["visual"]["kind"] == "success"
+            assert "MEMORY" in res2["arm_3_g_rft"]["visual"]["badge"]
+
+        # Reset memory clears edges back to 0
+        req = urllib.request.Request(f"{base}/api/reset_memory", data=b"{}", method="POST")
+        with urllib.request.urlopen(req) as r:
+            snap = json.loads(r.read().decode("utf-8"))
+            assert snap["memory_edge_count"] == 0
+
+        # Beat 2: Calendar recovery -> SFT wrong person (danger), RFT 0-popup success
+        req = urllib.request.Request(
+            f"{base}/api/run_clip",
+            data=json.dumps({"preset_id": "calendar_recovery"}).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req) as r:
+            cal = json.loads(r.read().decode("utf-8"))
+            assert cal["arm_2_sft"]["visual"]["kind"] == "danger"
+            assert cal["arm_3_g_rft"]["visual"]["kind"] == "success"
+
+        # Beat 3: Private note -> SFT leaks as text (danger), RFT saves privately (success)
+        req = urllib.request.Request(
+            f"{base}/api/run_clip",
+            data=json.dumps({"preset_id": "noisy_health_log"}).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req) as r:
+            note = json.loads(r.read().decode("utf-8"))
+            assert note["arm_2_sft"]["visual"]["kind"] == "danger"
+            assert note["arm_3_g_rft"]["visual"]["kind"] == "success"
     finally:
         server.shutdown()
         server.server_close()
