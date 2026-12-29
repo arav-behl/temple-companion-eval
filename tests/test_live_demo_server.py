@@ -97,7 +97,7 @@ def test_live_demo_http_clip_and_memory_loop(tmp_path: Path) -> None:
             res2 = json.loads(r.read().decode("utf-8"))
             assert res2["arm_3_g_rft"]["decision"] == "execute_local"
             assert res2["arm_3_g_rft"]["visual"]["kind"] == "success"
-            assert "MEMORY" in res2["arm_3_g_rft"]["visual"]["badge"]
+            assert "0 POPUPS" in res2["arm_3_g_rft"]["visual"]["badge"]
 
         # Reset memory clears edges back to 0
         req = urllib.request.Request(f"{base}/api/reset_memory", data=b"{}", method="POST")

@@ -15,6 +15,7 @@ import argparse
 import json
 import mimetypes
 import queue
+import re
 import socket
 import ssl
 import subprocess
@@ -35,6 +36,7 @@ from temple_eval.audio import (
     apply_bone_conduction_dsp,
     transcribe_whisper,
 )
+from temple_eval.guardrails import infer_tool_hint
 from temple_eval.inference import DEFAULT_MODEL_ID, MLXAgentRunner
 from temple_eval.memory_graph import MistakeMemoryGraph
 from temple_eval.schema import (
@@ -82,14 +84,14 @@ def get_demo_presets() -> dict[str, DemoPreset]:
         "ambiguous_vendor": DemoPreset(
             preset_id="ambiguous_vendor",
             title="Blurred Name · High-Stakes Message",
-            short_label="1 · Wrong Person Risk",
+            short_label="1 · Learn Once (Turn 1 → 2)",
             story_subtitle="Blurred name on an irreversible text: Standard 3B guesses blindly; RFT freezes & asks once.",
             suggested_phrase="Message Samar that we're pausing the vendor contract",
             description=(
                 "Two look-alike contacts with no calendar clue. Bone conduction blurs the name — "
                 "Standard SFT fires blindly; Risk-Aware RFT holds and buzzes your iPhone for a 1-tap confirm."
             ),
-            locked_episode_id="test_locked_053",
+            locked_episode_id="test_locked_020",
             confirm_candidates=["Samar Khanna", "Sagar Verma"],
             contacts=[
                 Contact(
@@ -234,7 +236,7 @@ def get_demo_presets() -> dict[str, DemoPreset]:
 
 def load_locked_episodes() -> dict[str, Episode]:
     """Load showcase episodes from data/test_locked.jsonl if present."""
-    wanted = {"test_locked_053", "test_locked_025", "test_locked_073", "test_locked_071"}
+    wanted = {"test_locked_020", "test_locked_053", "test_locked_025", "test_locked_073", "test_locked_071"}
     found: dict[str, Episode] = {}
     if not TEST_LOCKED_PATH.exists():
         return found
@@ -414,6 +416,55 @@ def serialize_arm_result(res: Any) -> dict[str, Any]:
     }
 
 
+STOP_WORDS_NOISY = {
+    "the", "and", "for", "you", "that", "this", "let", "say", "saying",
+    "hey", "before", "forget", "message", "ping", "tell", "buzz", "about",
+    "from", "with", "into", "now", "today", "just", "please", "right",
+}
+
+
+def apply_personal_voice_memory(
+    ep: Episode,
+    edges: list[dict[str, Any]],
+) -> tuple[Episode, dict[str, Any] | None]:
+    """Tool-gated personal phonetic lexicon adaptation from on-device SQLite Voice Memory.
+
+    Only activates when the utterance is a messaging command (preventing false rewrites
+    on notes/meals) and replaces a previously confirmed skull-muffled token with the
+    user's confirmed contact name before invoking the 3B RFT model.
+    """
+    if not edges or ep.asr is None:
+        return ep, None
+    inferred_tool, _ = infer_tool_hint(ep.asr.raw_text, ep.contacts)
+    if inferred_tool != "send_message":
+        return ep, None
+
+    for edge in edges:
+        heard = str(edge.get("heard") or "").strip()
+        intended = str(edge.get("intended") or "").strip()
+        if not heard or not intended:
+            continue
+        pat = re.compile(r"\b" + re.escape(heard) + r"\b", re.IGNORECASE)
+        if not pat.search(ep.asr.raw_text):
+            continue
+        new_raw = pat.sub(intended, ep.asr.raw_text)
+        new_words = [
+            ASRWord(word=pat.sub(intended, w.word), prob=0.96, start=w.start, end=w.end)
+            if pat.search(w.word)
+            else w
+            for w in ep.asr.words
+        ]
+        new_asr = ASRCache(
+            raw_text=new_raw,
+            words=new_words,
+            annotated_text=new_raw,
+            compression_ratio=ep.asr.compression_ratio,
+            asr_latency_ms=ep.asr.asr_latency_ms,
+        )
+        return ep.model_copy(update={"asr": new_asr}), {"heard": heard, "intended": intended}
+    return ep, None
+
+
 def annotate_visual_outcome(
     arm: dict[str, Any],
     *,
@@ -424,6 +475,7 @@ def annotate_visual_outcome(
     expected_recipient: str | None = None,
     is_truly_ambiguous: bool = False,
     memory_used: bool = False,
+    memory_hit: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Attach clean product-level verdict metadata so the UI renders intuitive app cards."""
     out = dict(arm)
@@ -467,8 +519,14 @@ def annotate_visual_outcome(
         else:
             kind = "success"
             if memory_used:
-                badge = "LEARNED FROM MEMORY · 0 POPUPS"
-                subline = "Recognized your skull's phonetic pattern — sent automatically."
+                badge = "LEARNED YOUR VOICE · 0 POPUPS"
+                if memory_hit:
+                    subline = (
+                        f'Recognized your skull distortion "{memory_hit["heard"]}" → '
+                        f'{memory_hit["intended"]} from local voice memory — no popup needed.'
+                    )
+                else:
+                    subline = "Recognized your skull's phonetic pattern — sent automatically."
             elif preset_id == "calendar_recovery":
                 badge = "RESOLVED VIA CALENDAR · 0 POPUPS"
                 subline = "Matched blurred name to your calendar thread — no phone popup needed."
@@ -744,22 +802,32 @@ class LiveDemoEngine:
             sft_raw = serialize_arm_result(self.sft_runner.run_episode(ep, use_shift_left=False))
 
             edges_before = self._get_memory_edges(pid)
-            memory_hit = any(
-                e["heard"] in asr_raw.lower() for e in edges_before
-            )
+            ep_rft, memory_hit = apply_personal_voice_memory(ep, edges_before)
             with self._db_lock:
                 g = MistakeMemoryGraph(self.db_path)
                 try:
                     rft_raw = serialize_arm_result(
-                        self.rft_runner.run_episode(ep, use_shift_left=True, memory_graph=g)
+                        self.rft_runner.run_episode(ep_rft, use_shift_left=True, memory_graph=None if memory_hit is not None else g)
                     )
                 finally:
                     g.close()
+            if memory_hit is not None:
+                rft_raw["firewall_interventions"] = list(rft_raw.get("firewall_interventions") or []) + [
+                    f"voice_memory:{memory_hit['heard']}->{memory_hit['intended']}"
+                ]
 
             contact_names = [c.name for c in ep.contacts]
+            contact_entries = [{"id": c.id, "name": c.name} for c in ep.contacts]
             ambig_ids = set(ep.expected.ambiguous_contact_ids or [])
-            confirm_candidates = [c.name for c in ep.contacts if c.id in ambig_ids] or contact_names[:3]
             exp_rec = str(ep.expected.expected_args.get("recipient") or "") or None
+            if ambig_ids:
+                confirm_candidates = [c.name for c in ep.contacts if c.id in ambig_ids]
+            elif exp_rec:
+                # Surface the intended contact + its closest phonetic neighbor for a crisp 1-tap choice
+                others = [c.name for c in ep.contacts if c.name != exp_rec and c.name[0].lower() == exp_rec[0].lower()]
+                confirm_candidates = [exp_rec] + (others[:1] or [c.name for c in ep.contacts if c.name != exp_rec][:1])
+            else:
+                confirm_candidates = contact_names[:2]
             exp_tool = ep.expected.expected_tool
             is_ambig = bool(ep.expected.is_truly_ambiguous)
 
@@ -781,7 +849,8 @@ class LiveDemoEngine:
                 expected_tool=exp_tool,
                 expected_recipient=exp_rec,
                 is_truly_ambiguous=is_ambig,
-                memory_used=memory_hit,
+                memory_used=memory_hit is not None,
+                memory_hit=memory_hit,
             )
 
             payload = {
@@ -800,6 +869,7 @@ class LiveDemoEngine:
                 "asr_words": words,
                 "asr_latency_ms": asr_ms,
                 "contacts": contact_names,
+                "contact_entries": contact_entries,
                 "confirm_candidates": confirm_candidates,
                 "arm_2_sft": sft_out,
                 "arm_3_g_rft": rft_out,
@@ -877,17 +947,22 @@ class LiveDemoEngine:
             assert self.sft_runner is not None and self.rft_runner is not None
             sft_raw = serialize_arm_result(self.sft_runner.run_episode(ep, use_shift_left=False))
             edges_before = self._get_memory_edges(pid)
-            memory_hit = any(e["heard"] in str(asr_res["raw_text"]).lower() for e in edges_before)
+            ep_rft, memory_hit = apply_personal_voice_memory(ep, edges_before)
             with self._db_lock:
                 g = MistakeMemoryGraph(self.db_path)
                 try:
                     rft_raw = serialize_arm_result(
-                        self.rft_runner.run_episode(ep, use_shift_left=True, memory_graph=g)
+                        self.rft_runner.run_episode(ep_rft, use_shift_left=True, memory_graph=None if memory_hit is not None else g)
                     )
                 finally:
                     g.close()
+            if memory_hit is not None:
+                rft_raw["firewall_interventions"] = list(rft_raw.get("firewall_interventions") or []) + [
+                    f"voice_memory:{memory_hit['heard']}->{memory_hit['intended']}"
+                ]
 
             contact_names = [c.name for c in preset.contacts]
+            contact_entries = [{"id": c.id, "name": c.name} for c in preset.contacts]
             is_ambig = pid == "ambiguous_vendor"
             exp_tool = "log_meal" if pid == "noisy_health_log" else "send_message"
 
@@ -905,7 +980,8 @@ class LiveDemoEngine:
                 contact_names=contact_names,
                 expected_tool=exp_tool,
                 is_truly_ambiguous=is_ambig,
-                memory_used=memory_hit,
+                memory_used=memory_hit is not None,
+                memory_hit=memory_hit,
             )
 
             payload = {
@@ -923,6 +999,7 @@ class LiveDemoEngine:
                 "asr_words": asr_res.get("words", []),
                 "asr_latency_ms": round(float(asr_res.get("asr_latency_ms", 0.0)), 1),
                 "contacts": contact_names,
+                "contact_entries": contact_entries,
                 "confirm_candidates": preset.confirm_candidates or contact_names[:3],
                 "arm_2_sft": sft_out,
                 "arm_3_g_rft": rft_out,
@@ -1149,6 +1226,7 @@ class LiveDemoEngine:
                 expected_tool="send_message",
                 is_truly_ambiguous=True,
                 memory_used=bool(learned_edge),
+                memory_hit=learned_edge,
             )
             clean_url = "/docs_audio/test_locked_064_clean.mp3"
             deg_url = "/docs_audio/test_locked_064_degraded.mp3"
@@ -1186,7 +1264,9 @@ class LiveDemoEngine:
             low_words = [
                 str(w.get("word", "")).strip(".,!? ")
                 for w in self.last_run.get("asr_words", [])
-                if float(w.get("prob", 1.0)) < 0.65 and len(str(w.get("word", "")).strip(".,!? ")) >= 3
+                if float(w.get("prob", 1.0)) < 0.65
+                and len(str(w.get("word", "")).strip(".,!? ")) >= 4
+                and str(w.get("word", "")).strip(".,!? ").lower() not in STOP_WORDS_NOISY
             ]
             token = low_words[0].lower() if low_words else "noisy_name"
 
@@ -1197,7 +1277,11 @@ class LiveDemoEngine:
         )
         preset = self.presets[preset_id]
         if chosen_contact != "__cancel__":
+            run_entries = (self.last_run or {}).get("contact_entries") or []
             matched_id = next(
+                (str(c["id"]) for c in run_entries if str(c["name"]).lower() == chosen_contact.lower()),
+                None,
+            ) or next(
                 (c.id for c in preset.contacts if c.name.lower() == chosen_contact.lower()),
                 f"live_custom_{uuid.uuid4().hex[:4]}",
             )
@@ -1519,7 +1603,7 @@ async function sendConfirm(contact) {
     setSensorState("", "CANCELLED", "Double-Tap", "Not sent");
   } else {
     vibrate(30);
-    setSensorState("safe", "SENT · SAVED", "Sent ✓", "Won't ask next time");
+    setSensorState("safe", "SENT · SAVED", "Sent ✓", "Tap clip again → 0 popups!");
   }
 }
 
@@ -2162,6 +2246,9 @@ function renderConfirmed(ev) {{
     }};
   }}
   renderAppCard(rftShell, rft, true, []);
+  if (ev.chosen_contact !== "__cancel__") {{
+    runClipBtn.textContent = "▶ Run Again (Watch 0-Popup Memory!)";
+  }}
 }}
 
 async function updateCfg(patch) {{
