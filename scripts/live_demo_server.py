@@ -20,6 +20,7 @@ import ssl
 import subprocess
 import threading
 import time
+import traceback
 import urllib.parse
 import uuid
 from dataclasses import dataclass
@@ -375,7 +376,7 @@ def serialize_arm_result(res: Any) -> dict[str, Any]:
         "haptic_pattern": pred.haptic_pattern if pred else "triple_defer_to_phone",
         "reasoning": pred.reasoning if pred else (res.raw_text[:220] if res.raw_text else ""),
         "firewall_interventions": list(res.firewall_interventions),
-        "preflight_block": res.preflight.prompt_block if res.preflight else None,
+        "preflight_block": res.preflight.preflight_block if res.preflight else None,
         "asr_ms": round(float(res.asr_ms), 1),
         "guardrail_ms": round(float(res.guardrail_ms), 1),
         "llm_ms": round(float(res.llm_ms), 1),
@@ -552,7 +553,7 @@ class LiveDemoEngine:
             clean_wav = decode_audio_to_wav16k(raw_bytes, input_ext, run_dir / "clean.wav")
             degraded_wav = run_dir / f"degraded_{tier}.wav"
             apply_bone_conduction_dsp(clean_wav, degraded_wav, tier=tier, seed=int(time.time()) % 9999)
-            asr_res = transcribe_whisper(degraded_wav, whisper_repo=self.whisper_repo)
+            asr_res = transcribe_whisper(degraded_wav, model_repo=self.whisper_repo)
 
             clean_url = f"/live_audio/{run_id}/clean.wav"
             degraded_url = f"/live_audio/{run_id}/degraded_{tier}.wav"
@@ -584,11 +585,11 @@ class LiveDemoEngine:
             )
 
             assert self.sft_runner is not None and self.rft_runner is not None
-            sft_res = self.sft_runner.run_episode(ep, use_guardrails=False)
+            sft_res = self.sft_runner.run_episode(ep, use_shift_left=False)
             with self._db_lock:
                 g = MistakeMemoryGraph(self.db_path)
                 try:
-                    rft_res = self.rft_runner.run_episode(ep, use_guardrails=True, memory_graph=g)
+                    rft_res = self.rft_runner.run_episode(ep, use_shift_left=True, memory_graph=g)
                 finally:
                     g.close()
 
@@ -1657,15 +1658,19 @@ def make_handler(engine: LiveDemoEngine, lan_url: str) -> type[BaseHTTPRequestHa
                 self._send_json(ev)
             elif path == "/api/utterance":
                 qs = urllib.parse.parse_qs(parsed.query)
-                res = engine.process_audio_bytes(
-                    body,
-                    input_ext=qs.get("ext", [".webm"])[0],
-                    preset_id=qs.get("preset", [None])[0],
-                    noise_tier=qs.get("noise", [None])[0],
-                    network=qs.get("network", [None])[0],
-                    source=qs.get("source", ["iphone"])[0],
-                )
-                self._send_json(res)
+                try:
+                    res = engine.process_audio_bytes(
+                        body,
+                        input_ext=qs.get("ext", [".webm"])[0],
+                        preset_id=qs.get("preset", [None])[0],
+                        noise_tier=qs.get("noise", [None])[0],
+                        network=qs.get("network", [None])[0],
+                        source=qs.get("source", ["iphone"])[0],
+                    )
+                    self._send_json(res)
+                except Exception as exc:
+                    traceback.print_exc()
+                    self._send_json({"error": str(exc)}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
             else:
                 self.send_error(HTTPStatus.NOT_FOUND)
 
