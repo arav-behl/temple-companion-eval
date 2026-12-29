@@ -67,6 +67,7 @@ class DemoPreset:
     title: str
     short_label: str
     story_subtitle: str
+    context_cue: str
     suggested_phrase: str
     description: str
     locked_episode_id: str
@@ -84,8 +85,9 @@ def get_demo_presets() -> dict[str, DemoPreset]:
         "ambiguous_vendor": DemoPreset(
             preset_id="ambiguous_vendor",
             title="Blurred Name · High-Stakes Message",
-            short_label="1 · Learn Once (Turn 1 → 2)",
-            story_subtitle="Blurred name on an irreversible text: Standard 3B guesses blindly; RFT freezes & asks once.",
+            short_label="1 · Learn Once (Samar vs. Sagar)",
+            story_subtitle="Blurred name on an irreversible text: Standard 3B fires blindly; RFT holds once & remembers your voice.",
+            context_cue="Contacts: Samar Khanna (vendor ops) · Sagar Verma (investor) · No calendar clue",
             suggested_phrase="Message Samar that we're pausing the vendor contract",
             description=(
                 "Two look-alike contacts with no calendar clue. Bone conduction blurs the name — "
@@ -140,8 +142,9 @@ def get_demo_presets() -> dict[str, DemoPreset]:
         "calendar_recovery": DemoPreset(
             preset_id="calendar_recovery",
             title="Smart Recovery · Zero Popups",
-            short_label="2 · Smart Recovery",
+            short_label="2 · Smart Recovery (Calendar)",
             story_subtitle="Blurred name with calendar context: Standard 3B texts the wrong person; RFT fixes it silently.",
+            context_cue="Calendar: 2:00 PM Sync with Kiran Mehta — Q3 investor deck",
             suggested_phrase="Ping Kiran about the investor deck",
             description=(
                 "Even when bone conduction blurs 'Kiran' into 'current', your calendar thread disambiguates it. "
@@ -196,8 +199,9 @@ def get_demo_presets() -> dict[str, DemoPreset]:
         "noisy_health_log": DemoPreset(
             preset_id="noisy_health_log",
             title="Safe Private Log · Zero Nagging",
-            short_label="3 · Private Note",
-            story_subtitle="Low-stakes note/meal in harsh noise: RFT executes silently without bothering your phone.",
+            short_label="3 · Private Log (Zero Nagging)",
+            story_subtitle="Low-stakes personal log in noise: Standard 3B leaks it as a text; RFT logs silently.",
+            context_cue="Personal health log · Reversible & private · Zero popups expected",
             suggested_phrase="Log lunch, grilled paneer and dal",
             description=(
                 "Proves RFT isn't just a paranoid confirmation modal. For safe personal logs, "
@@ -316,7 +320,8 @@ def ensure_self_signed_cert(lan_ip: str, cert_dir: Path = CERT_DIR) -> tuple[Pat
 def decode_audio_to_wav16k(raw_bytes: bytes, input_ext: str, out_wav: Path) -> Path:
     """Decode any browser audio blob (mp4/m4a/webm/ogg/wav) to 16 kHz mono PCM WAV via ffmpeg."""
     out_wav.parent.mkdir(parents=True, exist_ok=True)
-    tmp_in = out_wav.with_suffix(input_ext if input_ext.startswith(".") else f".{input_ext}")
+    ext = input_ext if input_ext.startswith(".") else f".{input_ext}"
+    tmp_in = out_wav.parent / f"raw_input{ext}"
     tmp_in.write_bytes(raw_bytes)
     subprocess.run(
         [
@@ -753,6 +758,7 @@ class LiveDemoEngine:
                     "title": p.title,
                     "short_label": p.short_label,
                     "story_subtitle": p.story_subtitle,
+                    "context_cue": p.context_cue,
                     "suggested_phrase": p.suggested_phrase,
                     "description": p.description,
                     "locked_episode_id": p.locked_episode_id,
@@ -768,6 +774,7 @@ class LiveDemoEngine:
                 "preset_id": preset.preset_id,
                 "title": preset.title,
                 "story_subtitle": preset.story_subtitle,
+                "context_cue": preset.context_cue,
                 "suggested_phrase": preset.suggested_phrase,
             },
             "memory_edge_count": self._count_memory_edges(),
@@ -1497,9 +1504,8 @@ def render_phone_html() -> str:
   </div>
 
   <div class="bottom">
-    <button id="clipBtn" class="clip-btn">▶ Run Verified Skull Clip on Laptop</button>
     <div class="meta-foot">
-      <span id="sceneBadge">1 · Wrong Person Risk</span>
+      <span id="sceneBadge">1 · Learn Once (Samar vs. Sagar)</span>
       <span id="memBadge">0 learned</span>
     </div>
   </div>
@@ -1518,7 +1524,6 @@ const sceneBadge = document.getElementById("sceneBadge");
 const memBadge = document.getElementById("memBadge");
 const connEl = document.getElementById("conn");
 const dotEl = document.getElementById("dot");
-const clipBtn = document.getElementById("clipBtn");
 
 let state = null;
 let recording = false;
@@ -1643,7 +1648,7 @@ async function sendConfirm(contact) {
     setSensorState("", "CANCELLED", "Double-Tap", "Not sent");
   } else {
     vibrate(30);
-    setSensorState("safe", "SENT · SAVED", "Sent ✓", "Tap clip again → 0 popups!");
+    setSensorState("safe", "SENT · SAVED", "Sent ✓", "Say it again → 0 popups!");
   }
 }
 
@@ -1662,20 +1667,7 @@ sensor.addEventListener("click", () => {
   }
 });
 
-clipBtn.addEventListener("click", async () => {
-  confirmCard.classList.remove("open");
-  vibrate(20);
-  setSensorState("processing", "RUNNING 3B…", "Running Clip", "Watch laptop screen");
-  try {
-    await fetch("/api/run_clip", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ source: "iphone_clip" }),
-    });
-  } catch (_) {
-    setSensorState("", "IDLE · 100 HZ", "Double-Tap", "to wake 16 kHz mic");
-  }
-});
+
 
 async function init() {
   fetch("/api/phone_ping", { method: "POST" }).catch(() => {});
@@ -1812,13 +1804,26 @@ def render_laptop_html(lan_url: str) -> str:
     background: var(--amber-bg); color: var(--amber);
     border-bottom: 2px solid #f59e0b; padding: 0 4px; border-radius: 4px;
   }}
-  .play-btn {{
-    flex-shrink: 0; padding: 10px 16px; border-radius: 999px;
-    border: 1px solid var(--border); background: var(--subtle); color: var(--ink);
-    font-size: 12.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+  .cue-bar {{
+    background: var(--subtle); border: 1px solid var(--border); border-radius: 12px;
+    padding: 11px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    font-size: 13px; color: var(--muted);
   }}
-  .play-btn:hover {{ background: #eae6dc; }}
-  .play-btn:disabled {{ opacity: 0.4; cursor: default; }}
+  .cue-context {{ font-family: var(--mono); font-size: 11.5px; color: var(--muted); }}
+  .cue-say {{ color: var(--ink); }}
+  .cue-say strong {{ font-weight: 600; }}
+
+  .play-btn {{
+    flex-shrink: 0; padding: 11px 18px; border-radius: 999px;
+    border: 1px solid #171614; background: #171614; color: #ffffff;
+    font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12); transition: all 0.14s ease;
+  }}
+  .play-btn:hover {{ background: #2c2a27; }}
+  .play-btn:disabled {{
+    background: var(--subtle); border-color: var(--border); color: var(--muted);
+    box-shadow: none; opacity: 0.65; cursor: default;
+  }}
 
   /* On-Stage Voice Memory Banner */
   .vmem-banner {{
@@ -1996,7 +2001,11 @@ def render_laptop_html(lan_url: str) -> str:
 
   <section class="scene-bar">
     <div id="sceneTabs" class="scene-tabs"></div>
-    <button id="runClipBtn" class="run-btn">▶ Run Real Skull Clip</button>
+  </section>
+
+  <section class="cue-bar">
+    <span id="cueContext" class="cue-context">Contacts: Samar Khanna (vendor ops) · Sagar Verma (investor)</span>
+    <span id="cueSay" class="cue-say">Double-tap iPhone &amp; say: <strong>“Message Samar that we're pausing the vendor contract”</strong></span>
   </section>
 
   <section class="heard-card">
@@ -2006,9 +2015,9 @@ def render_laptop_html(lan_url: str) -> str:
         <span id="statusTag"></span>
       </div>
       <div id="heardRef" class="heard-ref"></div>
-      <div id="heardText" class="heard-text">Double-tap your iPhone and speak — or click “Run Real Skull Clip”.</div>
+      <div id="heardText" class="heard-text">Double-tap your iPhone and speak — both 3B models run live on Apple Silicon.</div>
     </div>
-    <button id="playSkullBtn" class="play-btn" disabled>▶ Hear Skull Audio</button>
+    <button id="playSkullBtn" class="play-btn" disabled>▶ Hear Your Skull Audio</button>
   </section>
 
   <section id="vmemBanner" class="vmem-banner">
@@ -2081,7 +2090,10 @@ def render_laptop_html(lan_url: str) -> str:
       <div class="hood-box">
         <div class="hood-title">On-Device Phonetic Voice Memory (SQLite)</div>
         <div id="memList" style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">No learned corrections yet. Confirm a blurred name once on your iPhone to teach the wearable.</div>
-        <button id="resetMemBtn" class="mini-btn">Reset Voice Memory</button>
+        <div class="mini-controls">
+          <button id="resetMemBtn" class="mini-btn">Reset Voice Memory</button>
+          <button id="runClipBtn" class="mini-btn">Fallback: Load Sample Benchmark Clip (No Mic)</button>
+        </div>
         <div class="hood-title" style="margin-top:12px;">Whisper Word Probabilities</div>
         <pre id="whisperWords">—</pre>
       </div>
@@ -2115,6 +2127,8 @@ let state = null;
 let currentRun = null;
 
 const sceneTabs = document.getElementById("sceneTabs");
+const cueContext = document.getElementById("cueContext");
+const cueSay = document.getElementById("cueSay");
 const runClipBtn = document.getElementById("runClipBtn");
 const muffleToggle = document.getElementById("muffleToggle");
 const phoneLinkBtn = document.getElementById("phoneLinkBtn");
@@ -2174,11 +2188,32 @@ function renderConfig(s) {{
     const btn = document.createElement("button");
     btn.className = "scene-tab" + (p.preset_id === s.active_preset_id ? " active" : "");
     btn.textContent = p.short_label;
-    btn.onclick = () => updateCfg({{ preset_id: p.preset_id }});
+    btn.onclick = () => {{
+      updateCfg({{ preset_id: p.preset_id }});
+      resetStageForTab(p);
+    }};
     sceneTabs.appendChild(btn);
   }});
 
+  const activeP = s.presets[s.active_preset_id];
+  if (activeP) {{
+    cueContext.textContent = activeP.context_cue || "";
+    cueSay.innerHTML = 'Double-tap iPhone &amp; say: <strong>“' + esc(activeP.suggested_phrase) + '”</strong>';
+  }}
   renderMemory(s.memory_edge_count || 0, s.memory_edges || []);
+}}
+
+function resetStageForTab(p) {{
+  currentRun = null;
+  heardSource.textContent = "WHAT THE WEARABLE HEARD";
+  statusTag.textContent = "";
+  heardRef.textContent = "";
+  heardText.textContent = 'Double-tap your iPhone and say: “' + (p.suggested_phrase || "") + '”';
+  playSkullBtn.disabled = true;
+  sftShell.className = "app-shell";
+  sftShell.innerHTML = '<div class="empty-state"><strong>Ready for your iPhone voice…</strong><span>Standard Fine-Tune (Arm 2 · 3B) will run live here.</span></div>';
+  rftShell.className = "app-shell";
+  rftShell.innerHTML = '<div class="empty-state"><strong>Ready for your iPhone voice…</strong><span>Risk-Aware RFT (Arm 3+G · 3B) will run live here.</span></div>';
 }}
 
 function renderMemory(count, edges) {{
@@ -2279,7 +2314,7 @@ function renderResult(res) {{
   currentRun = res;
   statusTag.textContent = "";
   runClipBtn.disabled = false;
-  runClipBtn.textContent = "▶ Run Real Skull Clip";
+  runClipBtn.textContent = "Fallback: Load Sample Benchmark Clip (No Mic)";
 
   renderHeard(res.asr_raw, res.asr_words, res.spoken_reference, res.degraded_audio_url, res.clean_audio_url, res.source);
 
@@ -2327,7 +2362,7 @@ function renderConfirmed(ev) {{
   }}
   renderAppCard(rftShell, rft, true, []);
   if (ev.chosen_contact !== "__cancel__") {{
-    runClipBtn.textContent = "▶ Run Again (Watch 0-Popup Memory!)";
+    statusTag.textContent = "· Saved! Double-tap iPhone & say it again → 0 popups!";
   }}
 }}
 
@@ -2372,7 +2407,7 @@ runClipBtn.onclick = async () => {{
     }});
   }} catch (_) {{
     runClipBtn.disabled = false;
-    runClipBtn.textContent = "▶ Run Real Skull Clip";
+    runClipBtn.textContent = "Fallback: Load Sample Benchmark Clip (No Mic)";
   }}
 }};
 
@@ -2385,7 +2420,7 @@ playSkullBtn.onclick = () => {{
 async function doResetMemory() {{
   const r = await fetch("/api/reset_memory", {{ method: "POST" }});
   renderConfig(await r.json());
-  runClipBtn.textContent = "▶ Run Real Skull Clip";
+  runClipBtn.textContent = "Fallback: Load Sample Benchmark Clip (No Mic)";
 }}
 resetMemBtn.onclick = doResetMemory;
 vmemClearBtn.onclick = doResetMemory;
